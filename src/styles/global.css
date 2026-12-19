@@ -4,12 +4,12 @@
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0; background: var(--c-paper); color: var(--c-ink);
   font-family: var(--font-body); font-size: 16px; line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 h1, h2, h3, h4 { margin: 0; font-family: var(--font-heading); color: var(--c-navy); }
 p, figure, blockquote { margin: 0; }
