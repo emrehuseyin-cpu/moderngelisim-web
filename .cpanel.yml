@@ -1,0 +1,7 @@
+# cPanel Git Version Control dağıtım ayarı. Bu dosya "deploy" dalının köküne otomatik kopyalanır.
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home1/uejnbpte/moderngelisim.org.tr/
+    - /bin/cp -Rf ./* $DEPLOYPATH
+    - /bin/cp -f ./.htaccess $DEPLOYPATH

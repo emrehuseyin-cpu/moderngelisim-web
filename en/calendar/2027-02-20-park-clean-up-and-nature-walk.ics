@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Modern Gelisim Dernegi//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:en-2027-02-20-park-clean-up-and-nature-walk@moderngelisim.org.tr
+DTSTAMP:20261219T224000Z
+DTSTART:20270220T070000Z
+DTEND:20270220T090000Z
+SUMMARY:Park clean-up and nature walk
+LOCATION:[VENUE]
+DESCRIPTION:[Event description]
+URL:https://www.moderngelisim.org.tr/en/calendar/2027-02-20-park-clean-up-and-nature-walk/
+END:VEVENT
+END:VCALENDAR

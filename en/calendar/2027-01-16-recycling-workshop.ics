@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Modern Gelisim Dernegi//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:en-2027-01-16-recycling-workshop@moderngelisim.org.tr
+DTSTAMP:20261219T224000Z
+DTSTART:20270116T110000Z
+DTEND:20270116T130000Z
+SUMMARY:Recycling workshop
+LOCATION:[VENUE]
+DESCRIPTION:[Event description]
+URL:https://www.moderngelisim.org.tr/en/calendar/2027-01-16-recycling-workshop/
+END:VEVENT
+END:VCALENDAR

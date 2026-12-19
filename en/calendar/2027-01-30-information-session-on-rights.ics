@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Modern Gelisim Dernegi//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:en-2027-01-30-information-session-on-rights@moderngelisim.org.tr
+DTSTAMP:20261219T224000Z
+DTSTART:20270130T120000Z
+DTEND:20270130T140000Z
+SUMMARY:Information session on rights
+LOCATION:[VENUE]
+DESCRIPTION:[Event description]
+URL:https://www.moderngelisim.org.tr/en/calendar/2027-01-30-information-session-on-rights/
+END:VEVENT
+END:VCALENDAR

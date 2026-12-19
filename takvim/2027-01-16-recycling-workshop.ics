@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Modern Gelisim Dernegi//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:tr-2027-01-16-recycling-workshop@moderngelisim.org.tr
+DTSTAMP:20261219T224000Z
+DTSTART:20270116T110000Z
+DTEND:20270116T130000Z
+SUMMARY:Geri dönüşüm atölyesi
+LOCATION:[YER]
+DESCRIPTION:[Etkinlik açıklaması]
+URL:https://www.moderngelisim.org.tr/takvim/2027-01-16-recycling-workshop/
+END:VEVENT
+END:VCALENDAR
