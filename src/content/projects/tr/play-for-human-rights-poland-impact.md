@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA153-YOU · Ortak"
 tag: "Erasmus+ · KA153-YOU"
-summary: "Szukamy Talentów (Polonya) koordinatörlüğünde, 8 ülkeden katılımcılarla yürütülen bir gençlik çalışanları hareketliliği."
-description: "Erasmus+ programı kapsamında 2021 yılında desteklenen bir gençlik çalışanları hareketliliği. Derneğimiz, Szukamy Talentów (Polonya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Çatışma ve mülteci krizinden etkilenen bölgelerdeki gençlerle insan hakları eğitimi üzerine bir eğitim."
+description: "Çatışma ve mülteci krizinden etkilenen bölgelerdeki gençlerle insan hakları eğitimi üzerine bir eğitim. Derneğimiz, Szukamy Talentów (Polonya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 38
 showOnHome: false

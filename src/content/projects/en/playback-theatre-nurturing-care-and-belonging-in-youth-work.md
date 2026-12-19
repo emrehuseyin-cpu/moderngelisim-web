@@ -4,8 +4,8 @@ kind: intl
 years: "2025"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by Place au Jeu (France), with participants from 7 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2025. Our association takes part as the partner organisation from Türkiye, in a project coordinated by Place au Jeu (France)."
+summary: "A training giving youth workers creative, participatory methods such as Playback Theatre to foster inclusion and belonging."
+description: "A training giving youth workers creative, participatory methods such as Playback Theatre to foster inclusion and belonging. Our association takes part as the partner organisation from Türkiye, in a project coordinated by Place au Jeu (France)."
 area: kultur
 order: 15
 showOnHome: true

@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by DRUŠTVO AKADEMIJA ZA RAZVOJ MLADIH - ARM (Slovenia), with participants from 10 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2021. Our association took part as the partner organisation from Türkiye, in a project coordinated by DRUŠTVO AKADEMIJA ZA RAZVOJ MLADIH - ARM (Slovenia)."
+summary: "A training for youth workers on courageous leadership and digital youth work skills."
+description: "A training for youth workers on courageous leadership and digital youth work skills. Our association took part as the partner organisation from Türkiye, in a project coordinated by DRUŠTVO AKADEMIJA ZA RAZVOJ MLADIH - ARM (Slovenia)."
 area: egitim
 order: 46
 showOnHome: false

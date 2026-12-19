@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "Wise Academy (İsveç) koordinatörlüğünde, 3 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2020 yılında desteklenen bir gençlik değişimi. Derneğimiz, Wise Academy (İsveç) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Sanatı insan hakları ve mültecilerin topluma katılımı için bir araç olarak kullanan bir gençlik değişimi."
+description: "Sanatı insan hakları ve mültecilerin topluma katılımı için bir araç olarak kullanan bir gençlik değişimi. Derneğimiz, Wise Academy (İsveç) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: kultur
 order: 52
 showOnHome: false

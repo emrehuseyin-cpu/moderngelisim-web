@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA220-ADU · Partner"
 tag: "Erasmus+ · KA220-ADU"
-summary: "A cooperation partnership in adult education coordinated by Zentralrat der Serben in Deutschland e.V. (Germany), with participants from 5 countries."
-description: "A cooperation partnership in adult education funded under the Erasmus+ programme in 2021. Our association took part as the partner organisation from Türkiye, in a project coordinated by Zentralrat der Serben in Deutschland e.V. (Germany)."
+summary: "A cooperation partnership in adult education on revitalising regional tourism through culture and art."
+description: "A cooperation partnership in adult education on revitalising regional tourism through culture and art. Our association took part as the partner organisation from Türkiye, in a project coordinated by Zentralrat der Serben in Deutschland e.V. (Germany)."
 area: kultur
 order: 42
 showOnHome: false

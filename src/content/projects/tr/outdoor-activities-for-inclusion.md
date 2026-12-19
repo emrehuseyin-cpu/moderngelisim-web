@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "Nuoriso - ja luontomatkailukeskus Oivanki (Finlandiya) koordinatörlüğünde, 10 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2019 yılında desteklenen bir gençlik değişimi. Derneğimiz, Nuoriso - ja luontomatkailukeskus Oivanki (Finlandiya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Açık hava etkinliklerini kapsayıcı gençlik çalışmasının bir aracı olarak kullanmaya yönelik bir değişim."
+description: "Açık hava etkinliklerini kapsayıcı gençlik çalışmasının bir aracı olarak kullanmaya yönelik bir değişim. Derneğimiz, Nuoriso - ja luontomatkailukeskus Oivanki (Finlandiya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: cevre
 order: 67
 showOnHome: false

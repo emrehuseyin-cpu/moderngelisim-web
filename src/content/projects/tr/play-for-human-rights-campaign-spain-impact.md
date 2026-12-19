@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "CLUB DEPORTIVO ELEMENTAL DRAGONES DE LAVAPIÉS (İspanya) koordinatörlüğünde, 8 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2019 yılında desteklenen bir gençlik değişimi. Derneğimiz, CLUB DEPORTIVO ELEMENTAL DRAGONES DE LAVAPIÉS (İspanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Madrid'de, gençlik çalışanlarının insan hakları eğitimi ve kampanya yürütme kapasitesini güçlendiren bir eğitim."
+description: "Madrid'de, gençlik çalışanlarının insan hakları eğitimi ve kampanya yürütme kapasitesini güçlendiren bir eğitim. Derneğimiz, CLUB DEPORTIVO ELEMENTAL DRAGONES DE LAVAPIÉS (İspanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 61
 showOnHome: false

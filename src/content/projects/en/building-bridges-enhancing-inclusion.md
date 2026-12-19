@@ -4,8 +4,8 @@ kind: intl
 years: "2025"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by Creative Youth (Malta), with participants from 7 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2025. Our association takes part as the partner organisation from Türkiye, in a project coordinated by Creative Youth (Malta)."
+summary: "A training bringing youth workers together to support the inclusion of migrant young people."
+description: "A training bringing youth workers together to support the inclusion of migrant young people. Our association takes part as the partner organisation from Türkiye, in a project coordinated by Creative Youth (Malta)."
 area: dayanisma
 order: 13
 showOnHome: true

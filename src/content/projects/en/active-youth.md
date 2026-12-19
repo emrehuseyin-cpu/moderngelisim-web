@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by MTU YOUTH PLANET (Estonia), with participants from 5 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2019. Our association took part as the partner organisation from Türkiye, in a project coordinated by MTU YOUTH PLANET (Estonia)."
+summary: "On young people learning their rights and responsibilities, European citizenship and active participation."
+description: "On young people learning their rights and responsibilities, European citizenship and active participation. Our association took part as the partner organisation from Türkiye, in a project coordinated by MTU YOUTH PLANET (Estonia)."
 area: dayanisma
 order: 62
 showOnHome: false

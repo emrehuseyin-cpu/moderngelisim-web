@@ -4,8 +4,8 @@ kind: intl
 years: "2026"
 program: "Erasmus+ · KA152-YOU · Partner"
 tag: "Erasmus+ · KA152-YOU"
-summary: "A youth exchange coordinated by International Caribbean & Friends (France), with participants from 5 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2026. Our association takes part as the partner organisation from Türkiye, in a project coordinated by International Caribbean & Friends (France)."
+summary: "An exchange encouraging young people from island communities and Europe to take concrete action for biodiversity."
+description: "An exchange encouraging young people from island communities and Europe to take concrete action for biodiversity. Our association takes part as the partner organisation from Türkiye, in a project coordinated by International Caribbean & Friends (France)."
 area: cevre
 order: 12
 showOnHome: true

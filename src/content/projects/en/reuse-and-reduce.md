@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by NEW INTERNATIONAL COMPANY OF LIVE ARTS (United Kingdom), with participants from 5 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2019. Our association took part as the partner organisation from Türkiye, in a project coordinated by NEW INTERNATIONAL COMPANY OF LIVE ARTS (United Kingdom)."
+summary: "An exchange raising young people's awareness of recycling, reuse and reducing waste."
+description: "An exchange raising young people's awareness of recycling, reuse and reducing waste. Our association took part as the partner organisation from Türkiye, in a project coordinated by NEW INTERNATIONAL COMPANY OF LIVE ARTS (United Kingdom)."
 area: cevre
 order: 69
 showOnHome: false

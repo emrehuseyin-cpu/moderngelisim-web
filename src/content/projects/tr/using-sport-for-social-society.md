@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "Fundação Marítimo Centário (Portekiz) koordinatörlüğünde, 7 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2021 yılında desteklenen bir gençlik değişimi. Derneğimiz, Fundação Marítimo Centário (Portekiz) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Sporu ayrımcılık ve nefret saldırılarına karşı, dezavantajlı gençlerin topluma katılımı için kullanan bir değişim."
+description: "Sporu ayrımcılık ve nefret saldırılarına karşı, dezavantajlı gençlerin topluma katılımı için kullanan bir değişim. Derneğimiz, Fundação Marítimo Centário (Portekiz) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 47
 showOnHome: false

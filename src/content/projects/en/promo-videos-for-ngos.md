@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by Edukacyjno-Europejska (Poland), with participants from 8 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2021. Our association took part as the partner organisation from Türkiye, in a project coordinated by Edukacyjno-Europejska (Poland)."
+summary: "A training on producing promotional videos and digital skills for NGOs."
+description: "A training on producing promotional videos and digital skills for NGOs. Our association took part as the partner organisation from Türkiye, in a project coordinated by Edukacyjno-Europejska (Poland)."
 area: kultur
 order: 45
 showOnHome: false

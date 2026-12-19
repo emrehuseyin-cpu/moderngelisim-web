@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "MTU YOUTH PLANET (Estonya) koordinatörlüğünde, 5 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2019 yılında desteklenen bir gençlik değişimi. Derneğimiz, MTU YOUTH PLANET (Estonya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Gençlerin hak ve sorumluluklarını tanıması, Avrupa vatandaşlığı bilinci kazanması ve topluma etkin katılımı üzerine."
+description: "Gençlerin hak ve sorumluluklarını tanıması, Avrupa vatandaşlığı bilinci kazanması ve topluma etkin katılımı üzerine. Derneğimiz, MTU YOUTH PLANET (Estonya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 62
 showOnHome: false

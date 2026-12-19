@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by Millennium Peacemakers (Netherlands), with participants from 11 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2021. Our association took part as the partner organisation from Türkiye, in a project coordinated by Millennium Peacemakers (Netherlands)."
+summary: "A training on using media as a tool against stereotypes, prejudice and discrimination."
+description: "A training on using media as a tool against stereotypes, prejudice and discrimination. Our association took part as the partner organisation from Türkiye, in a project coordinated by Millennium Peacemakers (Netherlands)."
 area: egitim
 order: 48
 showOnHome: false

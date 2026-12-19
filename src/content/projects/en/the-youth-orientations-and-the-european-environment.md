@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by IHNILATES TOU FOTOS (Greece), with participants from 8 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2020. Our association took part as the partner organisation from Türkiye, in a project coordinated by IHNILATES TOU FOTOS (Greece)."
+summary: "An exchange on young people's career orientation, guidance and employment."
+description: "An exchange on young people's career orientation, guidance and employment. Our association took part as the partner organisation from Türkiye, in a project coordinated by IHNILATES TOU FOTOS (Greece)."
 area: cevre
 order: 57
 showOnHome: false

@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by EU Aktivisten e. V. (Germany), with participants from 9 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2022. Our association took part as the partner organisation from Türkiye, in a project coordinated by EU Aktivisten e. V. (Germany)."
+summary: "A training for youth workers on countering hate speech, media literacy and preventing discrimination."
+description: "A training for youth workers on countering hate speech, media literacy and preventing discrimination. Our association took part as the partner organisation from Türkiye, in a project coordinated by EU Aktivisten e. V. (Germany)."
 area: dayanisma
 order: 26
 showOnHome: false

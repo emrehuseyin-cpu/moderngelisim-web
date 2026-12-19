@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "EU Aktivisten e. V. (Almanya) koordinatörlüğünde, 5 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2021 yılında desteklenen bir gençlik değişimi. Derneğimiz, EU Aktivisten e. V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Gençlerle doğa arasındaki bağı güçlendirmek ve onları çevre için harekete geçirmek üzerine bir değişim."
+description: "Gençlerle doğa arasındaki bağı güçlendirmek ve onları çevre için harekete geçirmek üzerine bir değişim. Derneğimiz, EU Aktivisten e. V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: cevre
 order: 43
 showOnHome: false

@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by CLUB DEPORTIVO ELEMENTAL DRAGONES DE LAVAPIÉS (Spain), with participants from 8 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2019. Our association took part as the partner organisation from Türkiye, in a project coordinated by CLUB DEPORTIVO ELEMENTAL DRAGONES DE LAVAPIÉS (Spain)."
+summary: "A training in Madrid strengthening youth workers' capacity for human rights education and campaigning."
+description: "A training in Madrid strengthening youth workers' capacity for human rights education and campaigning. Our association took part as the partner organisation from Türkiye, in a project coordinated by CLUB DEPORTIVO ELEMENTAL DRAGONES DE LAVAPIÉS (Spain)."
 area: dayanisma
 order: 61
 showOnHome: false

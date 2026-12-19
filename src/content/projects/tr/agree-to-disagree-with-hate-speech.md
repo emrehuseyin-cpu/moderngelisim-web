@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA153-YOU · Ortak"
 tag: "Erasmus+ · KA153-YOU"
-summary: "EU Aktivisten e. V. (Almanya) koordinatörlüğünde, 9 ülkeden katılımcılarla yürütülen bir gençlik çalışanları hareketliliği."
-description: "Erasmus+ programı kapsamında 2022 yılında desteklenen bir gençlik çalışanları hareketliliği. Derneğimiz, EU Aktivisten e. V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Nefret söylemiyle mücadele, medya okuryazarlığı ve ayrımcılığın önlenmesi üzerine gençlik çalışanlarına yönelik bir eğitim."
+description: "Nefret söylemiyle mücadele, medya okuryazarlığı ve ayrımcılığın önlenmesi üzerine gençlik çalışanlarına yönelik bir eğitim. Derneğimiz, EU Aktivisten e. V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 26
 showOnHome: false

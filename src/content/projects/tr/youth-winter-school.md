@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "SERBIAN MILENIANS IN SWEDEN (İsveç) koordinatörlüğünde, 6 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2019 yılında desteklenen bir gençlik değişimi. Derneğimiz, SERBIAN MILENIANS IN SWEDEN (İsveç) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Yeni kurulan gençlik örgütlerine uluslararası proje deneyimi kazandıran bir kış okulu."
+description: "Yeni kurulan gençlik örgütlerine uluslararası proje deneyimi kazandıran bir kış okulu. Derneğimiz, SERBIAN MILENIANS IN SWEDEN (İsveç) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: egitim
 order: 71
 showOnHome: false

@@ -4,8 +4,8 @@ kind: intl
 years: "2025"
 program: "Erasmus+ · KA153-YOU · Ortak"
 tag: "Erasmus+ · KA153-YOU"
-summary: "Place au Jeu (Fransa) koordinatörlüğünde, 7 ülkeden katılımcılarla yürütülen bir gençlik çalışanları hareketliliği."
-description: "Erasmus+ programı kapsamında 2025 yılında desteklenen bir gençlik çalışanları hareketliliği. Derneğimiz, Place au Jeu (Fransa) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer alıyor."
+summary: "Gençlik çalışanlarına kapsayıcılık ve aidiyet için Playback Tiyatrosu gibi yaratıcı, katılımcı yöntemler kazandıran bir eğitim."
+description: "Gençlik çalışanlarına kapsayıcılık ve aidiyet için Playback Tiyatrosu gibi yaratıcı, katılımcı yöntemler kazandıran bir eğitim. Derneğimiz, Place au Jeu (Fransa) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer alıyor."
 area: kultur
 order: 15
 showOnHome: true

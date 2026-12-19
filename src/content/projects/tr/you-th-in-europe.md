@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA153-YOU · Ortak"
 tag: "Erasmus+ · KA153-YOU"
-summary: "Millennium Peacemakers (Hollanda) koordinatörlüğünde, 11 ülkeden katılımcılarla yürütülen bir gençlik çalışanları hareketliliği."
-description: "Erasmus+ programı kapsamında 2021 yılında desteklenen bir gençlik çalışanları hareketliliği. Derneğimiz, Millennium Peacemakers (Hollanda) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Medyayı kalıp yargılar, önyargılar ve ayrımcılıkla mücadelede bir araç olarak kullanmaya yönelik bir eğitim."
+description: "Medyayı kalıp yargılar, önyargılar ve ayrımcılıkla mücadelede bir araç olarak kullanmaya yönelik bir eğitim. Derneğimiz, Millennium Peacemakers (Hollanda) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: egitim
 order: 48
 showOnHome: false

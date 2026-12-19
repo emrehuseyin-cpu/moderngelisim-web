@@ -4,8 +4,8 @@ kind: intl
 years: "2018"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by NEW INTERNATIONAL COMPANY OF LIVE ARTS (United Kingdom), with participants from 11 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2018. Our association took part as the partner organisation from Türkiye, in a project coordinated by NEW INTERNATIONAL COMPANY OF LIVE ARTS (United Kingdom)."
+summary: "A training in Tbilisi on using culture as a bridge in youth work."
+description: "A training in Tbilisi on using culture as a bridge in youth work. Our association took part as the partner organisation from Türkiye, in a project coordinated by NEW INTERNATIONAL COMPANY OF LIVE ARTS (United Kingdom)."
 area: kultur
 order: 72
 showOnHome: false

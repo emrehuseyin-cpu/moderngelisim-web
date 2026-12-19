@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "Foro Joven Toledo (İspanya) koordinatörlüğünde, 6 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2020 yılında desteklenen bir gençlik değişimi. Derneğimiz, Foro Joven Toledo (İspanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Toledo'da bir kampta, farklı geçmişlerden gençlerin kişisel gelişimleri için gerekli becerileri bütüncül öğrenmeyle geliştirdiği bir değişim."
+description: "Toledo'da bir kampta, farklı geçmişlerden gençlerin kişisel gelişimleri için gerekli becerileri bütüncül öğrenmeyle geliştirdiği bir değişim. Derneğimiz, Foro Joven Toledo (İspanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: kultur
 order: 51
 showOnHome: false

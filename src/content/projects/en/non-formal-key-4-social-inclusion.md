@@ -4,8 +4,8 @@ kind: intl
 years: "2023"
 program: "Erasmus+ · KA152-YOU · Partner"
 tag: "Erasmus+ · KA152-YOU"
-summary: "A youth exchange coordinated by EU Aktivisten e. V. (Germany), with participants from 6 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2023. Our association took part as the partner organisation from Türkiye, in a project coordinated by EU Aktivisten e. V. (Germany)."
+summary: "An exchange on social inclusion and democratic participation among young people through non-formal methods."
+description: "An exchange on social inclusion and democratic participation among young people through non-formal methods. Our association took part as the partner organisation from Türkiye, in a project coordinated by EU Aktivisten e. V. (Germany)."
 area: dayanisma
 order: 20
 showOnHome: false

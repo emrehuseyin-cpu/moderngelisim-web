@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA153-YOU · Ortak"
 tag: "Erasmus+ · KA153-YOU"
-summary: "Civilna, edukativna i transparentna platforma (Hırvatistan) koordinatörlüğünde, 8 ülkeden katılımcılarla yürütülen bir gençlik çalışanları hareketliliği."
-description: "Erasmus+ programı kapsamında 2022 yılında desteklenen bir gençlik çalışanları hareketliliği. Derneğimiz, Civilna, edukativna i transparentna platforma (Hırvatistan) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Gençlik çalışanlarına çalışmalarını daha kapsayıcı ve yenilikçi hale getirmek için yöntemler kazandıran bir eğitim."
+description: "Gençlik çalışanlarına çalışmalarını daha kapsayıcı ve yenilikçi hale getirmek için yöntemler kazandıran bir eğitim. Derneğimiz, Civilna, edukativna i transparentna platforma (Hırvatistan) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 25
 showOnHome: false

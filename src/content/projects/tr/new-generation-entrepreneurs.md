@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "SERBIAN MILENIANS IN SWEDEN (İsveç) koordinatörlüğünde, 5 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2020 yılında desteklenen bir gençlik değişimi. Derneğimiz, SERBIAN MILENIANS IN SWEDEN (İsveç) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Girişimcilik, şirket kurma ve modern bilişim teknolojilerinin iş dünyasına etkisi üzerine bir gençlik değişimi."
+description: "Girişimcilik, şirket kurma ve modern bilişim teknolojilerinin iş dünyasına etkisi üzerine bir gençlik değişimi. Derneğimiz, SERBIAN MILENIANS IN SWEDEN (İsveç) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: egitim
 order: 54
 showOnHome: false

@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA152-YOU · Partner"
 tag: "Erasmus+ · KA152-YOU"
-summary: "A youth exchange coordinated by Fundação Marítimo Centário (Portugal), with participants from 7 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2021. Our association took part as the partner organisation from Türkiye, in a project coordinated by Fundação Marítimo Centário (Portugal)."
+summary: "An exchange using sport against discrimination and hate, for the inclusion of marginalised young people."
+description: "An exchange using sport against discrimination and hate, for the inclusion of marginalised young people. Our association took part as the partner organisation from Türkiye, in a project coordinated by Fundação Marítimo Centário (Portugal)."
 area: dayanisma
 order: 47
 showOnHome: false

@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA152-YOU · Partner"
 tag: "Erasmus+ · KA152-YOU"
-summary: "A youth exchange coordinated by UNION DE CITOYENS ACTIFS (France), with participants from 7 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2022. Our association took part as the partner organisation from Türkiye, in a project coordinated by UNION DE CITOYENS ACTIFS (France)."
+summary: "A youth exchange motivating young people to participate actively in their communities and in Europe."
+description: "A youth exchange motivating young people to participate actively in their communities and in Europe. Our association took part as the partner organisation from Türkiye, in a project coordinated by UNION DE CITOYENS ACTIFS (France)."
 area: egitim
 order: 37
 showOnHome: false

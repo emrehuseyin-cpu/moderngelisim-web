@@ -4,8 +4,8 @@ kind: intl
 years: "2026"
 program: "Erasmus+ · KA210-ADU · Ortak"
 tag: "Erasmus+ · KA210-ADU"
-summary: "Integrational e.V. (Almanya) koordinatörlüğünde, 3 ülkeden katılımcılarla yürütülen bir yetişkin eğitiminde küçük ölçekli ortaklık."
-description: "Erasmus+ programı kapsamında 2026 yılında desteklenen bir yetişkin eğitiminde küçük ölçekli ortaklık. Derneğimiz, Integrational e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer alıyor."
+summary: "Yetişkin eğitimcilere ruh sağlığı, kapsayıcılık ve etkin yurttaşlık için sanata dayalı öğrenme yöntemleri kazandıran bir ortaklık."
+description: "Yetişkin eğitimcilere ruh sağlığı, kapsayıcılık ve etkin yurttaşlık için sanata dayalı öğrenme yöntemleri kazandıran bir ortaklık. Derneğimiz, Integrational e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer alıyor."
 area: kultur
 order: 10
 showOnHome: true

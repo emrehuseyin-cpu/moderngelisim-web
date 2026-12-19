@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by Impact Grid e.V. (Germany), with participants from 6 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2020. Our association took part as the partner organisation from Türkiye, in a project coordinated by Impact Grid e.V. (Germany)."
+summary: "An exchange on youth entrepreneurship, putting ideas into action and the impact of technology on business."
+description: "An exchange on youth entrepreneurship, putting ideas into action and the impact of technology on business. Our association took part as the partner organisation from Türkiye, in a project coordinated by Impact Grid e.V. (Germany)."
 area: egitim
 order: 60
 showOnHome: false

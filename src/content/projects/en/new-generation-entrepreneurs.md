@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by SERBIAN MILENIANS IN SWEDEN (Sweden), with participants from 5 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2020. Our association took part as the partner organisation from Türkiye, in a project coordinated by SERBIAN MILENIANS IN SWEDEN (Sweden)."
+summary: "A youth exchange on entrepreneurship, starting a company and the impact of modern IT on business."
+description: "A youth exchange on entrepreneurship, starting a company and the impact of modern IT on business. Our association took part as the partner organisation from Türkiye, in a project coordinated by SERBIAN MILENIANS IN SWEDEN (Sweden)."
 area: egitim
 order: 54
 showOnHome: false

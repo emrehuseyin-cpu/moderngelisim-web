@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "NEW INTERNATIONAL COMPANY OF LIVE ARTS (Birleşik Krallık) koordinatörlüğünde, 5 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2019 yılında desteklenen bir gençlik değişimi. Derneğimiz, NEW INTERNATIONAL COMPANY OF LIVE ARTS (Birleşik Krallık) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Geri dönüşüm, yeniden kullanım ve israfın azaltılması konusunda gençlerin farkındalığını artırmaya yönelik bir değişim."
+description: "Geri dönüşüm, yeniden kullanım ve israfın azaltılması konusunda gençlerin farkındalığını artırmaya yönelik bir değişim. Derneğimiz, NEW INTERNATIONAL COMPANY OF LIVE ARTS (Birleşik Krallık) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: cevre
 order: 69
 showOnHome: false

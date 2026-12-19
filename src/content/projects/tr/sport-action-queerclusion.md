@@ -4,8 +4,8 @@ kind: intl
 years: "2023"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "Stichting Wave Education (Hollanda) koordinatörlüğünde, 6 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2023 yılında desteklenen bir gençlik değişimi. Derneğimiz, Stichting Wave Education (Hollanda) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Spor yoluyla LGBT+ eşitliği, kapsayıcılık ve iyi oluş üzerine bir gençlik değişimi."
+description: "Spor yoluyla LGBT+ eşitliği, kapsayıcılık ve iyi oluş üzerine bir gençlik değişimi. Derneğimiz, Stichting Wave Education (Hollanda) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 22
 showOnHome: false

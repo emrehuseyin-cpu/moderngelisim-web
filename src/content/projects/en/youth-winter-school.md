@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by SERBIAN MILENIANS IN SWEDEN (Sweden), with participants from 6 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2019. Our association took part as the partner organisation from Türkiye, in a project coordinated by SERBIAN MILENIANS IN SWEDEN (Sweden)."
+summary: "A winter school giving newly founded youth organisations international project experience."
+description: "A winter school giving newly founded youth organisations international project experience. Our association took part as the partner organisation from Türkiye, in a project coordinated by SERBIAN MILENIANS IN SWEDEN (Sweden)."
 area: egitim
 order: 71
 showOnHome: false

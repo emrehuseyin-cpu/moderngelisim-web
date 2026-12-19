@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by MTU YOUTH PLANET (Estonia), with participants from 6 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2019. Our association took part as the partner organisation from Türkiye, in a project coordinated by MTU YOUTH PLANET (Estonia)."
+summary: "On pollution, its effects on health and young people's role as responsible citizens in protecting the environment."
+description: "On pollution, its effects on health and young people's role as responsible citizens in protecting the environment. Our association took part as the partner organisation from Türkiye, in a project coordinated by MTU YOUTH PLANET (Estonia)."
 area: cevre
 order: 66
 showOnHome: false

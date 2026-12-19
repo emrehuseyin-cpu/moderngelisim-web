@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by ASSOCIAZIONE AVANTI UNITA (Italy), with participants from 10 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2021. Our association took part as the partner organisation from Türkiye, in a project coordinated by ASSOCIAZIONE AVANTI UNITA (Italy)."
+summary: "A training developing digital youth work and leadership skills built on the four pillars of courageous leadership."
+description: "A training developing digital youth work and leadership skills built on the four pillars of courageous leadership. Our association took part as the partner organisation from Türkiye, in a project coordinated by ASSOCIAZIONE AVANTI UNITA (Italy)."
 area: egitim
 order: 40
 showOnHome: false

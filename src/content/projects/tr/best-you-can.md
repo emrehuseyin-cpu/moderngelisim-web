@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "MTU YOUTH PLANET (Estonya) koordinatörlüğünde, 6 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2021 yılında desteklenen bir gençlik değişimi. Derneğimiz, MTU YOUTH PLANET (Estonya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Gençleri kendi yaşam kalitelerini ve yerel topluluklarını geliştirecek etkinlikler düzenlemeye teşvik eden bir değişim."
+description: "Gençleri kendi yaşam kalitelerini ve yerel topluluklarını geliştirecek etkinlikler düzenlemeye teşvik eden bir değişim. Derneğimiz, MTU YOUTH PLANET (Estonya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: egitim
 order: 39
 showOnHome: false

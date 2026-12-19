@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA210-YOU · Ortak"
 tag: "Erasmus+ · KA210-YOU"
-summary: "MTU YOUTH PLANET (Estonya) koordinatörlüğünde, 4 ülkeden katılımcılarla yürütülen bir gençlik alanında küçük ölçekli ortaklık."
-description: "Erasmus+ programı kapsamında 2022 yılında desteklenen bir gençlik alanında küçük ölçekli ortaklık. Derneğimiz, MTU YOUTH PLANET (Estonya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Mülteci geçmişli gençler başta olmak üzere gençleri çevre sorunlarına çözüm üreten etkin dünya yurttaşları olmaya teşvik eden bir ortaklık."
+description: "Mülteci geçmişli gençler başta olmak üzere gençleri çevre sorunlarına çözüm üreten etkin dünya yurttaşları olmaya teşvik eden bir ortaklık. Derneğimiz, MTU YOUTH PLANET (Estonya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: cevre
 order: 34
 showOnHome: false

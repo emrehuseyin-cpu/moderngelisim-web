@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA153-YOU · Ortak"
 tag: "Erasmus+ · KA153-YOU"
-summary: "Edukacyjno-Europejska (Polonya) koordinatörlüğünde, 8 ülkeden katılımcılarla yürütülen bir gençlik çalışanları hareketliliği."
-description: "Erasmus+ programı kapsamında 2021 yılında desteklenen bir gençlik çalışanları hareketliliği. Derneğimiz, Edukacyjno-Europejska (Polonya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Sivil toplum kuruluşları için tanıtım videosu üretimi ve dijital beceriler üzerine bir eğitim."
+description: "Sivil toplum kuruluşları için tanıtım videosu üretimi ve dijital beceriler üzerine bir eğitim. Derneğimiz, Edukacyjno-Europejska (Polonya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: kultur
 order: 45
 showOnHome: false

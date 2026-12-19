@@ -4,8 +4,8 @@ kind: intl
 years: "2018"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "Fundação Marítimo Centário (Portekiz) koordinatörlüğünde, 8 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2018 yılında desteklenen bir gençlik değişimi. Derneğimiz, Fundação Marítimo Centário (Portekiz) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Funchal'da, sporu daha az fırsata sahip gençlerin topluma katılımı için bir araç olarak kullanmaya yönelik bir eğitim."
+description: "Funchal'da, sporu daha az fırsata sahip gençlerin topluma katılımı için bir araç olarak kullanmaya yönelik bir eğitim. Derneğimiz, Fundação Marítimo Centário (Portekiz) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 73
 showOnHome: false

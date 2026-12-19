@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by Civilna, edukativna i transparentna platforma (Croatia), with participants from 8 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2022. Our association took part as the partner organisation from Türkiye, in a project coordinated by Civilna, edukativna i transparentna platforma (Croatia)."
+summary: "A training giving youth workers methods to make their work more inclusive and innovative."
+description: "A training giving youth workers methods to make their work more inclusive and innovative. Our association took part as the partner organisation from Türkiye, in a project coordinated by Civilna, edukativna i transparentna platforma (Croatia)."
 area: dayanisma
 order: 25
 showOnHome: false

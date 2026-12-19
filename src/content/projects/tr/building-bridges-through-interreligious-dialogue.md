@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "EU Aktivisten e. V. (Almanya) koordinatörlüğünde, 7 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2022 yılında desteklenen bir gençlik değişimi. Derneğimiz, EU Aktivisten e. V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Gençler arasında dinler arası diyaloğu ve farklı inançlara karşı nefret söylemiyle mücadeleyi ele alan bir değişim."
+description: "Gençler arasında dinler arası diyaloğu ve farklı inançlara karşı nefret söylemiyle mücadeleyi ele alan bir değişim. Derneğimiz, EU Aktivisten e. V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 27
 showOnHome: false

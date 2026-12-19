@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by Szukamy Talentów (Poland), with participants from 8 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2021. Our association took part as the partner organisation from Türkiye, in a project coordinated by Szukamy Talentów (Poland)."
+summary: "A training on human rights education with young people from regions affected by conflict and the refugee crisis."
+description: "A training on human rights education with young people from regions affected by conflict and the refugee crisis. Our association took part as the partner organisation from Türkiye, in a project coordinated by Szukamy Talentów (Poland)."
 area: dayanisma
 order: 38
 showOnHome: false

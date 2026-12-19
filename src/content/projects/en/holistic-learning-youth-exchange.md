@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by Foro Joven Toledo (Spain), with participants from 6 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2020. Our association took part as the partner organisation from Türkiye, in a project coordinated by Foro Joven Toledo (Spain)."
+summary: "An exchange at a camp near Toledo where young people from different backgrounds built life skills through holistic learning."
+description: "An exchange at a camp near Toledo where young people from different backgrounds built life skills through holistic learning. Our association took part as the partner organisation from Türkiye, in a project coordinated by Foro Joven Toledo (Spain)."
 area: kultur
 order: 51
 showOnHome: false

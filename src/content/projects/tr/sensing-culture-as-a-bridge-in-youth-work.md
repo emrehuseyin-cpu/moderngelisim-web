@@ -4,8 +4,8 @@ kind: intl
 years: "2018"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "NEW INTERNATIONAL COMPANY OF LIVE ARTS (Birleşik Krallık) koordinatörlüğünde, 11 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2018 yılında desteklenen bir gençlik değişimi. Derneğimiz, NEW INTERNATIONAL COMPANY OF LIVE ARTS (Birleşik Krallık) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Tiflis'te, kültürü gençlik çalışmasında bir köprü olarak kullanmaya yönelik gençlik çalışanları eğitimi."
+description: "Tiflis'te, kültürü gençlik çalışmasında bir köprü olarak kullanmaya yönelik gençlik çalışanları eğitimi. Derneğimiz, NEW INTERNATIONAL COMPANY OF LIVE ARTS (Birleşik Krallık) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: kultur
 order: 72
 showOnHome: false

@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by Bauhaus Cafe CIC (United Kingdom), with participants from 6 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2019. Our association took part as the partner organisation from Türkiye, in a project coordinated by Bauhaus Cafe CIC (United Kingdom)."
+summary: "A solidarity meeting on young people understanding the refugee situation and engaging in civil society."
+description: "A solidarity meeting on young people understanding the refugee situation and engaging in civil society. Our association took part as the partner organisation from Türkiye, in a project coordinated by Bauhaus Cafe CIC (United Kingdom)."
 area: dayanisma
 order: 63
 showOnHome: false

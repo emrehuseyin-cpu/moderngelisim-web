@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "Zentralrat der Serben in Deutschland e.V. (Almanya) koordinatörlüğünde, 5 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2019 yılında desteklenen bir gençlik değişimi. Derneğimiz, Zentralrat der Serben in Deutschland e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Girişimcilik, şirket kurmanın adımları ve dijital araçların iş dünyasındaki yeri üzerine bir gençlik değişimi."
+description: "Girişimcilik, şirket kurmanın adımları ve dijital araçların iş dünyasındaki yeri üzerine bir gençlik değişimi. Derneğimiz, Zentralrat der Serben in Deutschland e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: egitim
 order: 65
 showOnHome: false

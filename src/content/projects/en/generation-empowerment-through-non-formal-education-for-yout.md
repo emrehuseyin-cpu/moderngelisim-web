@@ -4,8 +4,8 @@ kind: intl
 years: "2026"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by INNOVIERA - KENTRO KOINONIKIS EREVNAS, ANAPTYXIS KAI EKPAIDEFSIS (Greece), with participants from 9 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2026. Our association takes part as the partner organisation from Türkiye, in a project coordinated by INNOVIERA - KENTRO KOINONIKIS EREVNAS, ANAPTYXIS KAI EKPAIDEFSIS (Greece)."
+summary: "A training building youth workers' skills in social entrepreneurship and working with refugees, migrants and other marginalised youth."
+description: "A training building youth workers' skills in social entrepreneurship and working with refugees, migrants and other marginalised youth. Our association takes part as the partner organisation from Türkiye, in a project coordinated by INNOVIERA - KENTRO KOINONIKIS EREVNAS, ANAPTYXIS KAI EKPAIDEFSIS (Greece)."
 area: dayanisma
 order: 11
 showOnHome: true

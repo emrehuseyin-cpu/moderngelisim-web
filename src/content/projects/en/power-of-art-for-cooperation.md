@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA152-YOU · Partner"
 tag: "Erasmus+ · KA152-YOU"
-summary: "A youth exchange coordinated by UNION DE CITOYENS ACTIFS (France), with participants from 5 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2021. Our association took part as the partner organisation from Türkiye, in a project coordinated by UNION DE CITOYENS ACTIFS (France)."
+summary: "A youth exchange using the power of art for tolerance education and against discrimination."
+description: "A youth exchange using the power of art for tolerance education and against discrimination. Our association took part as the partner organisation from Türkiye, in a project coordinated by UNION DE CITOYENS ACTIFS (France)."
 area: kultur
 order: 44
 showOnHome: false

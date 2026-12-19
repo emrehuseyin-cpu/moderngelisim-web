@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "Impact Grid e.V. (Almanya) koordinatörlüğünde, 5 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2022 yılında desteklenen bir gençlik değişimi. Derneğimiz, Impact Grid e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Göçmen ve azınlık gençlerin yaşadıklarını müzikle ifade etmesine ve topluma katılımına odaklanan bir değişim."
+description: "Göçmen ve azınlık gençlerin yaşadıklarını müzikle ifade etmesine ve topluma katılımına odaklanan bir değişim. Derneğimiz, Impact Grid e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: kultur
 order: 29
 showOnHome: false

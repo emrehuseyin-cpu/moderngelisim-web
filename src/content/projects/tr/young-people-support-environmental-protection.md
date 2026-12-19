@@ -4,8 +4,8 @@ kind: intl
 years: "2023"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "PRIVILEG Verein zur Förderung des Rechtszugangs (Avusturya) koordinatörlüğünde, 8 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2023 yılında desteklenen bir gençlik değişimi. Derneğimiz, PRIVILEG Verein zur Förderung des Rechtszugangs (Avusturya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Gençlerin çevre sorunlarını tanıdığı ve yaratıcı geri dönüşüm teknikleri öğrendiği bir değişim."
+description: "Gençlerin çevre sorunlarını tanıdığı ve yaratıcı geri dönüşüm teknikleri öğrendiği bir değişim. Derneğimiz, PRIVILEG Verein zur Förderung des Rechtszugangs (Avusturya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: cevre
 order: 24
 showOnHome: false

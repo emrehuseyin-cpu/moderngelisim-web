@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "Youth Energeia (Norveç) koordinatörlüğünde, 9 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2022 yılında desteklenen bir gençlik değişimi. Derneğimiz, Youth Energeia (Norveç) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Pandemi sonrası belirsizlikle başa çıkma, ruh sağlığı ve dayanıklılık üzerine bir gençlik değişimi."
+description: "Pandemi sonrası belirsizlikle başa çıkma, ruh sağlığı ve dayanıklılık üzerine bir gençlik değişimi. Derneğimiz, Youth Energeia (Norveç) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: cevre
 order: 28
 showOnHome: false

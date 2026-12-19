@@ -4,8 +4,8 @@ kind: intl
 years: "2023"
 program: "Erasmus+ · KA152-YOU · Partner"
 tag: "Erasmus+ · KA152-YOU"
-summary: "A youth exchange coordinated by PRIVILEG Verein zur Förderung des Rechtszugangs (Austria), with participants from 8 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2023. Our association took part as the partner organisation from Türkiye, in a project coordinated by PRIVILEG Verein zur Förderung des Rechtszugangs (Austria)."
+summary: "An exchange where young people explored environmental issues and learned creative recycling techniques."
+description: "An exchange where young people explored environmental issues and learned creative recycling techniques. Our association took part as the partner organisation from Türkiye, in a project coordinated by PRIVILEG Verein zur Förderung des Rechtszugangs (Austria)."
 area: cevre
 order: 24
 showOnHome: false

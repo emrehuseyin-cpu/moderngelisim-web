@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "UNION DE CITOYENS ACTIFS (Fransa) koordinatörlüğünde, 5 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2021 yılında desteklenen bir gençlik değişimi. Derneğimiz, UNION DE CITOYENS ACTIFS (Fransa) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Hoşgörü eğitimi ve ayrımcılıkla mücadelede sanatın gücünü kullanan bir gençlik değişimi."
+description: "Hoşgörü eğitimi ve ayrımcılıkla mücadelede sanatın gücünü kullanan bir gençlik değişimi. Derneğimiz, UNION DE CITOYENS ACTIFS (Fransa) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: kultur
 order: 44
 showOnHome: false

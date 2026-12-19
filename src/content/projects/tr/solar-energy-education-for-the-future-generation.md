@@ -4,8 +4,8 @@ kind: intl
 years: "2024"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "GreenYOUnion e.V. (Almanya) koordinatörlüğünde, 8 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2024 yılında desteklenen bir gençlik değişimi. Derneğimiz, GreenYOUnion e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "İklim değişikliği ve yenilenebilir enerji, özellikle güneş enerjisi üzerine gençlere yönelik bir değişim."
+description: "İklim değişikliği ve yenilenebilir enerji, özellikle güneş enerjisi üzerine gençlere yönelik bir değişim. Derneğimiz, GreenYOUnion e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: cevre
 order: 16
 showOnHome: false

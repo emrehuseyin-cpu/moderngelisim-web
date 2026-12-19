@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "Impact Grid e.V. (Almanya) koordinatörlüğünde, 6 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2020 yılında desteklenen bir gençlik değişimi. Derneğimiz, Impact Grid e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Yeni kurulan gençlik örgütlerinin yaygın eğitim yöntemleri ve gençlik çalışması alanındaki kapasitesini güçlendirmeye yönelik."
+description: "Yeni kurulan gençlik örgütlerinin yaygın eğitim yöntemleri ve gençlik çalışması alanındaki kapasitesini güçlendirmeye yönelik. Derneğimiz, Impact Grid e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: egitim
 order: 49
 showOnHome: false

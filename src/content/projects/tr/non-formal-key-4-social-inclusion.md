@@ -4,8 +4,8 @@ kind: intl
 years: "2023"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "EU Aktivisten e. V. (Almanya) koordinatörlüğünde, 6 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2023 yılında desteklenen bir gençlik değişimi. Derneğimiz, EU Aktivisten e. V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Yaygın eğitim yöntemleriyle gençler arasında sosyal içerme ve demokratik katılımı ele alan bir değişim."
+description: "Yaygın eğitim yöntemleriyle gençler arasında sosyal içerme ve demokratik katılımı ele alan bir değişim. Derneğimiz, EU Aktivisten e. V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 20
 showOnHome: false

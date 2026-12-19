@@ -4,8 +4,8 @@ kind: intl
 years: "2025"
 program: "Erasmus+ · KA153-YOU · Ortak"
 tag: "Erasmus+ · KA153-YOU"
-summary: "Creative Youth (Malta) koordinatörlüğünde, 7 ülkeden katılımcılarla yürütülen bir gençlik çalışanları hareketliliği."
-description: "Erasmus+ programı kapsamında 2025 yılında desteklenen bir gençlik çalışanları hareketliliği. Derneğimiz, Creative Youth (Malta) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer alıyor."
+summary: "Göçmen gençlerin topluma katılımını desteklemek için gençlik çalışanlarını bir araya getiren bir eğitim."
+description: "Göçmen gençlerin topluma katılımını desteklemek için gençlik çalışanlarını bir araya getiren bir eğitim. Derneğimiz, Creative Youth (Malta) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer alıyor."
 area: dayanisma
 order: 13
 showOnHome: true

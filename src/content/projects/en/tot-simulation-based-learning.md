@@ -4,8 +4,8 @@ kind: intl
 years: "2018"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by NICOLA NEW INTERNATIONAL COMPANY OF LIVE ARTS ITALY (Italy), with participants from 12 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2018. Our association took part as the partner organisation from Türkiye, in a project coordinated by NICOLA NEW INTERNATIONAL COMPANY OF LIVE ARTS ITALY (Italy)."
+summary: "A training of trainers in Salerno on designing and running educational simulation games."
+description: "A training of trainers in Salerno on designing and running educational simulation games. Our association took part as the partner organisation from Türkiye, in a project coordinated by NICOLA NEW INTERNATIONAL COMPANY OF LIVE ARTS ITALY (Italy)."
 area: egitim
 order: 74
 showOnHome: false

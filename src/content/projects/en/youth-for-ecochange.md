@@ -4,8 +4,8 @@ kind: intl
 years: "2024"
 program: "Erasmus+ · KA152-YOU · Partner"
 tag: "Erasmus+ · KA152-YOU"
-summary: "A youth exchange coordinated by GreenYOUnion e.V. (Germany), with participants from 6 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2024. Our association took part as the partner organisation from Türkiye, in a project coordinated by GreenYOUnion e.V. (Germany)."
+summary: "An exchange strengthening young people's environmental knowledge and skills through international cooperation and non-formal learning."
+description: "An exchange strengthening young people's environmental knowledge and skills through international cooperation and non-formal learning. Our association took part as the partner organisation from Türkiye, in a project coordinated by GreenYOUnion e.V. (Germany)."
 area: cevre
 order: 17
 showOnHome: false

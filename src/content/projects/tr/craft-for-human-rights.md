@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "Stichting Wave Education (Hollanda) koordinatörlüğünde, 3 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2020 yılında desteklenen bir gençlik değişimi. Derneğimiz, Stichting Wave Education (Hollanda) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Müzik, kültür ve sanatı radikalleşmeye karşı ve insan hakları için birer araç olarak kullanan bir değişim."
+description: "Müzik, kültür ve sanatı radikalleşmeye karşı ve insan hakları için birer araç olarak kullanan bir değişim. Derneğimiz, Stichting Wave Education (Hollanda) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: kultur
 order: 50
 showOnHome: false

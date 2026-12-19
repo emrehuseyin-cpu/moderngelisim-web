@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA152-YOU · Partner"
 tag: "Erasmus+ · KA152-YOU"
-summary: "A youth exchange coordinated by MTU YOUTH PLANET (Estonia), with participants from 6 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2021. Our association took part as the partner organisation from Türkiye, in a project coordinated by MTU YOUTH PLANET (Estonia)."
+summary: "An exchange encouraging young people to create activities that improve their lives and local communities."
+description: "An exchange encouraging young people to create activities that improve their lives and local communities. Our association took part as the partner organisation from Türkiye, in a project coordinated by MTU YOUTH PLANET (Estonia)."
 area: egitim
 order: 39
 showOnHome: false

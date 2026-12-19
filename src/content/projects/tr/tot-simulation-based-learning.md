@@ -4,8 +4,8 @@ kind: intl
 years: "2018"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "NICOLA NEW INTERNATIONAL COMPANY OF LIVE ARTS ITALY (İtalya) koordinatörlüğünde, 12 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2018 yılında desteklenen bir gençlik değişimi. Derneğimiz, NICOLA NEW INTERNATIONAL COMPANY OF LIVE ARTS ITALY (İtalya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Salerno'da, eğitim amaçlı simülasyon oyunlarının tasarımı ve uygulanması üzerine bir eğitimciler eğitimi."
+description: "Salerno'da, eğitim amaçlı simülasyon oyunlarının tasarımı ve uygulanması üzerine bir eğitimciler eğitimi. Derneğimiz, NICOLA NEW INTERNATIONAL COMPANY OF LIVE ARTS ITALY (İtalya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: egitim
 order: 74
 showOnHome: false

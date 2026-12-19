@@ -4,8 +4,8 @@ kind: intl
 years: "2023"
 program: "Erasmus+ · KA152-YOU · Partner"
 tag: "Erasmus+ · KA152-YOU"
-summary: "A youth exchange coordinated by Stichting Wave Education (Netherlands), with participants from 6 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2023. Our association took part as the partner organisation from Türkiye, in a project coordinated by Stichting Wave Education (Netherlands)."
+summary: "A youth exchange on LGBT+ equality, inclusion and well-being through sport."
+description: "A youth exchange on LGBT+ equality, inclusion and well-being through sport. Our association took part as the partner organisation from Türkiye, in a project coordinated by Stichting Wave Education (Netherlands)."
 area: dayanisma
 order: 22
 showOnHome: false

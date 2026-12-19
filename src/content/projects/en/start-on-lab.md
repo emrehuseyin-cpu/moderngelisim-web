@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by INSTITOYTO KOINONIKIS KAINOTOMIAS KAI SYNOXIS (Greece), with participants from 10 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2020. Our association took part as the partner organisation from Türkiye, in a project coordinated by INSTITOYTO KOINONIKIS KAINOTOMIAS KAI SYNOXIS (Greece)."
+summary: "An exchange on using sport to combat the social exclusion of young people."
+description: "An exchange on using sport to combat the social exclusion of young people. Our association took part as the partner organisation from Türkiye, in a project coordinated by INSTITOYTO KOINONIKIS KAINOTOMIAS KAI SYNOXIS (Greece)."
 area: dayanisma
 order: 56
 showOnHome: false

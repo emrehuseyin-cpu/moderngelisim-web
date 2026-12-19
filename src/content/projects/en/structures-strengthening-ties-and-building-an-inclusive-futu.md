@@ -4,8 +4,8 @@ kind: intl
 years: "2023"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by World Society Builders gGmbH (Germany), with participants from 12 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2023. Our association took part as the partner organisation from Türkiye, in a project coordinated by World Society Builders gGmbH (Germany)."
+summary: "A youth worker mobility building partnerships between mainland Europe and overseas territories for environmental sustainability."
+description: "A youth worker mobility building partnerships between mainland Europe and overseas territories for environmental sustainability. Our association took part as the partner organisation from Türkiye, in a project coordinated by World Society Builders gGmbH (Germany)."
 area: cevre
 order: 18
 showOnHome: false

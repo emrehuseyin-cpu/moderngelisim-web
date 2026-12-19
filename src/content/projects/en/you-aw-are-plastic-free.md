@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA152-YOU · Partner"
 tag: "Erasmus+ · KA152-YOU"
-summary: "A youth exchange coordinated by LES VOILES DU CARBET (France), with participants from 5 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2022. Our association took part as the partner organisation from Türkiye, in a project coordinated by LES VOILES DU CARBET (France)."
+summary: "A youth exchange in Martinique raising awareness of plastic pollution through art and creativity."
+description: "A youth exchange in Martinique raising awareness of plastic pollution through art and creativity. Our association took part as the partner organisation from Türkiye, in a project coordinated by LES VOILES DU CARBET (France)."
 area: cevre
 order: 35
 showOnHome: false

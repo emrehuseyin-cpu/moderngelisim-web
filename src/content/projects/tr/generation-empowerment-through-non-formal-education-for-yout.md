@@ -4,8 +4,8 @@ kind: intl
 years: "2026"
 program: "Erasmus+ · KA153-YOU · Ortak"
 tag: "Erasmus+ · KA153-YOU"
-summary: "INNOVIERA - KENTRO KOINONIKIS EREVNAS, ANAPTYXIS KAI EKPAIDEFSIS (Yunanistan) koordinatörlüğünde, 9 ülkeden katılımcılarla yürütülen bir gençlik çalışanları hareketliliği."
-description: "Erasmus+ programı kapsamında 2026 yılında desteklenen bir gençlik çalışanları hareketliliği. Derneğimiz, INNOVIERA - KENTRO KOINONIKIS EREVNAS, ANAPTYXIS KAI EKPAIDEFSIS (Yunanistan) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer alıyor."
+summary: "Gençlik çalışanlarının sosyal girişimcilik ve mülteci, göçmen gibi dezavantajlı gençlerle çalışma becerilerini geliştiren bir eğitim."
+description: "Gençlik çalışanlarının sosyal girişimcilik ve mülteci, göçmen gibi dezavantajlı gençlerle çalışma becerilerini geliştiren bir eğitim. Derneğimiz, INNOVIERA - KENTRO KOINONIKIS EREVNAS, ANAPTYXIS KAI EKPAIDEFSIS (Yunanistan) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer alıyor."
 area: dayanisma
 order: 11
 showOnHome: true

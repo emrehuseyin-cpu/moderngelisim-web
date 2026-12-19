@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "Bauhaus Cafe CIC (Birleşik Krallık) koordinatörlüğünde, 6 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2019 yılında desteklenen bir gençlik değişimi. Derneğimiz, Bauhaus Cafe CIC (Birleşik Krallık) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Gençlerin mülteci meselesini anlaması ve sivil topluma katılımı üzerine bir dayanışma buluşması."
+description: "Gençlerin mülteci meselesini anlaması ve sivil topluma katılımı üzerine bir dayanışma buluşması. Derneğimiz, Bauhaus Cafe CIC (Birleşik Krallık) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 63
 showOnHome: false

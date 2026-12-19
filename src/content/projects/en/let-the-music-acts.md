@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA152-YOU · Partner"
 tag: "Erasmus+ · KA152-YOU"
-summary: "A youth exchange coordinated by Impact Grid e.V. (Germany), with participants from 5 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2022. Our association took part as the partner organisation from Türkiye, in a project coordinated by Impact Grid e.V. (Germany)."
+summary: "An exchange helping migrant and minority young people express their experiences and find their place through music."
+description: "An exchange helping migrant and minority young people express their experiences and find their place through music. Our association took part as the partner organisation from Türkiye, in a project coordinated by Impact Grid e.V. (Germany)."
 area: kultur
 order: 29
 showOnHome: false

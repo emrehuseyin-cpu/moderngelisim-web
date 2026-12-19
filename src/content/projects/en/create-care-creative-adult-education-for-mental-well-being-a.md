@@ -4,8 +4,8 @@ kind: intl
 years: "2026"
 program: "Erasmus+ · KA210-ADU · Partner"
 tag: "Erasmus+ · KA210-ADU"
-summary: "A small-scale partnership in adult education coordinated by Integrational e.V. (Germany), with participants from 3 countries."
-description: "A small-scale partnership in adult education funded under the Erasmus+ programme in 2026. Our association takes part as the partner organisation from Türkiye, in a project coordinated by Integrational e.V. (Germany)."
+summary: "A partnership training adult educators in arts-based learning for mental well-being, inclusion and active citizenship."
+description: "A partnership training adult educators in arts-based learning for mental well-being, inclusion and active citizenship. Our association takes part as the partner organisation from Türkiye, in a project coordinated by Integrational e.V. (Germany)."
 area: kultur
 order: 10
 showOnHome: true

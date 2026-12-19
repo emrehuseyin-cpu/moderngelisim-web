@@ -4,8 +4,8 @@ kind: intl
 years: "2025"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "Praças Altruístas - Associação (Portekiz) koordinatörlüğünde, 6 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2025 yılında desteklenen bir gençlik değişimi. Derneğimiz, Praças Altruístas - Associação (Portekiz) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer alıyor."
+summary: "Suyun bir insan hakkı olarak korunması ve iklim değişikliğinin su kaynaklarına etkisi üzerine bir gençlik değişimi."
+description: "Suyun bir insan hakkı olarak korunması ve iklim değişikliğinin su kaynaklarına etkisi üzerine bir gençlik değişimi. Derneğimiz, Praças Altruístas - Associação (Portekiz) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer alıyor."
 area: cevre
 order: 14
 showOnHome: true

@@ -4,8 +4,8 @@ kind: intl
 years: "2023"
 program: "Erasmus+ · KA153-YOU · Ortak"
 tag: "Erasmus+ · KA153-YOU"
-summary: "World Society Builders gGmbH (Almanya) koordinatörlüğünde, 12 ülkeden katılımcılarla yürütülen bir gençlik çalışanları hareketliliği."
-description: "Erasmus+ programı kapsamında 2023 yılında desteklenen bir gençlik çalışanları hareketliliği. Derneğimiz, World Society Builders gGmbH (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Avrupa ile denizaşırı ülke ve topraklar arasında çevresel sürdürülebilirlik için ortaklıklar kuran bir gençlik çalışanları hareketliliği."
+description: "Avrupa ile denizaşırı ülke ve topraklar arasında çevresel sürdürülebilirlik için ortaklıklar kuran bir gençlik çalışanları hareketliliği. Derneğimiz, World Society Builders gGmbH (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: cevre
 order: 18
 showOnHome: false

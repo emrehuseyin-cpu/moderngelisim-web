@@ -4,8 +4,8 @@ kind: intl
 years: "2019"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "INSTITOYTO KOINONIKIS KAINOTOMIAS KAI SYNOXIS (Yunanistan) koordinatörlüğünde, 8 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2019 yılında desteklenen bir gençlik değişimi. Derneğimiz, INSTITOYTO KOINONIKIS KAINOTOMIAS KAI SYNOXIS (Yunanistan) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Mültecilerin topluma katılımı, göç ve toplumsal diyalog üzerine gençleri bir araya getiren bir değişim."
+description: "Mültecilerin topluma katılımı, göç ve toplumsal diyalog üzerine gençleri bir araya getiren bir değişim. Derneğimiz, INSTITOYTO KOINONIKIS KAINOTOMIAS KAI SYNOXIS (Yunanistan) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: dayanisma
 order: 68
 showOnHome: false

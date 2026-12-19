@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA220-ADU · Ortak"
 tag: "Erasmus+ · KA220-ADU"
-summary: "Zentralrat der Serben in Deutschland e.V. (Almanya) koordinatörlüğünde, 5 ülkeden katılımcılarla yürütülen bir yetişkin eğitiminde işbirliği ortaklığı."
-description: "Erasmus+ programı kapsamında 2021 yılında desteklenen bir yetişkin eğitiminde işbirliği ortaklığı. Derneğimiz, Zentralrat der Serben in Deutschland e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Kültür ve sanat yoluyla bölgesel turizmi canlandırmaya yönelik yetişkin eğitimi alanında bir işbirliği ortaklığı."
+description: "Kültür ve sanat yoluyla bölgesel turizmi canlandırmaya yönelik yetişkin eğitimi alanında bir işbirliği ortaklığı. Derneğimiz, Zentralrat der Serben in Deutschland e.V. (Almanya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: kultur
 order: 42
 showOnHome: false

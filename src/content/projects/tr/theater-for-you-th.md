@@ -4,8 +4,8 @@ kind: intl
 years: "2023"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "Associação Ramifica (Portekiz) koordinatörlüğünde, 6 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2023 yılında desteklenen bir gençlik değişimi. Derneğimiz, Associação Ramifica (Portekiz) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Tiyatro ve dijital araçlarla gençlerin eleştirel düşünme becerilerini geliştiren bir değişim."
+description: "Tiyatro ve dijital araçlarla gençlerin eleştirel düşünme becerilerini geliştiren bir değişim. Derneğimiz, Associação Ramifica (Portekiz) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: kultur
 order: 23
 showOnHome: false

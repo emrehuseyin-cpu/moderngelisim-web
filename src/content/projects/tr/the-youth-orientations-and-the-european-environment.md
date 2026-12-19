@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Ortak"
 tag: "Erasmus+ · KA105"
-summary: "IHNILATES TOU FOTOS (Yunanistan) koordinatörlüğünde, 8 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2020 yılında desteklenen bir gençlik değişimi. Derneğimiz, IHNILATES TOU FOTOS (Yunanistan) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Gençlerin meslek ve gelecek yönelimleri, kariyer rehberliği ve istihdam üzerine bir değişim."
+description: "Gençlerin meslek ve gelecek yönelimleri, kariyer rehberliği ve istihdam üzerine bir değişim. Derneğimiz, IHNILATES TOU FOTOS (Yunanistan) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: cevre
 order: 57
 showOnHome: false

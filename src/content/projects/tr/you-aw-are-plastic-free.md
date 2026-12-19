@@ -4,8 +4,8 @@ kind: intl
 years: "2022"
 program: "Erasmus+ · KA152-YOU · Ortak"
 tag: "Erasmus+ · KA152-YOU"
-summary: "LES VOILES DU CARBET (Fransa) koordinatörlüğünde, 5 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
-description: "Erasmus+ programı kapsamında 2022 yılında desteklenen bir gençlik değişimi. Derneğimiz, LES VOILES DU CARBET (Fransa) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Martinik'te, plastik kirliliğine karşı sanat ve yaratıcılıkla farkındalık oluşturan bir gençlik değişimi."
+description: "Martinik'te, plastik kirliliğine karşı sanat ve yaratıcılıkla farkındalık oluşturan bir gençlik değişimi. Derneğimiz, LES VOILES DU CARBET (Fransa) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: cevre
 order: 35
 showOnHome: false

@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by Stichting Wave Education (Netherlands), with participants from 3 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2020. Our association took part as the partner organisation from Türkiye, in a project coordinated by Stichting Wave Education (Netherlands)."
+summary: "An exchange using music, culture and art as tools for human rights and against radicalisation."
+description: "An exchange using music, culture and art as tools for human rights and against radicalisation. Our association took part as the partner organisation from Türkiye, in a project coordinated by Stichting Wave Education (Netherlands)."
 area: kultur
 order: 50
 showOnHome: false

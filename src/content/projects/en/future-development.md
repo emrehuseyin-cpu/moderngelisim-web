@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA153-YOU · Partner"
 tag: "Erasmus+ · KA153-YOU"
-summary: "A youth worker mobility coordinated by Millennium Peacemakers (Netherlands), with participants from 11 countries."
-description: "A youth worker mobility funded under the Erasmus+ programme in 2021. Our association took part as the partner organisation from Türkiye, in a project coordinated by Millennium Peacemakers (Netherlands)."
+summary: "A training for youth workers on reaching young people not in education or employment and improving their employability."
+description: "A training for youth workers on reaching young people not in education or employment and improving their employability. Our association took part as the partner organisation from Türkiye, in a project coordinated by Millennium Peacemakers (Netherlands)."
 area: dayanisma
 order: 41
 showOnHome: false

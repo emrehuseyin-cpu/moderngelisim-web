@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA153-YOU · Ortak"
 tag: "Erasmus+ · KA153-YOU"
-summary: "ASSOCIAZIONE AVANTI UNITA (İtalya) koordinatörlüğünde, 10 ülkeden katılımcılarla yürütülen bir gençlik çalışanları hareketliliği."
-description: "Erasmus+ programı kapsamında 2021 yılında desteklenen bir gençlik çalışanları hareketliliği. Derneğimiz, ASSOCIAZIONE AVANTI UNITA (İtalya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Cesur liderliğin dört temeli üzerinden dijital gençlik çalışması ve liderlik becerilerini geliştiren bir eğitim."
+description: "Cesur liderliğin dört temeli üzerinden dijital gençlik çalışması ve liderlik becerilerini geliştiren bir eğitim. Derneğimiz, ASSOCIAZIONE AVANTI UNITA (İtalya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: egitim
 order: 40
 showOnHome: false

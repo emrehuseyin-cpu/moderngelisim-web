@@ -4,8 +4,8 @@ kind: intl
 years: "2020"
 program: "Erasmus+ · KA105 · Partner"
 tag: "Erasmus+ · KA105"
-summary: "A youth exchange coordinated by Zentralrat der Serben in Deutschland e.V. (Germany), with participants from 6 countries."
-description: "A youth exchange funded under the Erasmus+ programme in 2020. Our association took part as the partner organisation from Türkiye, in a project coordinated by Zentralrat der Serben in Deutschland e.V. (Germany)."
+summary: "An exchange promoting environmental protection and leadership among young people through non-formal learning."
+description: "An exchange promoting environmental protection and leadership among young people through non-formal learning. Our association took part as the partner organisation from Türkiye, in a project coordinated by Zentralrat der Serben in Deutschland e.V. (Germany)."
 area: cevre
 order: 59
 showOnHome: false

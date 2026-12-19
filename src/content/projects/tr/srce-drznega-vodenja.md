@@ -4,8 +4,8 @@ kind: intl
 years: "2021"
 program: "Erasmus+ · KA153-YOU · Ortak"
 tag: "Erasmus+ · KA153-YOU"
-summary: "DRUŠTVO AKADEMIJA ZA RAZVOJ MLADIH - ARM (Slovenya) koordinatörlüğünde, 10 ülkeden katılımcılarla yürütülen bir gençlik çalışanları hareketliliği."
-description: "Erasmus+ programı kapsamında 2021 yılında desteklenen bir gençlik çalışanları hareketliliği. Derneğimiz, DRUŠTVO AKADEMIJA ZA RAZVOJ MLADIH - ARM (Slovenya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+summary: "Cesur liderlik ve dijital gençlik çalışması becerileri üzerine gençlik çalışanlarına yönelik bir eğitim."
+description: "Cesur liderlik ve dijital gençlik çalışması becerileri üzerine gençlik çalışanlarına yönelik bir eğitim. Derneğimiz, DRUŠTVO AKADEMIJA ZA RAZVOJ MLADIH - ARM (Slovenya) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
 area: egitim
 order: 46
 showOnHome: false
