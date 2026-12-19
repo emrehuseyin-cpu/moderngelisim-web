@@ -8,6 +8,7 @@ import Journey from '../components/Journey.astro';
 import CtaBox from '../components/CtaBox.astro';
 import { useT, formatDate, formatShort } from '../i18n';
 import { AREA_BG, areaIndex } from '../lib/areas';
+import heroPhotos from '../data/hero-photos.json';
 import { path, detailPath, type Lang } from '../i18n/routes';
 import { byLang, byOrder, ts } from '../lib/content';
 
@@ -21,12 +22,35 @@ const calls = (await byLang('calls', lang)).sort((a, b) => ts(a.data.deadline) -
 // Yaklaşan 3 etkinlik: bugünden sonrakiler; hiç yoksa en son eklenenler
 const now = Date.now();
 const allEvents = (await byLang('events', lang)).sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
-const upcoming = allEvents.filter((e) => e.data.start.getTime() >= now - 864e5);
-const events = (upcoming.length ? upcoming : allEvents).slice(0, 3);
+const realEvents = allEvents.filter((e) => !e.data.sample); // örnek etkinlikler ana sayfada gösterilmez
+const upcoming = realEvents.filter((e) => e.data.start.getTime() >= now - 864e5);
+const events = (upcoming.length ? upcoming : realEvents).slice(0, 3);
 const news = (await byLang('news', lang)).sort((a, b) => ts(b.data.date) - ts(a.data.date) || byOrder(a, b));
 // Öne çıkan haber önce, sonra en yeniler; en fazla 8 kart
 const featured = news.find((n) => n.data.featured);
 const newsSlides = (featured ? [featured, ...news.filter((n) => n !== featured)] : news).slice(0, 8);
+// Rakam bandı ve ortaklar şeridi: proje kayıtlarından otomatik hesaplanır
+const allProjects = await byLang('projects', lang);
+const erasmus = allProjects.filter((p) => p.data.program.startsWith('Erasmus+'));
+const factOf = (p: any, labels: string[]) => p.data.facts.find((f: any) => labels.includes(f.label))?.value as string | undefined;
+const countries = new Set<string>();
+const orgs = new Map<string, string>();
+const home = lang === 'tr' ? 'Türkiye' : 'Türkiye';
+for (const p of erasmus) {
+  factOf(p, ['Katılımcı ülkeler', 'Participating countries'])?.split(' · ').forEach((c) => c !== home && countries.add(c));
+  const co = factOf(p, ['Koordinatör', 'Coordinator']);
+  if (co) { const m = co.match(/^(.*) \((.*)\)$/); if (m) orgs.set(m[1], m[2]); }
+  factOf(p, ['Ortaklar', 'Partners'])?.split(' · ').forEach((x) => { const m = x.match(/^(.*?) \(([^,)]*)/); if (m) orgs.set(m[1], m[2]); });
+}
+const firstYear = Math.min(...erasmus.map((p) => parseInt(p.data.years, 10)).filter((n) => !isNaN(n)));
+const stats = [
+  [String(erasmus.length), k('statProjects')],
+  [String(countries.size), k('statCountries')],
+  [String(orgs.size), k('statOrgs')],
+  [String(firstYear), k('statSince')],
+];
+const orgList = [...orgs].sort((a, b) => a[0].localeCompare(b[0], lang));
+const collage = (heroPhotos as { src: string; alt?: string }[]).slice(0, 3);
 const areaNames = t.raw<string[]>('ana-sayfa.areaNames');
 const cats = t.raw<string[]>('haberler.cats'); // [Haber, Duyuru]
 const cycle = ['var(--c-peach)', 'var(--c-sky)', 'var(--c-sage)', 'var(--c-lilac)', 'var(--c-mustard-light)'];
@@ -63,7 +87,7 @@ const newsSlidesData: Slide[] = newsSlides.map((n, i) => ({
   title: n.data.title,
   text: n.data.summary,
 }));
-const partners = (await byLang('partners', lang)).filter((p) => p.data.scope === 'local' && p.data.showOnHome).sort(byOrder);
+const partners = (await byLang('partners', lang)).filter((p) => p.data.scope === 'local' && p.data.showOnHome && !p.data.name.includes('[')).sort(byOrder);
 
 ---
 <Base lang={lang} page="home">
@@ -79,9 +103,20 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
     </div>
     <div class="panorama-wrap">
       <div class="panorama"><EskisehirPanorama label={k('svgLabel')} /></div>
+      {collage.length > 0 && (
+        <ul class="collage">
+          {collage.map((ph, i) => <li class={`pol pol-${i + 1}`}><img src={ph.src} alt={ph.alt ?? ''} loading="eager" decoding="async" /></li>)}
+        </ul>
+      )}
       <div class="seal" aria-hidden="true"><div><span>{k('b1')}</span><span>{k('b2')}</span><span class="city">Eskişehir</span></div></div>
     </div>
   </header>
+
+  {erasmus.length > 0 && (
+    <section class="stats wrap" aria-label={k('projEy')}>
+      <ul>{stats.map(([n, l]) => <li><strong>{n}</strong><span>{l}</span></li>)}</ul>
+    </section>
+  )}
 
   <BigCarousel lang={lang} id="projeler" eyebrow={k('projEy')} title={k('projH')} link={{ href: path('projects', lang), label: k('projLink') }} items={projectSlides} />
 
@@ -89,6 +124,7 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
 
   {newsSlidesData.length > 0 && <BigCarousel lang={lang} id="duyurular" eyebrow={k('nEy')} title={k('nH')} link={{ href: path('news', lang), label: k('nLink') }} items={newsSlidesData} />}
 
+  {events.length > 0 && (
   <section class="band-cream" aria-labelledby="ev-h">
     <div class="events wrap">
       <div class="ev-intro">
@@ -100,6 +136,7 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
       <div class="ev-list">{events.map((e) => <EventRow lang={lang} entry={e} />)}</div>
     </div>
   </section>
+  )}
 
   <Journey lang={lang} page="ana-sayfa" buttonHref={path('opportunities', lang)} />
 
@@ -119,6 +156,18 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
         <span class="more">{k('orgMore')}</span>
       </div>
     </div>
+    {orgList.length > 0 && (
+      <div class="strip" aria-labelledby="strip-h">
+        <div class="wrap strip-head"><p class="eyebrow" id="strip-h">{k('stripEy')}</p><span>{k('stripP')}</span></div>
+        <div class="marquee">
+          <ul class="mq-track">
+            {[0, 1].map((copy) => orgList.map(([name, country]) => (
+              <li aria-hidden={copy === 1 ? 'true' : undefined}><strong>{name}</strong><span>{country}</span></li>
+            )))}
+          </ul>
+        </div>
+      </div>
+    )}
   </section>
 
   <CtaBox plain eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('contact', lang)} />
@@ -134,6 +183,31 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
   .hero .lead { max-width: 560px; }
   .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
   .panorama-wrap { position: relative; }
+  /* Fotoğraf kolajı (src/data/hero-photos.json) */
+  .collage { list-style: none; margin: 0; padding: 0; }
+  .pol { position: absolute; width: 34%; aspect-ratio: 4 / 3; padding: 7px 7px 22px; background: var(--c-cream); border: 1.5px solid var(--c-navy); box-shadow: 0 16px 30px -18px rgba(30, 43, 69, 0.6); }
+  .pol img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pol-1 { right: -14px; top: -28px; transform: rotate(4deg); }
+  .pol-2 { left: 18%; bottom: -36px; transform: rotate(-3deg); }
+  .pol-3 { right: 8%; bottom: -24px; transform: rotate(2deg); width: 28%; }
+  /* Rakam bandı */
+  .stats { padding-top: 40px; }
+  .stats ul { list-style: none; margin: 0; padding: 22px 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); box-shadow: var(--shadow-card); }
+  .stats li { display: flex; flex-direction: column; gap: 2px; padding-left: 18px; border-left: 3px solid var(--c-mustard); }
+  .stats strong { font-family: var(--font-heading); font-weight: 900; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem); line-height: 1; color: var(--c-navy); }
+  .stats span { font-family: var(--font-eyebrow); font-style: italic; font-size: 16px; color: var(--c-brown); }
+  /* Ortaklar şeridi */
+  .strip { padding-bottom: 72px; display: flex; flex-direction: column; gap: 18px; }
+  .strip-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+  .strip-head span { color: var(--c-on-navy-2); font-size: 15px; }
+  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .mq-track { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; width: max-content; animation: mq 140s linear infinite; }
+  .marquee:hover .mq-track { animation-play-state: paused; }
+  .mq-track li { flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 12px 18px; border: 1.5px dashed var(--c-on-navy-dash); border-radius: 14px; }
+  .mq-track strong { font-family: var(--font-heading); font-size: 15px; color: var(--c-on-navy); white-space: nowrap; }
+  .mq-track span { font-family: var(--font-eyebrow); font-style: italic; font-size: 13px; color: var(--c-mustard-light); }
+  @keyframes mq { to { transform: translateX(calc(-50% - 7px)); } }
+  @media (prefers-reduced-motion: reduce) { .mq-track { animation: none; flex-wrap: wrap; width: auto; } .mq-track li[aria-hidden] { display: none; } .marquee { mask-image: none; padding-inline: var(--pad-x); } }
   .panorama { border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-hero); }
   .seal { position: absolute; left: -18px; top: -22px; width: 104px; height: 104px; border-radius: 50%; background: var(--c-mustard); color: var(--c-ink); display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-12deg); font-family: var(--font-heading); font-weight: 900; font-size: 12px; line-height: 1.15; letter-spacing: 0.06em; box-shadow: inset 0 0 0 5px var(--c-mustard), inset 0 0 0 7px var(--c-ink); }
   .seal > div { display: flex; flex-direction: column; align-items: center; }
@@ -159,6 +233,7 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
 
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
+    .stats ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 768px) {
     .seal { width: 84px; height: 84px; font-size: 10px; top: -16px; left: -6px; }

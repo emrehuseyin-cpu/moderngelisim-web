@@ -7,6 +7,8 @@ const { lang, page, buttonHref } = Astro.props;
 const t = useT(lang);
 const k = (s: string) => t(`${page}.${s}`);
 const stops = t.raw<[string, string, string][]>(`${page}.stopsD`);
+// Alıntı köşeli parantezli bir yer tutucuysa gösterilmez
+const hasQuote = !k('quote').includes('[');
 const dotBg = ['var(--c-sage)', 'var(--c-mustard-light)', 'var(--c-peach)'];
 ---
 <section class="band-navy on-navy" aria-labelledby={`journey-${page}`}>
@@ -30,13 +32,13 @@ const dotBg = ['var(--c-sage)', 'var(--c-mustard-light)', 'var(--c-peach)'];
         </li>
       ))}
     </ol>
-    <figure class="quote">
+    {hasQuote && <figure class="quote">
       <div class="photo" aria-hidden="true">{k('photo')}</div>
       <blockquote>
         <p>{k('quote')}</p>
         <figcaption>{k('quoteBy')}</figcaption>
       </blockquote>
-    </figure>
+    </figure>}
   </div>
 </section>
 <style>

@@ -118,7 +118,13 @@
     "ctaBtn": "Bize yazın",
     "scopeLocal": "Eskişehir’de",
     "scopeIntl": "Uluslararası",
-    "cEmpty": "Şu anda başvurusu açık bir çağrımız yok. Yeni çağrıları kaçırmamak için Fırsatlar sayfasını takip edin ya da bültenimize kaydolun."
+    "cEmpty": "Şu anda başvurusu açık bir çağrımız yok. Yeni çağrıları kaçırmamak için Fırsatlar sayfasını takip edin ya da bültenimize kaydolun.",
+    "statProjects": "Erasmus+ projesi",
+    "statCountries": "ülkeden ortak",
+    "statOrgs": "Avrupa’da ortak kuruluş",
+    "statSince": "ilk Erasmus+ projemiz",
+    "stripEy": "Avrupa’daki ortaklarımız",
+    "stripP": "Birlikte proje yürüttüğümüz kuruluşlardan bazıları"
   },
   "hakkimizda": {
     "eyebrow": "Hakkımızda",

@@ -118,7 +118,13 @@
     "ctaBtn": "Write to us",
     "scopeLocal": "In Eskişehir",
     "scopeIntl": "International",
-    "cEmpty": "There are no open calls right now. Follow the Opportunities page or subscribe to our newsletter so you don’t miss new calls."
+    "cEmpty": "There are no open calls right now. Follow the Opportunities page or subscribe to our newsletter so you don’t miss new calls.",
+    "statProjects": "Erasmus+ projects",
+    "statCountries": "partner countries",
+    "statOrgs": "partner organisations in Europe",
+    "statSince": "our first Erasmus+ project",
+    "stripEy": "Our partners in Europe",
+    "stripP": "Some of the organisations we have run projects with"
   },
   "hakkimizda": {
     "eyebrow": "About us",
