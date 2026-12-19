@@ -1,0 +1,21 @@
+---
+title: "All Together for Solidarity"
+kind: intl
+years: "2019"
+program: "Erasmus+ · KA105 · Partner"
+tag: "Erasmus+ · KA105"
+summary: "A youth exchange coordinated by Bauhaus Cafe CIC (United Kingdom), with participants from 6 countries."
+description: "A youth exchange funded under the Erasmus+ programme in 2019. Our association took part as the partner organisation from Türkiye, in a project coordinated by Bauhaus Cafe CIC (United Kingdom)."
+area: dayanisma
+order: 63
+showOnHome: false
+website: "https://erasmus-plus.ec.europa.eu/projects/search/details/2019-1-UK01-KA105-061289"
+websiteLabel: "Erasmus+ project card →"
+facts:
+  - { label: "Field", value: "Solidarity" }
+  - { label: "Our role", value: "Partner organisation" }
+  - { label: "Coordinator", value: "Bauhaus Cafe CIC (United Kingdom)" }
+  - { label: "Participating countries", value: "United Kingdom · Greece · Italy · North Macedonia · Germany · Türkiye" }
+  - { label: "Project number", value: "2019-1-UK01-KA105-061289" }
+steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+---

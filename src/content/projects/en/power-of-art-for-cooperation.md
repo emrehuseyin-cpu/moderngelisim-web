@@ -1,0 +1,21 @@
+---
+title: "Power of ART for Cooperation!"
+kind: intl
+years: "2021"
+program: "Erasmus+ · KA152-YOU · Partner"
+tag: "Erasmus+ · KA152-YOU"
+summary: "A youth exchange coordinated by UNION DE CITOYENS ACTIFS (France), with participants from 5 countries."
+description: "A youth exchange funded under the Erasmus+ programme in 2021. Our association took part as the partner organisation from Türkiye, in a project coordinated by UNION DE CITOYENS ACTIFS (France)."
+area: kultur
+order: 44
+showOnHome: false
+website: "https://erasmus-plus.ec.europa.eu/projects/search/details/2021-1-FR02-KA152-YOU-000011489"
+websiteLabel: "Erasmus+ project card →"
+facts:
+  - { label: "Field", value: "Culture" }
+  - { label: "Our role", value: "Partner organisation" }
+  - { label: "Coordinator", value: "UNION DE CITOYENS ACTIFS (France)" }
+  - { label: "Participating countries", value: "France · Spain · Sweden · Serbia · Türkiye" }
+  - { label: "Project number", value: "2021-1-FR02-KA152-YOU-000011489" }
+steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+---

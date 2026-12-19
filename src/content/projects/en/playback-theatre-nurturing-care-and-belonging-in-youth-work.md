@@ -1,0 +1,21 @@
+---
+title: "Playback Theatre: Nurturing Care and Belonging in Youth Work"
+kind: intl
+years: "2025"
+program: "Erasmus+ · KA153-YOU · Partner"
+tag: "Erasmus+ · KA153-YOU"
+summary: "A youth worker mobility coordinated by Place au Jeu (France), with participants from 7 countries."
+description: "A youth worker mobility funded under the Erasmus+ programme in 2025. Our association takes part as the partner organisation from Türkiye, in a project coordinated by Place au Jeu (France)."
+area: kultur
+order: 15
+showOnHome: true
+website: "https://erasmus-plus.ec.europa.eu/projects/search/details/2025-3-FR02-KA153-YOU-000379053"
+websiteLabel: "Erasmus+ project card →"
+facts:
+  - { label: "Field", value: "Culture" }
+  - { label: "Our role", value: "Partner organisation" }
+  - { label: "Coordinator", value: "Place au Jeu (France)" }
+  - { label: "Participating countries", value: "France · Portugal · Netherlands · Germany · Belgium · Bulgaria · Türkiye" }
+  - { label: "Project number", value: "2025-3-FR02-KA153-YOU-000379053" }
+steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+---

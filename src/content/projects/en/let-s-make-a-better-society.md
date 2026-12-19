@@ -1,0 +1,21 @@
+---
+title: "Let's Make a Better Society"
+kind: intl
+years: "2022"
+program: "Erasmus+ · KA152-YOU · Partner"
+tag: "Erasmus+ · KA152-YOU"
+summary: "A youth exchange coordinated by Stichting Wave Education (Netherlands), with participants from 6 countries."
+description: "A youth exchange funded under the Erasmus+ programme in 2022. Our association took part as the partner organisation from Türkiye, in a project coordinated by Stichting Wave Education (Netherlands)."
+area: dayanisma
+order: 30
+showOnHome: false
+website: "https://erasmus-plus.ec.europa.eu/projects/search/details/2022-3-NL02-KA152-YOU-000093388"
+websiteLabel: "Erasmus+ project card →"
+facts:
+  - { label: "Field", value: "Solidarity" }
+  - { label: "Our role", value: "Partner organisation" }
+  - { label: "Coordinator", value: "Stichting Wave Education (Netherlands)" }
+  - { label: "Participating countries", value: "Netherlands · Türkiye · Spain · Sweden · Italy · Greece" }
+  - { label: "Project number", value: "2022-3-NL02-KA152-YOU-000093388" }
+steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+---

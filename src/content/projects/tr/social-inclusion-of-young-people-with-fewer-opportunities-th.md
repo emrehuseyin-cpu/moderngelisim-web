@@ -1,0 +1,21 @@
+---
+title: "Social Inclusion of Young People with Fewer Opportunities through Sports"
+kind: intl
+years: "2018"
+program: "Erasmus+ · KA105 · Ortak"
+tag: "Erasmus+ · KA105"
+summary: "Fundação Marítimo Centário (Portekiz) koordinatörlüğünde, 8 ülkeden katılımcılarla yürütülen bir gençlik değişimi."
+description: "Erasmus+ programı kapsamında 2018 yılında desteklenen bir gençlik değişimi. Derneğimiz, Fundação Marítimo Centário (Portekiz) koordinatörlüğündeki projede Türkiye’den ortak kuruluş olarak yer aldı."
+area: dayanisma
+order: 73
+showOnHome: false
+website: "https://erasmus-plus.ec.europa.eu/projects/search/details/2018-3-PT02-KA105-005664"
+websiteLabel: "Erasmus+ proje kartı →"
+facts:
+  - { label: "Alan", value: "Dayanışma" }
+  - { label: "Rolümüz", value: "Ortak kuruluş" }
+  - { label: "Koordinatör", value: "Fundação Marítimo Centário (Portekiz)" }
+  - { label: "Katılımcı ülkeler", value: "Portekiz · Litvanya · Hırvatistan · İspanya · Kuzey Makedonya · Türkiye · Estonya · İtalya" }
+  - { label: "Proje numarası", value: "2018-3-PT02-KA105-005664" }
+steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+---
