@@ -109,9 +109,10 @@ Bot koruması: formlarda görünmeyen bir tuzak alanı (honeypot) ve 3 saniyeden
 ### A. GitHub + cPanel (önerilen)
 1. Kod GitHub deposunun `main` dalına gönderilir.
 2. `.github/workflows/deploy.yml` siteyi GitHub'da derler ve `dist/` içeriğini `deploy` dalına koyar (`.cpanel.yml` dahil).
-3. `deploy/.cpanel.yml` içindeki `KULLANICI_ADI` yerine cPanel kullanıcı adınızı yazıp `main`'e gönderin.
+3. `deploy/.cpanel.yml` içindeki `DEPLOYPATH` sitenin belge kökü olmalı (şu an `/home1/uejnbpte/moderngelisim.org.tr/`).
 4. cPanel → **Git™ Version Control** → **Create**: depo adresini girin (özel depo için cPanel'in SSH anahtarını GitHub'da "Deploy key" olarak ekleyin), sonra **Manage** → **Basic Information** bölümünden dalı `deploy` seçin.
-5. Her yayında: **Pull or Deploy** → **Update from Remote**, ardından **Deploy HEAD Commit**. Dosyalar `public_html/` içine kopyalanır.
+5. Otomatik yayın: cPanel → **Security** → **Manage API Tokens** ile bir anahtar oluşturun. GitHub'da depo → **Settings** → **Secrets and variables** → **Actions** altına `CPANEL_HOST` (sunucu adı, örn. `gator1234.hostgator.com`), `CPANEL_USER` (`uejnbpte`) ve `CPANEL_TOKEN` (anahtar) ekleyin. Bundan sonra `main`'e her gönderimde site kendiliğinden yayınlanır.
+6. Secret'lar yoksa yayın elle yapılır: **Pull or Deploy** → **Update from Remote**, ardından **Deploy HEAD Commit**.
 
 ### B. FTP ile elle
 `npm run build` çalıştırın ve `dist/` klasörünün **içindekileri** (klasörün kendisini değil) FTP ile `public_html/` içine yükleyin. `.htaccess` gizli dosyadır; FTP programınızda gizli dosyaları göster seçeneğini açın.

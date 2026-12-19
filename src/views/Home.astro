@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 import EskisehirPanorama from '../components/EskisehirPanorama.astro';
 import SectionHead from '../components/SectionHead.astro';
-import AreaIcon from '../components/AreaIcon.astro';
+import NewsCarousel from '../components/NewsCarousel.astro';
 import ProjectCarousel from '../components/ProjectCarousel.astro';
 import CallTicket from '../components/CallTicket.astro';
 import EventRow from '../components/EventRow.astro';
 import Journey from '../components/Journey.astro';
 import CtaBox from '../components/CtaBox.astro';
-import { useT, formatDate } from '../i18n';
+import { useT } from '../i18n';
 import { path, detailPath, type Lang } from '../i18n/routes';
 import { byLang, byOrder, ts } from '../lib/content';
 
@@ -27,16 +27,12 @@ const allEvents = (await byLang('events', lang)).sort((a, b) => a.data.start.get
 const upcoming = allEvents.filter((e) => e.data.start.getTime() >= now - 864e5);
 const events = (upcoming.length ? upcoming : allEvents).slice(0, 3);
 const news = (await byLang('news', lang)).sort((a, b) => ts(b.data.date) - ts(a.data.date) || byOrder(a, b));
-const featured = news.find((n) => n.data.featured) ?? news[0];
-const latest = news.filter((n) => n !== featured).slice(0, 3);
+// Öne çıkan haber önce, sonra en yeniler; en fazla 8 kart
+const featured = news.find((n) => n.data.featured);
+const newsSlides = (featured ? [featured, ...news.filter((n) => n !== featured)] : news).slice(0, 8);
 const partners = (await byLang('partners', lang)).filter((p) => p.data.scope === 'local' && p.data.showOnHome).sort(byOrder);
-const cats = t.raw<string[]>('haberler.cats'); // [Haber, Duyuru]
-const catLabel = (type: string) => (type === 'news' ? cats[0] : cats[1]);
 
 const chipBg = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-lilac)', 'var(--c-sage)', 'var(--c-cream)'];
-const areaBg = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-lilac)', 'var(--c-sage)'];
-const areaRot = ['-1.5deg', '1deg', '-0.8deg', '1.4deg'];
-const areas = t.raw<[string, string][]>('ana-sayfa.areas');
 const chips = t.raw<string[]>('ana-sayfa.chips');
 ---
 <Base lang={lang} page="home">
@@ -67,22 +63,7 @@ const chips = t.raw<string[]>('ana-sayfa.chips');
     </div>
   </section>
 
-  <section class="areas wrap" aria-labelledby="areas-h">
-    <SectionHead eyebrow={k('areasEy')} title={k('areasH')} id="areas-h" link={{ href: path('whatWeDo', lang), label: k('areasLink') }} />
-    <ul class="area-grid">
-      {areas.map(([title, text], i) => (
-        <li class="stamp" style={`background:${areaBg[i]};transform:rotate(${areaRot[i]})`}>
-          <div class="stamp-inner area-inner">
-            <div class="area-top"><AreaIcon index={i} /><span class="no">MGD · 0{i + 1}</span></div>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <ProjectCarousel lang={lang} projects={projects} />
+  <NewsCarousel lang={lang} items={newsSlides} />
 
   <section class="calls wrap" aria-labelledby="calls-h">
     <SectionHead eyebrow={k('cEy')} title={k('cH')} id="calls-h" link={{ href: path('opportunities', lang), label: k('cLink') }} />
@@ -98,6 +79,8 @@ const chips = t.raw<string[]>('ana-sayfa.chips');
     </div>
   </section>
 
+  <ProjectCarousel lang={lang} projects={projects} />
+
   <section class="band-cream" aria-labelledby="ev-h">
     <div class="events wrap">
       <div class="ev-intro">
@@ -111,32 +94,6 @@ const chips = t.raw<string[]>('ana-sayfa.chips');
   </section>
 
   <Journey lang={lang} page="ana-sayfa" buttonHref={path('opportunities', lang)} />
-
-  <section class="news wrap" aria-labelledby="news-h">
-    <SectionHead eyebrow={k('nEy')} title={k('nH')} id="news-h" link={{ href: path('news', lang), label: k('nLink') }} />
-    <div class="news-grid">
-      {featured && (
-        <a class="featured" href={detailPath('news', featured.slug, lang)}>
-          <div class="photo-slot" style="background:var(--c-peach)">
-            {featured.data.image ? <img src={featured.data.image} alt={featured.data.imageAlt ?? ''} loading="lazy" decoding="async" /> : <span>{k('photo')}</span>}
-          </div>
-          <div class="f-body">
-            <div class="meta"><span class="chip" style={`background:${featured.data.type === 'announcement' ? 'var(--c-mustard)' : 'var(--c-sage)'}`}>{catLabel(featured.data.type)}</span><span>{formatDate(featured.data.date, lang)}</span></div>
-            <strong>{featured.data.title}</strong>
-            <span class="f-text">{featured.data.summary}</span>
-          </div>
-        </a>
-      )}
-      <div class="news-list">
-        {latest.map((n, i) => (
-          <a href={detailPath('news', n.slug, lang)}>
-            <div class="meta"><span class="chip" style={`background:${n.data.type === 'news' ? 'var(--c-sage)' : 'var(--c-lilac)'}`}>{catLabel(n.data.type)}</span><span>{formatDate(n.data.date, lang)}</span></div>
-            <strong>{n.data.title}</strong>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
 
   <section class="band-navy on-navy" aria-labelledby="part-h">
     <div class="partners wrap">
@@ -181,14 +138,6 @@ const chips = t.raw<string[]>('ana-sayfa.chips');
   .chips li { padding: 10px 17px; border-radius: var(--r-pill); font-size: 15px; font-weight: 600; }
   .chips li.outlined { border: 1px solid var(--c-rule); }
   .link-more { align-self: flex-start; }
-  /* Alanlar */
-  .areas { padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 40px; }
-  .area-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; }
-  .area-inner { min-height: 250px; display: flex; flex-direction: column; gap: 12px; }
-  .area-top { display: flex; justify-content: space-between; align-items: flex-start; }
-  .no { font-family: var(--font-heading); font-weight: 900; font-size: 14px; color: var(--c-navy); }
-  .area-inner h3 { margin-top: auto; font-size: 22px; font-weight: 800; }
-  .area-inner p { font-size: 15px; line-height: 1.5; }
   /* Çağrılar */
   .calls { padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 32px; }
   .calls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px; }
@@ -202,19 +151,6 @@ const chips = t.raw<string[]>('ana-sayfa.chips');
   .ev-p { font-size: 17px; color: var(--c-ink-2); }
   .ev-intro .btn { align-self: flex-start; margin-top: 6px; }
   .ev-list { flex: 1 1 560px; display: flex; flex-direction: column; gap: 14px; }
-  /* Haberler */
-  .news { padding-block: var(--section-y); display: flex; flex-direction: column; gap: 32px; }
-  .news-grid { display: flex; flex-wrap: wrap; gap: 28px; }
-  .featured { flex: 1 1 520px; text-decoration: none; color: var(--c-ink); background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
-  .featured .photo-slot { aspect-ratio: 16 / 8; }
-  .f-body { padding: 26px 28px; display: flex; flex-direction: column; gap: 10px; }
-  .meta { display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--c-ink-3); }
-  .featured strong { font-family: var(--font-heading); font-size: 28px; line-height: 1.2; color: var(--c-navy); }
-  .f-text { font-size: 16px; line-height: 1.55; color: var(--c-ink-2); }
-  .featured:hover strong, .news-list a:hover strong { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; text-underline-offset: 4px; }
-  .news-list { flex: 1 1 380px; display: flex; flex-direction: column; border-top: 2px solid var(--c-navy); }
-  .news-list a { text-decoration: none; color: var(--c-ink); display: flex; flex-direction: column; gap: 6px; padding: 22px 4px; border-bottom: 1.5px dashed var(--c-dash); }
-  .news-list strong { font-family: var(--font-heading); font-size: 20px; color: var(--c-navy); }
   /* İş birlikleri */
   .partners { padding-block: 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
   .part-txt { flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px; }

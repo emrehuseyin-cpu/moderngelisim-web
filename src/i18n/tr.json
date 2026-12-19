@@ -639,6 +639,9 @@
     "mapTitle": "Dernek adresinin haritası",
     "mapLink": "Haritayı büyük açın →",
     "required": "zorunlu",
-    "updated": "Son güncelleme"
+    "updated": "Son güncelleme",
+    "newsPrev": "Önceki haber",
+    "newsNext": "Sonraki haber",
+    "newsGo": "Haber"
   }
 }

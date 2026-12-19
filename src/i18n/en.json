@@ -639,6 +639,9 @@
     "mapTitle": "Map of our address",
     "mapLink": "Open larger map →",
     "required": "required",
-    "updated": "Last updated"
+    "updated": "Last updated",
+    "newsPrev": "Previous story",
+    "newsNext": "Next story",
+    "newsGo": "Story"
   }
 }

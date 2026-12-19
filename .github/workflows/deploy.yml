@@ -1,6 +1,11 @@
-# main dalına her gönderimde siteyi derler ve çıktıyı "deploy" dalına koyar.
-# cPanel > Git Version Control bu "deploy" dalını çeker ve .cpanel.yml ile public_html'e kopyalar.
-name: Derle ve deploy dalına yayınla
+# main dalına her gönderimde siteyi derler, çıktıyı "deploy" dalına koyar
+# ve cPanel'e "deploy dalını çek ve yayınla" komutunu API ile gönderir.
+# Gerekli GitHub Secrets (Settings > Secrets and variables > Actions):
+#   CPANEL_HOST  : cPanel sunucu adı, örn. gator1234.hostgator.com (https:// ve port olmadan)
+#   CPANEL_USER  : cPanel kullanıcı adı (uejnbpte)
+#   CPANEL_TOKEN : cPanel > Security > Manage API Tokens ile oluşturulan anahtar
+# Secret'lar yoksa son adım atlanır; site yine deploy dalına gider, cPanel'den elle yayınlanabilir.
+name: Derle ve yayınla
 
 on:
   push:
@@ -31,6 +36,30 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: deploy
           publish_dir: ./dist
-          force_orphan: true
           enable_jekyll: true
           commit_message: "Yayın: ${{ github.event.head_commit.message }}"
+      - name: cPanel'de deploy dalını çek ve yayınla
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+          REPO_ROOT: /home1/uejnbpte/repositories/moderngelisim-web
+        run: |
+          if [ -z "$CPANEL_HOST" ] || [ -z "$CPANEL_USER" ] || [ -z "$CPANEL_TOKEN" ]; then
+            echo "::warning::cPanel secret'ları tanımlı değil, otomatik yayın atlandı."
+            exit 0
+          fi
+          api() {
+            curl -sS --fail-with-body -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}" \
+              "https://${CPANEL_HOST}:2083/execute/$1" "${@:2}"
+          }
+          check() {
+            echo "$1" | jq -e '.status == 1' >/dev/null || { echo "$1"; echo "::error::cPanel API hatası ($2)"; exit 1; }
+          }
+          # 1) Uzak depodan son deploy dalını çek
+          out=$(api VersionControl/update -G --data-urlencode "repository_root=${REPO_ROOT}" --data-urlencode "branch=deploy") || true
+          check "$out" "çekme"
+          # 2) .cpanel.yml görevlerini çalıştır (dosyaları belge köküne kopyala)
+          out=$(api VersionControlDeployment/create -G --data-urlencode "repository_root=${REPO_ROOT}") || true
+          check "$out" "yayınlama"
+          echo "cPanel yayını başlatıldı."
