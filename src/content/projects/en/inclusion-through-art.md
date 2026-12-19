@@ -18,4 +18,14 @@ facts:
   - { label: "Participating countries", value: "Sweden · United Kingdom · Türkiye" }
   - { label: "Project number", value: "2020-2-SE02-KA105-002857" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/inclusion-through-art/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/inclusion-through-art/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/inclusion-through-art/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: inclusion-through-art
 ---

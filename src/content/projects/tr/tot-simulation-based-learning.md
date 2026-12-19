@@ -18,4 +18,14 @@ facts:
   - { label: "Katılımcı ülkeler", value: "İtalya · Almanya · Çekya · Türkiye · Slovenya · Belçika · Yunanistan · Litvanya · Romanya · Birleşik Krallık · Portekiz · İsveç" }
   - { label: "Proje numarası", value: "2018-3-IT03-KA105-014716" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/tot-simulation-based-learning/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/tot-simulation-based-learning/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/tot-simulation-based-learning/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: tot-simulation-based-learning
 ---

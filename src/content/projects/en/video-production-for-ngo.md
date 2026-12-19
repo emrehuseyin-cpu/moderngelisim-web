@@ -18,4 +18,14 @@ facts:
   - { label: "Participating countries", value: "Denmark · Poland · Romania · Lithuania · Türkiye · Greece · Spain · Italy · Croatia" }
   - { label: "Project number", value: "2019-1-DK01-KA105-060119" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/video-production-for-ngo/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/video-production-for-ngo/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/video-production-for-ngo/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: video-production-for-ngo
 ---

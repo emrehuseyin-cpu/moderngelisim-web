@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBox from '../components/CtaBox.astro';
+import AreaIcon from '../components/AreaIcon.astro';
 import Stamp from '../components/stamps/Projects.astro';
 import { useT } from '../i18n';
 import { path, detailPath, type Lang } from '../i18n/routes';
@@ -12,7 +13,11 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const k = (s: string) => t(`projeler.${s}`);
-const projects = (await byLang('projects', lang)).filter((p) => p.data.showOnProjectsPage).sort(byOrder);
+const allP = (await byLang('projects', lang)).filter((p) => p.data.showOnProjectsPage).sort(byOrder);
+// Yerel ve karma projeler sayfanın başında büyük kartlarla; uluslararası projeler ardından filtreli ızgarada
+const localP = allP.filter((p) => p.data.kind !== 'intl');
+const projects = allP.filter((p) => p.data.kind === 'intl');
+const homeAreas = t.raw<[string, string][]>('ana-sayfa.areas');
 const areaNames = t.raw<string[]>('ana-sayfa.areaNames');
 const how = t.raw<[string, string, string][]>('projeler.how');
 const howBg = ['var(--c-sage)', 'var(--c-lilac)', 'var(--c-mustard-light)'];
@@ -24,7 +29,40 @@ const cam = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke=
 <Base lang={lang} page="projects" title={t('ortak.menu.2')} description={k('lead')}>
   <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-sage)" tilt={-1.5}><Stamp /></PageHero>
 
-  <section class="wrap explorer" data-projects>
+  {localP.length > 0 ? (
+    <section class="wrap local-sec" aria-labelledby="local-h">
+      <div class="sh"><p class="eyebrow">{k('localEy')}</p><h2 class="h2" id="local-h">{k('localH')}</h2></div>
+      <ul class="local-grid">
+        {localP.map((p) => (
+          <li><a class="lcard" href={detailPath('projects', p.slug, lang)}>
+            <div class="photo" style={`--ph:${p.data.area ? AREA_BG[p.data.area] : 'var(--c-mustard-light)'}`}>
+              {p.data.image ? <img src={p.data.image} alt={p.data.imageAlt ?? ''} loading="lazy" decoding="async" /> : <span class="ph"><Fragment set:html={cam} /><span>{t('ana-sayfa.photo')}</span></span>}
+              <span class="year">{p.data.years}</span>
+            </div>
+            <div class="body">
+              <span class="tag">{p.data.tag}</span>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.summary}</p>
+            </div>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  ) : (
+    <section class="wrap local-sec" aria-labelledby="local-h">
+      <div class="sh"><p class="eyebrow">{k('localEy')}</p><h2 class="h2" id="local-h">{k('localAreasH')}</h2></div>
+      <ul class="fareas">
+        {homeAreas.map(([title, text], i) => (
+          <li><a class="fa" href={path('whatWeDo', lang) + `#area-${i}`} style={`--abg:${AREA_BG[AREAS[i]]}`}>
+            <AreaIcon index={i} size={40} /><span><strong>{title}</strong><span class="fa-text">{text}</span></span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="wrap explorer" data-projects aria-labelledby="intl-h">
+    <div class="sh"><p class="eyebrow">{k('intlEy')}</p><h2 class="h2" id="intl-h">{k('intlH')}</h2></div>
     <div class="toolbar">
       <div class="filters" role="group" aria-label={k('filterLabel')}>
         <button type="button" data-filter="all" aria-pressed="true">{k('all')}</button>
@@ -104,7 +142,20 @@ const cam = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke=
 
 <style>
   .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
-  .explorer { padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 20px; }
+  .sh { display: flex; flex-direction: column; gap: 6px; }
+  .local-sec { padding-bottom: 72px; display: flex; flex-direction: column; gap: 24px; }
+  .local-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 28px; }
+  .lcard { height: 100%; display: flex; flex-direction: column; text-decoration: none; color: var(--c-ink); background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-lg); overflow: hidden; box-shadow: 5px 5px 0 var(--c-navy); }
+  .lcard h3 { font-size: 26px; font-weight: 900; }
+  .lcard .photo { aspect-ratio: 16 / 9; }
+  .fareas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .fa { height: 100%; display: flex; gap: 14px; align-items: flex-start; padding: 18px; background: var(--abg); border: 2px solid var(--c-navy); border-radius: var(--r-md); text-decoration: none; color: var(--c-ink); box-shadow: 4px 4px 0 var(--c-navy); transition: transform .15s, box-shadow .15s; }
+  .fa:hover { color: var(--c-ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--c-navy); }
+  .fa > span { display: flex; flex-direction: column; gap: 4px; }
+  .fa :global(svg) { flex-shrink: 0; }
+  .fa strong { font-family: var(--font-heading); font-size: 18px; font-style: normal; color: var(--c-navy); }
+  .fa-text { font-size: 14px; line-height: 1.45; color: var(--c-ink-2); }
+  .explorer { padding-top: 56px; border-top: 1.5px dashed var(--c-dash); padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 20px; }
   .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; background: var(--c-cream); border: 1.5px dashed var(--c-dash); border-radius: 18px; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .filters button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: var(--r-pill); font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid var(--c-navy); background: transparent; color: var(--c-navy); }
@@ -122,14 +173,14 @@ const cam = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke=
   .card { height: 100%; display: flex; flex-direction: column; text-decoration: none; color: var(--c-ink); background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-card); transition: transform .2s, box-shadow .2s; }
   .card:hover { color: var(--c-ink); transform: translateY(-3px); box-shadow: 0 22px 36px -24px rgba(47, 73, 123, 0.8); }
   .card:focus-visible { outline: 4px solid var(--c-mustard); outline-offset: 4px; }
-  .photo { position: relative; aspect-ratio: 16 / 10; background: var(--ph); border-bottom: 2px solid var(--c-navy); overflow: hidden; }
+  .photo { position: relative; aspect-ratio: 16 / 9; background: var(--ph); border-bottom: 2px solid var(--c-navy); overflow: hidden; }
   .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
   .card:hover .photo img { transform: scale(1.04); }
   .ph { position: absolute; inset: 12px; border: 2px dashed rgba(47, 73, 123, 0.4); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: rgba(47, 73, 123, 0.65); font-family: var(--font-eyebrow); font-style: italic; font-size: 15px; }
   .year { position: absolute; top: 12px; right: 12px; padding: 5px 11px; border-radius: var(--r-pill); background: var(--c-navy); color: var(--c-on-navy); font-family: var(--font-heading); font-weight: 900; font-size: 13px; letter-spacing: 0.04em; }
   .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .tag { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: var(--r-pill); border: 1.5px solid var(--c-navy); }
-  .body h2 { font-family: var(--font-heading); font-size: 21px; line-height: 1.2; font-weight: 900; color: var(--c-navy); }
+  .body h2 { font-family: var(--font-heading); font-size: 19px; line-height: 1.2; font-weight: 900; color: var(--c-navy); }
   .card:hover h2 { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; text-underline-offset: 3px; }
   .body p { font-size: 14px; line-height: 1.5; color: var(--c-ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .area { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-eyebrow); font-style: italic; font-size: 15px; color: var(--c-brown); }

@@ -18,4 +18,14 @@ facts:
   - { label: "Participating countries", value: "Greece · Estonia · Sweden · Italy · Netherlands · Poland · Germany · Portugal · Türkiye" }
   - { label: "Project number", value: "2026-1-EL02-KA153-YOU-000393484" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/generation-empowerment-through-non-formal-education-for-yout/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/generation-empowerment-through-non-formal-education-for-yout/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/generation-empowerment-through-non-formal-education-for-yout/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: generation-empowerment-through-non-formal-education-for-yout
 ---

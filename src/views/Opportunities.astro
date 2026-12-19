@@ -1,4 +1,5 @@
 ---
+import { isPlaceholder } from '../lib/placeholder';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -18,7 +19,7 @@ const principles = t.raw<[string, string, string][]>('firsatlar.principles');
 const typesL = t.raw<[string, string][]>('firsatlar.typesL');
 const typesI = t.raw<[string, string][]>('firsatlar.typesI');
 const faq = t.raw<[string, string][]>('firsatlar.faq');
-const stories = [0, 1, 2].map((i) => ({ q: k(`st${i}q`), n: k(`st${i}n`), c: k(`st${i}c`) }));
+const stories = [0, 1, 2].map((i) => ({ q: k(`st${i}q`), n: k(`st${i}n`), c: k(`st${i}c`) })).filter((s) => !isPlaceholder(s.q));
 const storyBg = ['var(--c-lilac)', 'var(--c-sage)', 'var(--c-peach)'];
 const storyRot = ['-1.2deg', '0.9deg', '-0.6deg'];
 const prBg = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-sage)'];
@@ -81,6 +82,7 @@ const prRot = ['-1deg', '0.8deg', '-0.6deg'];
     </div>
   </section>
 
+  {stories.length > 0 && (
   <section class="wrap block" aria-labelledby="st-h">
     <SectionHead eyebrow={k('stEy')} title={k('stH')} id="st-h" />
     <div class="stories">
@@ -93,6 +95,7 @@ const prRot = ['-1deg', '0.8deg', '-0.6deg'];
       ))}
     </div>
   </section>
+  )}
 
   <section class="wrap faq-sec" aria-labelledby="faq-h">
     <div class="faq-head"><p class="eyebrow">{k('faqEy')}</p><h2 class="h2" id="faq-h">{k('faqH')}</h2></div>

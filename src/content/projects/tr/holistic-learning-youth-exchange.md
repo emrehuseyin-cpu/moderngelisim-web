@@ -18,4 +18,14 @@ facts:
   - { label: "Katılımcı ülkeler", value: "İspanya · Rusya · Ermenistan · Ukrayna · Gürcistan · Türkiye" }
   - { label: "Proje numarası", value: "2020-1-ES02-KA105-014748" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/holistic-learning-youth-exchange/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/holistic-learning-youth-exchange/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/holistic-learning-youth-exchange/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: holistic-learning-youth-exchange
 ---

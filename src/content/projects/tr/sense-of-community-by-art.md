@@ -18,4 +18,14 @@ facts:
   - { label: "Katılımcı ülkeler", value: "Almanya · Sırbistan · İspanya · Türkiye · Hollanda · İtalya" }
   - { label: "Proje numarası", value: "2022-1-DE04-KA152-YOU-000067150" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/sense-of-community-by-art/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/sense-of-community-by-art/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/sense-of-community-by-art/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: sense-of-community-by-art
 ---

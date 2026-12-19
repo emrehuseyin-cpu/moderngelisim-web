@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AreaIcon from '../components/AreaIcon.astro';
 import EskisehirPanorama from '../components/EskisehirPanorama.astro';
 import SectionHead from '../components/SectionHead.astro';
 import BigCarousel, { type Slide } from '../components/BigCarousel.astro';
@@ -17,7 +18,9 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const k = (s: string) => t(`ana-sayfa.${s}`);
 
-const projects = (await byLang('projects', lang)).filter((p) => p.data.showOnHome).sort(byOrder);
+// Yerel ve karma projeler önce, uluslararası projeler ardından
+const kindRank = (k: string) => (k === 'local' ? 0 : k === 'mixed' ? 1 : 2);
+const projects = (await byLang('projects', lang)).filter((p) => p.data.showOnHome).sort((a, b) => kindRank(a.data.kind) - kindRank(b.data.kind) || byOrder(a, b));
 const calls = (await byLang('calls', lang)).sort((a, b) => ts(a.data.deadline) - ts(b.data.deadline) || byOrder(a, b));
 // Yaklaşan 3 etkinlik: bugünden sonrakiler; hiç yoksa en son eklenenler
 const now = Date.now();
@@ -44,13 +47,14 @@ for (const p of erasmus) {
 }
 const firstYear = Math.min(...erasmus.map((p) => parseInt(p.data.years, 10)).filter((n) => !isNaN(n)));
 const stats = [
-  [String(erasmus.length), k('statProjects')],
   [String(countries.size), k('statCountries')],
   [String(orgs.size), k('statOrgs')],
-  [String(firstYear), k('statSince')],
+  [String(erasmus.length), k('statProjects')],
 ];
 const orgList = [...orgs].sort((a, b) => a[0].localeCompare(b[0], lang));
 const collage = (heroPhotos as { src: string; alt?: string }[]).slice(0, 3);
+const homeAreas = t.raw<[string, string][]>('ana-sayfa.areas');
+const areaBgs = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-lilac)', 'var(--c-sage)'];
 const areaNames = t.raw<string[]>('ana-sayfa.areaNames');
 const cats = t.raw<string[]>('haberler.cats'); // [Haber, Duyuru]
 const cycle = ['var(--c-peach)', 'var(--c-sky)', 'var(--c-sage)', 'var(--c-lilac)', 'var(--c-mustard-light)'];
@@ -112,17 +116,24 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
     </div>
   </header>
 
-  {erasmus.length > 0 && (
-    <section class="stats wrap" aria-label={k('projEy')}>
-      <ul>{stats.map(([n, l]) => <li><strong>{n}</strong><span>{l}</span></li>)}</ul>
-    </section>
-  )}
+  <section class="areas-sec wrap" aria-labelledby="areas-h">
+    <div class="section-head">
+      <div><p class="eyebrow">{k('areasEy')}</p><h2 class="h2" id="areas-h">{k('areasH')}</h2></div>
+      <a href={path('whatWeDo', lang)} class="link-more">{k('areasLink')}</a>
+    </div>
+    <ul class="areas">
+      {homeAreas.map(([title, text], i) => (
+        <li><a class="area" href={path('whatWeDo', lang) + `#area-${i}`} style={`--abg:${areaBgs[i]}`}>
+          <span class="a-top"><AreaIcon index={i} size={52} /><span class="a-city">Eskişehir</span></span>
+          <strong>{title}</strong>
+          <span class="a-text">{text}</span>
+          <span class="a-go" aria-hidden="true">→</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
 
-  <BigCarousel lang={lang} id="projeler" eyebrow={k('projEy')} title={k('projH')} link={{ href: path('projects', lang), label: k('projLink') }} items={projectSlides} />
 
-  <BigCarousel lang={lang} id="cagrilar" band="cream" eyebrow={k('cEy')} title={k('cH')} link={{ href: path('opportunities', lang), label: k('cLink') }} items={callSlides} empty={k('cEmpty')} />
-
-  {newsSlidesData.length > 0 && <BigCarousel lang={lang} id="duyurular" eyebrow={k('nEy')} title={k('nH')} link={{ href: path('news', lang), label: k('nLink') }} items={newsSlidesData} />}
 
   {events.length > 0 && (
   <section class="band-cream" aria-labelledby="ev-h">
@@ -138,9 +149,15 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
   </section>
   )}
 
-  <Journey lang={lang} page="ana-sayfa" buttonHref={path('opportunities', lang)} />
+  <BigCarousel lang={lang} id="cagrilar" eyebrow={k('cEy')} title={k('cH')} link={{ href: path('opportunities', lang), label: k('cLink') }} items={callSlides} empty={k('cEmpty')} />
 
-  <section class="band-navy on-navy" aria-labelledby="part-h">
+  {newsSlidesData.length > 0 && <BigCarousel lang={lang} id="duyurular" band="cream" eyebrow={k('nEy')} title={k('nH')} link={{ href: path('news', lang), label: k('nLink') }} items={newsSlidesData} />}
+
+
+  <BigCarousel lang={lang} id="projeler" eyebrow={k('projEy')} title={k('projH')} link={{ href: path('projects', lang), label: k('projLink') }} items={projectSlides} />
+
+
+  <section class="band-cream local-band" aria-labelledby="part-h">
     <div class="partners wrap">
       <div class="part-txt">
         <p class="eyebrow">{k('partEy')}</p>
@@ -156,19 +173,24 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
         <span class="more">{k('orgMore')}</span>
       </div>
     </div>
-    {orgList.length > 0 && (
-      <div class="strip" aria-labelledby="strip-h">
-        <div class="wrap strip-head"><p class="eyebrow" id="strip-h">{k('stripEy')}</p><span>{k('stripP')}</span></div>
-        <div class="marquee">
-          <ul class="mq-track">
-            {[0, 1].map((copy) => orgList.map(([name, country]) => (
-              <li aria-hidden={copy === 1 ? 'true' : undefined}><strong>{name}</strong><span>{country}</span></li>
-            )))}
-          </ul>
-        </div>
-      </div>
-    )}
   </section>
+
+  <Journey lang={lang} page="ana-sayfa" buttonHref={path('opportunities', lang)} />
+  {orgList.length > 0 && (
+  <section class="band-navy on-navy net-band" aria-labelledby="strip-h">
+    <div class="wrap net-head">
+      <div><p class="eyebrow" id="strip-h">{k('stripEy')}</p><span class="net-sub">{k('stripP')}</span></div>
+      <ul class="net-stats">{stats.map(([n, l]) => <li><strong>{n}</strong><span>{l}</span></li>)}</ul>
+    </div>
+    <div class="marquee">
+      <ul class="mq-track">
+        {[0, 1].map((copy) => orgList.map(([name, country]) => (
+          <li aria-hidden={copy === 1 ? 'true' : undefined}><strong>{name}</strong><span>{country}</span></li>
+        )))}
+      </ul>
+    </div>
+  </section>
+  )}
 
   <CtaBox plain eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('contact', lang)} />
 </Base>
@@ -190,7 +212,26 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
   .pol-1 { right: -14px; top: -28px; transform: rotate(4deg); }
   .pol-2 { left: 18%; bottom: -36px; transform: rotate(-3deg); }
   .pol-3 { right: 8%; bottom: -24px; transform: rotate(2deg); width: 28%; }
-  /* Rakam bandı */
+  /* Çalışma alanları (yerel) */
+  .areas-sec { padding-block: 64px 24px; display: flex; flex-direction: column; gap: 28px; }
+  .areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .area { position: relative; height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 26px; background: var(--abg); border: 2px solid var(--c-navy); border-radius: var(--r-md); text-decoration: none; color: var(--c-ink); box-shadow: 4px 4px 0 var(--c-navy); transition: transform .15s, box-shadow .15s; }
+  .area:hover { color: var(--c-ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--c-navy); }
+  .a-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+  .a-city { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; color: var(--c-brown); }
+  .area strong { font-family: var(--font-heading); font-size: 21px; font-weight: 900; color: var(--c-navy); line-height: 1.15; }
+  .a-text { font-size: 14.5px; line-height: 1.5; color: var(--c-ink-2); }
+  .a-go { position: absolute; right: 18px; bottom: 14px; font-weight: 900; color: var(--c-navy); }
+  .local-band .part-p { color: var(--c-ink-2); }
+  /* Uluslararası ağ: rakamlar ve kayan ortaklar şeridi (Journey bandının devamı) */
+  .net-band { margin-top: -1px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 22px; }
+  .net-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; padding-top: 8px; border-top: 1.5px dashed var(--c-on-navy-dash); padding-top: 40px; }
+  .net-sub { display: block; color: var(--c-on-navy-2); font-size: 15px; margin-top: 4px; }
+  .net-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .net-stats li { display: flex; align-items: baseline; gap: 8px; padding: 8px 16px; border: 1.5px solid var(--c-on-navy-dash); border-radius: var(--r-pill); }
+  .net-stats strong { font-family: var(--font-heading); font-weight: 900; font-size: 22px; color: var(--c-mustard); }
+  .net-stats span { font-size: 14px; color: var(--c-on-navy-2); }
+  /* (eski) Rakam bandı */
   .stats { padding-top: 40px; }
   .stats ul { list-style: none; margin: 0; padding: 22px 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); box-shadow: var(--shadow-card); }
   .stats li { display: flex; flex-direction: column; gap: 2px; padding-left: 18px; border-left: 3px solid var(--c-mustard); }
@@ -233,7 +274,7 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
 
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
-    .stats ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 768px) {
     .seal { width: 84px; height: 84px; font-size: 10px; top: -16px; left: -6px; }
@@ -241,5 +282,6 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
     .events, .partners { padding-block: 72px; }
     .postcard { padding: 22px; }
   }
+  @media (max-width: 560px) { .areas { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .seal { width: 72px; height: 72px; font-size: 9px; } }
 </style>

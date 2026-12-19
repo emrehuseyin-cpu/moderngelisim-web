@@ -18,4 +18,14 @@ facts:
   - { label: "Participating countries", value: "Germany · France · Spain · Czechia · Aruba · Türkiye · Sweden · Estonia · Finland · Netherlands · Curaçao · Sint Maarten" }
   - { label: "Project number", value: "2023-1-DE04-KA153-YOU-000149838" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/structures-strengthening-ties-and-building-an-inclusive-futu/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/structures-strengthening-ties-and-building-an-inclusive-futu/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/structures-strengthening-ties-and-building-an-inclusive-futu/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: structures-strengthening-ties-and-building-an-inclusive-futu
 ---

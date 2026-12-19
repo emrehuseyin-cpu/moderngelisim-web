@@ -18,4 +18,14 @@ facts:
   - { label: "Participating countries", value: "Germany · Serbia · Italy · Spain · Türkiye · Denmark" }
   - { label: "Project number", value: "2023-1-DE04-KA152-YOU-000138374" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/non-formal-key-4-social-inclusion/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/non-formal-key-4-social-inclusion/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/non-formal-key-4-social-inclusion/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: non-formal-key-4-social-inclusion
 ---

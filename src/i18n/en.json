@@ -259,7 +259,7 @@
   "projeler": {
     "eyebrow": "Projects",
     "h1": "Every project is a learning map.",
-    "lead": "Our Erasmus+ partnerships reaching from Eskişehir across Europe, and our local work. Choose a project to see its details, partners and photos.",
+    "lead": "The work we do in Eskişehir and the projects we develop together with our partners. Choose a project to see its details, outputs and photos.",
     "stamp": "Project map",
     "legendT": "Key:",
     "kLocal": "Local activity",
@@ -302,7 +302,21 @@
     "count": "projects",
     "none": "No project matches this selection.",
     "galleryT": "Photos",
-    "coverT": "Cover photo"
+    "coverT": "Cover photo",
+    "outputsT": "Project outputs",
+    "linksT": "Links",
+    "callsT": "Calls in this project",
+    "newsT": "Project news",
+    "relatedT": "Similar projects",
+    "prevP": "Previous project",
+    "nextP": "Next project",
+    "open": "Open",
+    "deadline": "Deadline",
+    "localEy": "In Eskişehir",
+    "localH": "Our local projects",
+    "localAreasH": "Our fields of work in Eskişehir",
+    "intlEy": "With our partners",
+    "intlH": "International partnership projects"
   },
   "takvim": {
     "eyebrow": "Calendar",
@@ -559,7 +573,13 @@
     "euP": "We share our experience from Eskişehir with partners in other countries and bring their good practices back to our city.",
     "ctaEy": "Let’s work together",
     "ctaH": "Propose a partnership.",
-    "ctaBtn": "Get in touch"
+    "ctaBtn": "Get in touch",
+    "netCountries": "countries",
+    "netOrgs": "organisations",
+    "netProjects": "joint projects",
+    "netCountriesT": "Countries we work with",
+    "netOrgsT": "Partner organisations",
+    "netProjN": "projects"
   },
   "iletisim": {
     "eyebrow": "Contact",

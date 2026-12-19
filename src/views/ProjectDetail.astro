@@ -4,14 +4,34 @@ import Legend from '../components/Legend.astro';
 import ProjectFile from '../components/ProjectFile.astro';
 import CtaBox from '../components/CtaBox.astro';
 import { render } from 'astro:content';
-import { useT } from '../i18n';
+import { useT, formatDate, formatShort } from '../i18n';
 import { detailPath, path, type Lang } from '../i18n/routes';
+import { byLang, byOrder } from '../lib/content';
+import { AREA_BG, areaIndex } from '../lib/areas';
 interface Props { lang: Lang; entry: any }
 const { lang, entry } = Astro.props;
 const t = useT(lang);
+const k = (s: string) => t(`projeler.${s}`);
 const { Content } = await render(entry);
 const d = entry.data;
 const alternates = { tr: detailPath('projects', entry.slug, 'tr'), en: detailPath('projects', entry.slug, 'en') };
+const areaNames = t.raw<string[]>('ana-sayfa.areaNames');
+
+// Sıralı proje listesi: önceki / sonraki ve benzer projeler için
+const all = (await byLang('projects', lang)).filter((p) => p.data.showOnProjectsPage).sort(byOrder);
+const idx = all.findIndex((p) => p.slug === entry.slug);
+const prev = idx > 0 ? all[idx - 1] : null;
+const next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
+const others = all.filter((p) => p.slug !== entry.slug);
+const sameArea = others.filter((p) => d.area && p.data.area === d.area);
+const dist = (p: any) => Math.abs(all.indexOf(p) - idx);
+const related = [...sameArea.sort((a, b) => dist(a) - dist(b)), ...others.filter((p) => !sameArea.includes(p))].slice(0, 3);
+
+// Bu projeye bağlanmış çağrılar ve haberler (dosyalarında project: <proje-dosya-adı>)
+const calls = (await byLang('calls', lang)).filter((c) => c.data.project === entry.slug);
+const news = (await byLang('news', lang)).filter((n) => n.data.project === entry.slug);
+const isExt = (u?: string) => !!u && /^https?:/.test(u);
+const cam = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 ---
 <Base lang={lang} page="projects" alternates={alternates} title={d.title} description={d.description}>
   <div class="wrap">
@@ -22,12 +42,143 @@ const alternates = { tr: detailPath('projects', entry.slug, 'tr'), en: detailPat
         {entry.body?.trim() && <div class="prose"><Content /></div>}
       </ProjectFile>
     </div>
+
+    {d.outputs.length > 0 && (
+      <section class="sec" aria-labelledby="out-h">
+        <h2 id="out-h" class="sec-h">{k('outputsT')}</h2>
+        <ul class="outputs">
+          {d.outputs.map((o: any) => {
+            const inner = <>
+              <span class="o-ico" aria-hidden="true"></span>
+              <div>
+                {o.type && <span class="o-type">{o.type}</span>}
+                <strong>{o.title}</strong>
+                {o.description && <p>{o.description}</p>}
+              </div>
+              {o.url && <span class="o-go" aria-hidden="true">→</span>}
+            </>;
+            return <li>{o.url ? <a class="o-card" href={o.url} rel={isExt(o.url) ? 'noopener' : undefined}>{inner}</a> : <div class="o-card">{inner}</div>}</li>;
+          })}
+        </ul>
+      </section>
+    )}
+
+    {d.links.length > 0 && (
+      <section class="sec" aria-labelledby="links-h">
+        <h2 id="links-h" class="sec-h">{k('linksT')}</h2>
+        <ul class="links">{d.links.map((l: any) => <li><a href={l.url} rel={isExt(l.url) ? 'noopener' : undefined}>{l.label} →</a></li>)}</ul>
+      </section>
+    )}
+
+    {calls.length > 0 && (
+      <section class="sec" aria-labelledby="calls-h">
+        <h2 id="calls-h" class="sec-h">{k('callsT')}</h2>
+        <ul class="calls">
+          {calls.map((c) => (
+            <li><a class="call" href={c.data.applyUrl || path('opportunities', lang) + '#cagrilar'} rel={isExt(c.data.applyUrl) ? 'noopener' : undefined}>
+              <span class="c-dl"><span>{k('deadline')}</span><strong>{c.data.deadline instanceof Date ? formatShort(c.data.deadline, lang) : c.data.deadline}</strong></span>
+              <span class="c-body"><span class="c-kind">{c.data.kind}</span><strong>{c.data.title}</strong><span class="c-meta">{c.data.place} · {c.data.dates}</span></span>
+            </a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {news.length > 0 && (
+      <section class="sec" aria-labelledby="news-h">
+        <h2 id="news-h" class="sec-h">{k('newsT')}</h2>
+        <ul class="news">
+          {news.map((n) => <li><a href={detailPath('news', n.slug, lang)}><span class="n-date">{formatDate(n.data.date, lang)}</span><strong>{n.data.title}</strong></a></li>)}
+        </ul>
+      </section>
+    )}
+
+    {(prev || next) && (
+      <nav class="pn" aria-label={t('ortak.menu.2')}>
+        {prev ? <a class="pn-l" href={detailPath('projects', prev.slug, lang)}><span>← {k('prevP')}</span><strong>{prev.data.title}</strong></a> : <span></span>}
+        {next ? <a class="pn-r" href={detailPath('projects', next.slug, lang)}><span>{k('nextP')} →</span><strong>{next.data.title}</strong></a> : <span></span>}
+      </nav>
+    )}
   </div>
+
+  {related.length > 0 && (
+    <section class="band-cream" aria-labelledby="rel-h">
+      <div class="rel wrap-wide">
+        <h2 id="rel-h" class="h2">{k('relatedT')}</h2>
+        <ul class="rel-grid">
+          {related.map((p) => (
+            <li><a class="rcard" href={detailPath('projects', p.slug, lang)}>
+              <div class="r-photo" style={`--ph:${p.data.area ? AREA_BG[p.data.area] : 'var(--c-cream)'}`}>
+                {p.data.image ? <img src={p.data.image} alt={p.data.imageAlt ?? ''} loading="lazy" decoding="async" /> : <span class="r-ph"><Fragment set:html={cam} /></span>}
+                <span class="r-year">{p.data.years}</span>
+              </div>
+              <div class="r-body">
+                {p.data.area && <span class="r-area">{areaNames[areaIndex(p.data.area)]}</span>}
+                <strong>{p.data.title}</strong>
+              </div>
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
   <CtaBox eyebrow={t('projeler.ctaEy')} title={t('projeler.ctaH')} button={t('projeler.ctaBtn')} href={path('contact', lang)} />
 </Base>
 <style>
-  .wrap { max-width: 960px; margin: 0 auto; padding: 48px var(--pad-x) var(--section-y); display: flex; flex-direction: column; gap: 32px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 48px var(--pad-x) var(--section-y); display: flex; flex-direction: column; gap: 40px; }
+  .wrap-wide { max-width: var(--container); margin: 0 auto; padding: 72px var(--pad-x); }
   .back a { font-weight: 700; }
   .prose { font-size: 17px; line-height: 1.7; }
   .prose :global(p) { margin-bottom: 1em; }
+  .sec { display: flex; flex-direction: column; gap: 16px; }
+  .sec-h { font-size: 26px; font-weight: 900; display: flex; align-items: center; gap: 12px; }
+  .sec-h::before { content: ''; width: 14px; height: 14px; border-radius: 3px; background: var(--c-mustard-light); border: 2.5px solid var(--c-navy); }
+
+  .outputs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .o-card { height: 100%; display: flex; gap: 14px; align-items: flex-start; padding: 18px; border: 2px solid var(--c-navy); border-radius: var(--r-sm); background: var(--c-cream); color: var(--c-ink); text-decoration: none; }
+  a.o-card:hover { background: var(--c-mustard-light); color: var(--c-ink); }
+  .o-ico { flex-shrink: 0; width: 34px; height: 40px; border: 2px solid var(--c-navy); border-radius: 4px 10px 4px 4px; background: var(--c-mustard-light); }
+  .o-card > div { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .o-type { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; color: var(--c-brown); }
+  .o-card strong { font-family: var(--font-heading); font-size: 17px; color: var(--c-navy); line-height: 1.25; }
+  .o-card p { font-size: 14px; color: var(--c-ink-2); }
+  .o-go { font-weight: 900; color: var(--c-navy); }
+
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { display: inline-block; padding: 9px 16px; border: 2px solid var(--c-navy); border-radius: var(--r-pill); font-weight: 700; text-decoration: none; color: var(--c-navy); background: var(--c-cream); }
+  .links a:hover { background: var(--c-navy); color: var(--c-on-navy); }
+
+  .calls, .news { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .call { display: flex; align-items: stretch; border: 2px solid var(--c-navy); border-radius: var(--r-sm); overflow: hidden; background: var(--c-cream); color: var(--c-ink); text-decoration: none; }
+  .call:hover { color: var(--c-ink); transform: translateY(-2px); }
+  .c-dl { flex: 0 0 110px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 12px 14px; background: var(--c-mustard-light); border-right: 2px dashed var(--c-navy); }
+  .c-dl span { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-navy); }
+  .c-dl strong { font-family: var(--font-heading); font-size: 17px; color: var(--c-navy); }
+  .c-body { padding: 12px 18px; display: flex; flex-direction: column; gap: 2px; }
+  .c-kind { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; color: var(--c-brown); }
+  .c-body strong { font-family: var(--font-heading); font-size: 17px; color: var(--c-navy); }
+  .c-meta { font-size: 13px; color: var(--c-ink-3); }
+  .news a { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border-left: 4px solid var(--c-mustard); background: var(--c-cream); text-decoration: none; color: var(--c-ink); border-radius: 0 12px 12px 0; }
+  .n-date { font-size: 13px; color: var(--c-ink-3); }
+  .news strong { font-family: var(--font-heading); color: var(--c-navy); font-size: 17px; }
+
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 8px; border-top: 1.5px dashed var(--c-dash); }
+  .pn a { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: var(--r-sm); text-decoration: none; color: var(--c-ink); }
+  .pn a:hover { background: var(--c-cream); color: var(--c-ink); }
+  .pn span { font-size: 13px; font-weight: 700; color: var(--c-ink-3); }
+  .pn strong { font-family: var(--font-heading); font-size: 17px; color: var(--c-navy); line-height: 1.25; }
+  .pn-r { text-align: right; align-items: flex-end; }
+
+  .rel { display: flex; flex-direction: column; gap: 28px; }
+  .rel-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 22px; }
+  .rcard { height: 100%; display: flex; flex-direction: column; border: 2px solid var(--c-navy); border-radius: var(--r-md); overflow: hidden; background: var(--c-paper); text-decoration: none; color: var(--c-ink); box-shadow: var(--shadow-card); transition: transform .2s; }
+  .rcard:hover { transform: translateY(-3px); color: var(--c-ink); }
+  .r-photo { position: relative; aspect-ratio: 16 / 9; background: var(--ph); border-bottom: 2px solid var(--c-navy); }
+  .r-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .r-ph { position: absolute; inset: 10px; border: 2px dashed rgba(47, 73, 123, 0.4); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: rgba(47, 73, 123, 0.6); }
+  .r-year { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--c-navy); color: var(--c-on-navy); font-family: var(--font-heading); font-weight: 900; font-size: 12px; }
+  .r-body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .r-area { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; color: var(--c-brown); }
+  .r-body strong { font-family: var(--font-heading); font-size: 18px; color: var(--c-navy); line-height: 1.2; }
+  @media (max-width: 600px) { .pn { grid-template-columns: 1fr; } .pn-r { text-align: left; align-items: flex-start; } }
 </style>

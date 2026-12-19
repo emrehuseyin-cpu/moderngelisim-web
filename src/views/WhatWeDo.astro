@@ -1,4 +1,5 @@
 ---
+import { real } from '../lib/placeholder';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import AreaIcon from '../components/AreaIcon.astro';
@@ -32,7 +33,7 @@ const groupBg = [...bg, 'var(--c-cream)', 'var(--c-on-navy)'];
           <h2 id={`area-${i}`}>{title}</h2>
           <p>{text}</p>
           <h3 class="ex">{k('exLabel')}</h3>
-          <ul class="pills"><li>{e1}</li><li>{e2}</li><li>{e3}</li></ul>
+          <ul class="pills">{[e1, e2, e3].filter(real).map((e) => <li>{e}</li>)}</ul>
         </div>
       </article>
     ))}

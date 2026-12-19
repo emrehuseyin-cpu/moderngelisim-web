@@ -18,4 +18,14 @@ facts:
   - { label: "Katılımcı ülkeler", value: "Norveç · Azerbaycan · Portekiz · İtalya · Bulgaristan · Polonya · Türkiye · Kuzey Makedonya · İspanya" }
   - { label: "Proje numarası", value: "2022-2-NO02-KA152-YOU-000090624" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/head-above-water/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/head-above-water/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/head-above-water/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: head-above-water
 ---

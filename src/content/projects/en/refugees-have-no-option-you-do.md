@@ -18,4 +18,14 @@ facts:
   - { label: "Participating countries", value: "Greece · Spain · Türkiye · Romania · Italy · United Kingdom · Germany · Sweden" }
   - { label: "Project number", value: "2019-1-EL02-KA105-004937" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/refugees-have-no-option-you-do/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/refugees-have-no-option-you-do/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/refugees-have-no-option-you-do/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: refugees-have-no-option-you-do
 ---

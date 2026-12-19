@@ -6,6 +6,7 @@ import CtaBox from '../components/CtaBox.astro';
 import Stamp from '../components/stamps/About.astro';
 import { useT } from '../i18n';
 import { path, type Lang } from '../i18n/routes';
+import { isPlaceholder } from '../lib/placeholder';
 import { byLang, byOrder } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -69,7 +70,7 @@ const team = (await byLang('team', lang)).sort(byOrder);
           <div class="ring" style={`background:${bg[i % 4]}`}>
             {m.data.photo ? <img src={m.data.photo} alt={m.data.name} width="160" height="160" loading="lazy" decoding="async" /> : <span aria-hidden="true">{k('photo')}</span>}
           </div>
-          <div><h3>{m.data.name}</h3><p>{m.data.role}</p></div>
+          <div><h3>{m.data.name}</h3>{!isPlaceholder(m.data.role) && <p>{m.data.role}</p>}</div>
         </li>
       ))}
     </ul>

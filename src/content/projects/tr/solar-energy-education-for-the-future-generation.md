@@ -18,4 +18,14 @@ facts:
   - { label: "Katılımcı ülkeler", value: "Almanya · Ermenistan · Litvanya · Gürcistan · Moldova · Türkiye · Letonya · İrlanda" }
   - { label: "Proje numarası", value: "2024-1-DE04-KA152-YOU-000218920" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/solar-energy-education-for-the-future-generation/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/solar-energy-education-for-the-future-generation/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/solar-energy-education-for-the-future-generation/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: solar-energy-education-for-the-future-generation
 ---

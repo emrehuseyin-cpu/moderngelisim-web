@@ -259,7 +259,7 @@
   "projeler": {
     "eyebrow": "Projeler",
     "h1": "Her proje bir öğrenme haritası.",
-    "lead": "Eskişehir’den Avrupa’ya uzanan Erasmus+ ortaklıklarımız ve yerel çalışmalarımız. Bir proje seçin; künyesini, ortaklarını ve fotoğraflarını görün.",
+    "lead": "Eskişehir’de yürüttüğümüz çalışmalar ve ortaklarımızla birlikte geliştirdiğimiz projeler. Bir proje seçin; künyesini, çıktılarını ve fotoğraflarını görün.",
     "stamp": "Proje haritası",
     "legendT": "Simgeler:",
     "kLocal": "Yerel faaliyet",
@@ -302,7 +302,21 @@
     "count": "proje",
     "none": "Bu seçime uyan proje yok.",
     "galleryT": "Fotoğraflar",
-    "coverT": "Kapak fotoğrafı"
+    "coverT": "Kapak fotoğrafı",
+    "outputsT": "Proje çıktıları",
+    "linksT": "Bağlantılar",
+    "callsT": "Bu projenin çağrıları",
+    "newsT": "Proje haberleri",
+    "relatedT": "Benzer projeler",
+    "prevP": "Önceki proje",
+    "nextP": "Sonraki proje",
+    "open": "Aç",
+    "deadline": "Son başvuru",
+    "localEy": "Eskişehir’de",
+    "localH": "Yerel projelerimiz",
+    "localAreasH": "Eskişehir’deki çalışma alanlarımız",
+    "intlEy": "Ortaklarımızla",
+    "intlH": "Uluslararası ortaklık projeleri"
   },
   "takvim": {
     "eyebrow": "Takvim",
@@ -559,7 +573,13 @@
     "euP": "Eskişehir’deki deneyimimizi farklı ülkelerdeki ortaklarımızla paylaşıyor, onların iyi örneklerini şehrimize taşıyoruz.",
     "ctaEy": "Kurumunuzla çalışalım",
     "ctaH": "Bir iş birliği önerin.",
-    "ctaBtn": "İletişime geçin"
+    "ctaBtn": "İletişime geçin",
+    "netCountries": "ülke",
+    "netOrgs": "kuruluş",
+    "netProjects": "ortak proje",
+    "netCountriesT": "Birlikte çalıştığımız ülkeler",
+    "netOrgsT": "Ortak kuruluşlar",
+    "netProjN": "proje"
   },
   "iletisim": {
     "eyebrow": "İletişim",

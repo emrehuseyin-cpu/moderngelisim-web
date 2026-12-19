@@ -11,7 +11,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const k = (s: string) => t(`takvim.${s}`);
-const events = (await byLang('events', lang)).sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
+const events = (await byLang('events', lang)).filter((e) => !e.data.sample).sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
 const data = events.map((e) => {
   const p = dateParts(e.data.start);
   return { y: p.y, m: p.m, d: p.d, a: AREAS.indexOf(e.data.area), title: e.data.title, meta: `${formatTime(e.data.start, lang)} · ${e.data.location}`, href: detailPath('events', e.slug, lang) };

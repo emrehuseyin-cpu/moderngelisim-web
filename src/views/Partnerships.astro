@@ -1,4 +1,6 @@
 ---
+import { network } from '../lib/network';
+import { isPlaceholder } from '../lib/placeholder';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -12,7 +14,9 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const k = (s: string) => t(`is-birlikleri.${s}`);
 const partners = (await byLang('partners', lang)).sort(byOrder);
-const local = partners.filter((p) => p.data.scope === 'local');
+const net = await network(lang);
+const intlNames = new Set(partners.filter((p) => p.data.scope === 'international').map((p) => p.data.name));
+const local = partners.filter((p) => p.data.scope === 'local' && !isPlaceholder(p.data.name));
 const intl = partners.filter((p) => p.data.scope === 'international');
 const offers = t.raw<string[]>('is-birlikleri.offers');
 const steps = t.raw<[string, string][]>('is-birlikleri.steps');
@@ -64,11 +68,47 @@ const pcRot = ['-1deg', '0.8deg', '-0.6deg'];
         </li>
       ))}
     </ul>
+    {net.countries.length > 0 && (
+      <div class="net">
+        <ul class="net-stats">
+          <li><strong>{net.countries.length}</strong><span>{k('netCountries')}</span></li>
+          <li><strong>{net.orgs.length}</strong><span>{k('netOrgs')}</span></li>
+          <li><strong>{net.projectCount}</strong><span>{k('netProjects')}</span></li>
+        </ul>
+        <div class="net-body">
+          <h3 class="net-h">{k('netCountriesT')}</h3>
+          <ul class="countries">
+            {net.countries.map(([c, n]) => <li style={`--w:${Math.min(1, n / net.countries[0][1])}`}><span class="cn">{c}</span><span class="cc">{n}</span></li>)}
+          </ul>
+          <h3 class="net-h">{k('netOrgsT')}</h3>
+          <ul class="orgs">
+            {net.orgs.filter(([o]) => !intlNames.has(o)).map(([o, c]) => <li><strong>{o}</strong><span>{c}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    )}
   </section>
 
   <CtaBox eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('contact', lang)} />
 </Base>
 <style>
+  .net { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); gap: 36px; align-items: start; margin-top: 24px; padding-top: 36px; border-top: 1.5px dashed var(--c-dash); }
+  .net-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 24px; }
+  .net-stats li { display: flex; flex-direction: column; padding: 16px 20px; background: var(--c-navy); color: var(--c-on-navy); border-radius: var(--r-md); }
+  .net-stats li:nth-child(2) { background: var(--c-sage); color: var(--c-ink); }
+  .net-stats li:nth-child(3) { background: var(--c-lilac); color: var(--c-ink); }
+  .net-stats strong { font-family: var(--font-heading); font-weight: 900; font-size: 40px; line-height: 1; }
+  .net-stats span { font-family: var(--font-eyebrow); font-style: italic; font-size: 16px; }
+  .net-body { display: flex; flex-direction: column; gap: 16px; }
+  .net-h { font-size: 20px; font-weight: 800; }
+  .countries { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .countries li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border: 1.5px solid var(--c-navy); border-radius: var(--r-pill); background: color-mix(in srgb, var(--c-mustard-light) calc(var(--w) * 100%), var(--c-cream)); font-size: 14px; font-weight: 600; }
+  .cc { min-width: 26px; padding: 2px 7px; border-radius: var(--r-pill); background: var(--c-navy); color: var(--c-on-navy); font-size: 12px; font-weight: 800; text-align: center; }
+  .orgs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .orgs li { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: var(--c-cream); border-left: 4px solid var(--c-sage); border-radius: 0 10px 10px 0; }
+  .orgs strong { font-family: var(--font-heading); font-size: 15px; color: var(--c-navy); line-height: 1.25; }
+  .orgs span { font-family: var(--font-eyebrow); font-style: italic; font-size: 13px; color: var(--c-brown); }
+  @media (max-width: 800px) { .net { grid-template-columns: 1fr; } .net-stats { position: static; flex-direction: row; flex-wrap: wrap; } .net-stats li { flex: 1 1 140px; } }
   .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
   .block { padding-block: 96px; display: flex; flex-direction: column; gap: 32px; }
   .block.first { padding-top: 0; }

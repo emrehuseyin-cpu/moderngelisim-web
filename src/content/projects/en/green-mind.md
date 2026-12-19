@@ -21,4 +21,14 @@ steps:   # type: local (yerel faaliyet) | intl (uluslararası hareketlilik) | ou
   - { type: local, date: "[DATE]", title: "Local sharing workshop", place: "Eskişehir" }
   - { type: intl, date: "[DATE]", title: "Joint learning activity", place: "Madeira, Portugal" }
   - { type: out, date: "2026 — 2028", title: "Ecology Calendar and digital booklet", place: "Open to all" }
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/green-mind/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/green-mind/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/green-mind/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: green-mind
 ---

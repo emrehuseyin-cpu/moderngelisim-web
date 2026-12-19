@@ -18,4 +18,14 @@ facts:
   - { label: "Participating countries", value: "Portugal · Lithuania · Croatia · Spain · North Macedonia · Türkiye · Estonia · Italy" }
   - { label: "Project number", value: "2018-3-PT02-KA105-005664" }
 steps: []   # fotoğraf, çıktı ve hareketlilik adımları sonra eklenecek
+# --- Doldurulabilir alanlar (başındaki # işaretini silin) ---
+# image: /images/projeler/social-inclusion-of-young-people-with-fewer-opportunities-th/kapak.jpg          # kapak fotoğrafı
+# imageAlt: "Fotoğrafın kısa açıklaması"
+# gallery:                                           # proje fotoğrafları
+#   - { src: /images/projeler/social-inclusion-of-young-people-with-fewer-opportunities-th/1.jpg, alt: "Açıklama" }
+# outputs:                                           # proje çıktıları
+#   - { title: "Dijital kitapçık", type: "Yayın", description: "Kısa açıklama", url: "/dosyalar/social-inclusion-of-young-people-with-fewer-opportunities-th/kitapcik.pdf" }
+# links:                                             # ek bağlantılar
+#   - { label: "Instagram", url: "https://instagram.com/..." }
+# Bu projeye çağrı ya da haber bağlamak için çağrı/haber dosyasına şunu yazın:  project: social-inclusion-of-young-people-with-fewer-opportunities-th
 ---

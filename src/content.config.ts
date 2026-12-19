@@ -33,6 +33,15 @@ const projects = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     gallery: z.array(z.object({ src: z.string(), alt: z.string().default('') })).default([]),
+    // Proje çıktıları: kitapçık, video, rehber, sergi vb. url ya da public/ altındaki dosya
+    outputs: z.array(z.object({
+      title: z.string(),
+      type: z.string().optional(),
+      description: z.string().optional(),
+      url: z.string().optional(),
+    })).default([]),
+    // Ek bağlantılar: proje sitesi dışındaki sayfalar (sosyal medya, sonuç platformu, basın)
+    links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
     facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
     steps: z.array(z.object({
       type: z.enum(['local', 'intl', 'out']),
@@ -66,6 +75,7 @@ const calls = defineCollection({
     dates: z.string(),
     order: z.number().default(100),
     applyUrl: z.string().optional(),
+    project: z.string().optional(), // ilgili projenin dosya adı (ör. green-mind)
     image: z.string().optional(),
     imageAlt: z.string().optional(),
   }),
@@ -79,6 +89,7 @@ const news = defineCollection({
     date: dateOrText,
     summary: z.string(),
     featured: z.boolean().default(false),
+    project: z.string().optional(), // ilgili projenin dosya adı (ör. green-mind)
     order: z.number().default(100),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
