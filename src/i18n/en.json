@@ -8,7 +8,7 @@
     "quote": "“[In a participant’s own words: what did they learn, and what did they bring back to Eskişehir?]”",
     "quoteBy": "[Full name · Activity, year]",
     "cEy": "Open calls",
-    "cH": "Opportunities open now",
+    "cH": "Calls open for applications",
     "cLink": "All opportunities →",
     "cLocal": "In Eskişehir",
     "cLocalSub": "Workshops, volunteering, events",
@@ -32,11 +32,11 @@
         "Back home, we share what we learned with the community through workshops and activities in schools and neighbourhoods."
       ]
     ],
-    "nEy": "News and announcements",
-    "nH": "Latest news",
+    "nEy": "From the association",
+    "nH": "News and announcements",
     "nLink": "All news →",
     "projEy": "Projects",
-    "projH": "Projects we run",
+    "projH": "Our projects",
     "projLink": "All projects →",
     "prevLabel": "Previous project",
     "nextLabel": "Next project",
@@ -115,7 +115,9 @@
     "orgMore": "+ your institution",
     "ctaEy": "Join us",
     "ctaH": "Volunteer with us or share your idea.",
-    "ctaBtn": "Write to us"
+    "ctaBtn": "Write to us",
+    "scopeLocal": "In Eskişehir",
+    "scopeIntl": "International"
   },
   "hakkimizda": {
     "eyebrow": "About us",
@@ -250,7 +252,7 @@
   "projeler": {
     "eyebrow": "Projects",
     "h1": "Every project is a learning map.",
-    "lead": "Each project is made up of activities, from workshops in Eskişehir to international meetings, and the products they create. Choose a project to see its steps.",
+    "lead": "Our Erasmus+ partnerships reaching from Eskişehir across Europe, and our local work. Choose a project to see its details, partners and photos.",
     "stamp": "Project map",
     "legendT": "Key:",
     "kLocal": "Local activity",
@@ -286,7 +288,14 @@
     ],
     "ctaEy": "Have a project idea?",
     "ctaH": "Let’s develop it together.",
-    "ctaBtn": "Write to us"
+    "ctaBtn": "Write to us",
+    "all": "All",
+    "search": "Search projects",
+    "searchPh": "Project name, country or organisation…",
+    "count": "projects",
+    "none": "No project matches this selection.",
+    "galleryT": "Photos",
+    "coverT": "Cover photo"
   },
   "takvim": {
     "eyebrow": "Calendar",
@@ -642,6 +651,9 @@
     "updated": "Last updated",
     "newsPrev": "Previous story",
     "newsNext": "Next story",
-    "newsGo": "Story"
+    "newsGo": "Story",
+    "prev": "Previous",
+    "next": "Next",
+    "go": "Go to slide"
   }
 }

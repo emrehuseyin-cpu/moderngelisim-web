@@ -10,10 +10,17 @@ const col: Record<string, string> = { local: 'var(--c-mustard-light)', mixed: 'v
 const plc: Record<string, string> = { local: 'var(--c-sage)', intl: 'var(--c-lilac)', out: 'var(--c-mustard-light)' };
 const kindLabel: Record<string, string> = { local: t('projeler.kLocal'), intl: t('projeler.kIntl'), out: t('projeler.kOut') };
 const H = headingLevel === 1 ? 'h1' : 'h2';
+const areaBg: Record<string, string> = { egitim: 'var(--c-mustard-light)', dayanisma: 'var(--c-peach)', kultur: 'var(--c-lilac)', cevre: 'var(--c-sage)' };
+const cam = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 ---
 <article class="file pastel" id={id} hidden={hidden} style={`--file-bg:${col[d.kind]}`} data-project-panel={entry.slug}>
   <div class="tab" aria-hidden="true"></div>
   <div class="body">
+    <figure class="cover" style={`--ph:${areaBg[d.area] ?? 'var(--c-cream)'}`}>
+      {d.image
+        ? <img src={d.image} alt={d.imageAlt ?? ''} loading={headingLevel === 1 ? 'eager' : 'lazy'} decoding="async" />
+        : <span class="ph"><Fragment set:html={cam} /><span>{t('projeler.coverT')}</span></span>}
+    </figure>
     <div class="top">
       <span class="tag">{d.program}</span>
       <span class="years">{d.years}</span>
@@ -38,6 +45,12 @@ const H = headingLevel === 1 ? 'h1' : 'h2';
         ))}
       </ol>
     </>}
+    {d.gallery.length > 0 && <>
+      <p class="route-t">{t('projeler.galleryT')}</p>
+      <ul class="gallery">
+        {d.gallery.map((g: any) => <li><a href={g.src} target="_blank" rel="noopener"><img src={g.src} alt={g.alt} loading="lazy" decoding="async" /></a></li>)}
+      </ul>
+    </>}
     {d.website && <a href={d.website} rel="noopener" class="link-more">{d.websiteLabel ?? d.website}</a>}
     <slot />
   </div>
@@ -47,6 +60,13 @@ const H = headingLevel === 1 ? 'h1' : 'h2';
   .file[hidden] { display: none; }
   .tab { position: absolute; top: 0; left: 28px; width: 200px; height: 34px; border-radius: 14px 14px 0 0; border: 2px solid var(--c-navy); border-bottom: none; background: var(--file-bg); }
   .body { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 32px 34px; border: 2px solid var(--c-navy); border-radius: 4px 20px 20px 20px; background: var(--file-bg); box-shadow: 0 22px 40px -28px rgba(47, 73, 123, 0.7); }
+  .cover { margin: -12px -14px 6px; aspect-ratio: 2 / 1; border-radius: 14px; border: 2px solid var(--c-navy); background: var(--ph); overflow: hidden; position: relative; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph { position: absolute; inset: 14px; border: 2px dashed rgba(47, 73, 123, 0.45); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: rgba(47, 73, 123, 0.7); font-family: var(--font-eyebrow); font-style: italic; font-size: 17px; }
+  .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .gallery a { display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; border: 2px solid var(--c-navy); }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+  .gallery a:hover img { transform: scale(1.04); }
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; }
   .tag { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: var(--r-pill); border: 1.5px solid var(--c-navy); background: var(--c-cream); }
   .years { font-family: var(--font-heading); font-weight: 900; font-size: 14px; letter-spacing: 0.06em; color: var(--c-navy); }
@@ -69,5 +89,5 @@ const H = headingLevel === 1 ? 'h1' : 'h2';
   .when { font-size: 13px; font-weight: 700; color: var(--c-ink-3); }
   .card strong { font-family: var(--font-heading); font-size: 17px; color: var(--c-navy); }
   .place { align-self: center; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: var(--r-pill); border: 1.5px solid var(--c-navy); }
-  @media (max-width: 600px) { .body { padding: 24px 18px; } .tab { left: 16px; width: 140px; } }
+  @media (max-width: 600px) { .body { padding: 24px 18px; } .cover { margin: -8px -4px 4px; } .tab { left: 16px; width: 140px; } }
 </style>

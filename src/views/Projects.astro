@@ -3,51 +3,62 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBox from '../components/CtaBox.astro';
-import Legend from '../components/Legend.astro';
-import ProjectFile from '../components/ProjectFile.astro';
 import Stamp from '../components/stamps/Projects.astro';
 import { useT } from '../i18n';
 import { path, detailPath, type Lang } from '../i18n/routes';
 import { byLang, byOrder } from '../lib/content';
+import { AREAS, AREA_BG, areaIndex } from '../lib/areas';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const k = (s: string) => t(`projeler.${s}`);
 const projects = (await byLang('projects', lang)).filter((p) => p.data.showOnProjectsPage).sort(byOrder);
-const has = (p: any, type: string) => p.data.steps.some((s: any) => s.type === type);
-const col: Record<string, string> = { local: 'var(--c-mustard-light)', mixed: 'var(--c-peach)', intl: 'var(--c-sage)' };
-const filters = t.raw<string[]>('projeler.filters');
+const areaNames = t.raw<string[]>('ana-sayfa.areaNames');
 const how = t.raw<[string, string, string][]>('projeler.how');
 const howBg = ['var(--c-sage)', 'var(--c-lilac)', 'var(--c-mustard-light)'];
+const usedAreas = AREAS.filter((a) => projects.some((p) => p.data.area === a));
+// Arama metni: başlık, özet ve künye (koordinatör, ülkeler, proje no)
+const haystack = (p: any) => [p.data.title, p.data.summary, p.data.tag, p.data.years, ...p.data.facts.map((f: any) => f.value)].join(' ').toLocaleLowerCase(lang);
+const cam = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 ---
 <Base lang={lang} page="projects" title={t('ortak.menu.2')} description={k('lead')}>
   <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-sage)" tilt={-1.5}><Stamp /></PageHero>
 
-  <div class="wrap legend-wrap"><Legend lang={lang} /></div>
-
   <section class="wrap explorer" data-projects>
-    <div class="side">
+    <div class="toolbar">
       <div class="filters" role="group" aria-label={k('filterLabel')}>
-        {filters.map((f, i) => <button type="button" data-filter={['all', 'local', 'intl'][i]} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
+        <button type="button" data-filter="all" aria-pressed="true">{k('all')}</button>
+        {usedAreas.map((a) => <button type="button" data-filter={a} aria-pressed="false" style={`--dot:${AREA_BG[a]}`}><span class="dot" aria-hidden="true"></span>{areaNames[areaIndex(a)]}</button>)}
       </div>
-      <ul class="tabs">
-        {projects.map((p, i) => (
-          <li data-local={String(has(p, 'local'))} data-intl={String(has(p, 'intl'))}>
-            <a href={detailPath('projects', p.slug, lang)} data-select={p.slug} aria-controls={`pf-${p.slug}`} aria-current={i === 0 ? 'true' : undefined} style={`--sel-bg:${col[p.data.kind]}`}>
-              <span class="y">{p.data.years}</span>
-              <span class="n">{p.data.title}</span>
-              <span class="chips">
-                {has(p, 'local') && <span style="background:var(--c-sage)">{k('chipL')}</span>}
-                {has(p, 'intl') && <span style="background:var(--c-lilac)">{k('chipI')}</span>}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <label class="search">
+        <span class="visually-hidden">{k('search')}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" data-search placeholder={k('searchPh')} autocomplete="off" />
+      </label>
     </div>
-    <div class="panel" aria-live="polite">
-      {projects.map((p, i) => <ProjectFile lang={lang} entry={p} id={`pf-${p.slug}`} hidden={i !== 0} />)}
-    </div>
+    <p class="count" aria-live="polite"><strong data-count>{projects.length}</strong> {k('count')}</p>
+
+    <ul class="grid">
+      {projects.map((p) => (
+        <li data-area={p.data.area ?? ''} data-text={haystack(p)}>
+          <a class="card" href={detailPath('projects', p.slug, lang)}>
+            <div class="photo" style={`--ph:${p.data.area ? AREA_BG[p.data.area] : 'var(--c-cream)'}`}>
+              {p.data.image
+                ? <img src={p.data.image} alt={p.data.imageAlt ?? ''} loading="lazy" decoding="async" />
+                : <span class="ph"><Fragment set:html={cam} /><span>{t('ana-sayfa.photo')}</span></span>}
+              <span class="year">{p.data.years}</span>
+            </div>
+            <div class="body">
+              <span class="tag">{p.data.tag}</span>
+              <h2>{p.data.title}</h2>
+              <p>{p.data.summary}</p>
+              {p.data.area && <span class="area"><span class="dot" style={`--dot:${AREA_BG[p.data.area]}`} aria-hidden="true"></span>{areaNames[areaIndex(p.data.area)]}</span>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="none" data-none hidden>{k('none')}</p>
   </section>
 
   <section class="band-cream" aria-labelledby="how-h">
@@ -64,55 +75,66 @@ const howBg = ['var(--c-sage)', 'var(--c-lilac)', 'var(--c-mustard-light)'];
 
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('[data-projects]')) {
-    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-select]')];
-    const panels = [...root.querySelectorAll<HTMLElement>('[data-project-panel]')];
+    const items = [...root.querySelectorAll<HTMLElement>('.grid > li')];
     const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-    const select = (slug: string) => {
-      links.forEach((l) => (l.dataset.select === slug ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
-      panels.forEach((p) => (p.hidden = p.dataset.projectPanel !== slug));
+    const search = root.querySelector<HTMLInputElement>('[data-search]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const none = root.querySelector<HTMLElement>('[data-none]')!;
+    const lang = document.documentElement.lang || 'tr';
+    let area = 'all';
+    const apply = () => {
+      const q = search.value.trim().toLocaleLowerCase(lang);
+      let n = 0;
+      items.forEach((li) => {
+        const show = (area === 'all' || li.dataset.area === area) && (!q || li.dataset.text!.includes(q));
+        li.hidden = !show;
+        if (show) n++;
+      });
+      count.textContent = String(n);
+      none.hidden = n > 0;
     };
-    links.forEach((l) => l.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      select(l.dataset.select!);
-      if (window.innerWidth < 900) {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        root.querySelector('.panel')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      }
-    }));
     filters.forEach((b) => b.addEventListener('click', () => {
       filters.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      const f = b.dataset.filter;
-      const visible: string[] = [];
-      links.forEach((l) => {
-        const li = l.parentElement as HTMLElement;
-        const show = f === 'all' || li.dataset[f as 'local' | 'intl'] === 'true';
-        li.hidden = !show;
-        if (show) visible.push(l.dataset.select!);
-      });
-      const cur = links.find((l) => l.getAttribute('aria-current') === 'true')?.dataset.select;
-      if (!cur || !visible.includes(cur)) { if (visible[0]) select(visible[0]); else panels.forEach((p) => (p.hidden = true)); }
+      area = b.dataset.filter!;
+      apply();
     }));
+    search.addEventListener('input', apply);
   }
 </script>
 
 <style>
   .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
-  .legend-wrap { padding-bottom: 40px; }
-  .explorer { padding-bottom: var(--section-y); display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
-  .side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; }
+  .explorer { padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 20px; }
+  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; background: var(--c-cream); border: 1.5px dashed var(--c-dash); border-radius: 18px; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-  .filters button { padding: 9px 14px; border-radius: var(--r-pill); font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid var(--c-navy); background: transparent; color: var(--c-navy); }
+  .filters button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: var(--r-pill); font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid var(--c-navy); background: transparent; color: var(--c-navy); }
   .filters button[aria-pressed='true'] { background: var(--c-navy); color: var(--c-on-navy); }
-  .tabs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .tabs li[hidden] { display: none; }
-  .tabs a { text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border-radius: 16px 16px 16px 4px; border: 2px solid var(--c-navy); background: var(--c-cream); color: var(--c-ink); transition: transform .2s, box-shadow .2s; }
-  .tabs a[aria-current='true'] { --c-brown: #6E4532; background: var(--sel-bg); transform: translateX(10px); box-shadow: -6px 6px 0 var(--c-navy); }
-  .y { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; color: var(--c-brown); }
-  .n { font-family: var(--font-heading); font-size: 20px; font-weight: 900; color: var(--c-navy); }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
-  .chips span { padding: 3px 9px; border-radius: var(--r-pill); }
-  .panel { flex: 999 1 560px; min-width: 0; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--dot); border: 2px solid var(--c-navy); flex-shrink: 0; }
+  .filters button[aria-pressed='true'] .dot { border-color: var(--c-on-navy); }
+  .search { flex: 1 1 280px; max-width: 420px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border: 2px solid var(--c-navy); border-radius: var(--r-pill); background: var(--c-paper); color: var(--c-navy); }
+  .search input { flex: 1; min-width: 0; border: none; background: none; padding: 11px 0; font: inherit; font-size: 15px; color: var(--c-ink); outline: none; }
+  .search:focus-within { outline: 3px solid var(--c-mustard); outline-offset: 2px; }
+  .count { font-size: 15px; color: var(--c-ink-3); }
+  .count strong { font-family: var(--font-heading); font-size: 18px; color: var(--c-navy); }
+
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 26px; }
+  .grid li[hidden] { display: none; }
+  .card { height: 100%; display: flex; flex-direction: column; text-decoration: none; color: var(--c-ink); background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-card); transition: transform .2s, box-shadow .2s; }
+  .card:hover { color: var(--c-ink); transform: translateY(-3px); box-shadow: 0 22px 36px -24px rgba(47, 73, 123, 0.8); }
+  .card:focus-visible { outline: 4px solid var(--c-mustard); outline-offset: 4px; }
+  .photo { position: relative; aspect-ratio: 16 / 10; background: var(--ph); border-bottom: 2px solid var(--c-navy); overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+  .card:hover .photo img { transform: scale(1.04); }
+  .ph { position: absolute; inset: 12px; border: 2px dashed rgba(47, 73, 123, 0.4); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: rgba(47, 73, 123, 0.65); font-family: var(--font-eyebrow); font-style: italic; font-size: 15px; }
+  .year { position: absolute; top: 12px; right: 12px; padding: 5px 11px; border-radius: var(--r-pill); background: var(--c-navy); color: var(--c-on-navy); font-family: var(--font-heading); font-weight: 900; font-size: 13px; letter-spacing: 0.04em; }
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .tag { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: var(--r-pill); border: 1.5px solid var(--c-navy); }
+  .body h2 { font-family: var(--font-heading); font-size: 21px; line-height: 1.2; font-weight: 900; color: var(--c-navy); }
+  .card:hover h2 { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+  .body p { font-size: 14px; line-height: 1.5; color: var(--c-ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .area { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-eyebrow); font-style: italic; font-size: 15px; color: var(--c-brown); }
+  .none { padding: 40px; text-align: center; font-size: 17px; color: var(--c-ink-3); border: 1.5px dashed var(--c-dash); border-radius: 18px; }
+
   .how { padding-block: 88px; display: flex; flex-direction: column; gap: 32px; }
   .how-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
   .how-grid li { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 18px; }
@@ -120,5 +142,5 @@ const howBg = ['var(--c-sage)', 'var(--c-lilac)', 'var(--c-mustard-light)'];
   .how-grid h3 { font-size: 22px; font-weight: 700; }
   .how-grid p { font-size: 15px; line-height: 1.55; }
   .spacer { height: var(--section-y); }
-  @media (max-width: 768px) { .how { padding-block: 72px; } .tabs a[aria-current='true'] { transform: translateX(6px); } }
+  @media (max-width: 768px) { .how { padding-block: 72px; } .toolbar { padding: 14px; } .search { max-width: none; } }
 </style>

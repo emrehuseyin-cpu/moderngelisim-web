@@ -1,0 +1,174 @@
+---
+// Ana sayfadaki büyük, fotoğraflı karusel (Projeler, Çağrılar, Haberler & Duyurular için ortak).
+// Dokunmatikte kaydırılır (scroll-snap); oklar, noktalar ve klavye okları da çalışır.
+// Fotoğrafı olmayan kayıtlarda renkli bir "fotoğraf alanı" gösterilir.
+import { useT } from '../i18n';
+import type { Lang } from '../i18n/routes';
+
+export interface Slide {
+  href: string;
+  external?: boolean;
+  image?: string;
+  imageAlt?: string;
+  bg: string;            // fotoğraf yoksa alan rengi
+  badge?: string;        // fotoğrafın üstündeki etiket
+  badgeBg?: string;
+  stamp?: { label: string; value: string }; // ör. SON BAŞVURU / 15 Şub
+  eyebrow?: string;      // başlığın üstündeki küçük italik satır
+  title: string;
+  text?: string;
+  meta?: string;
+}
+interface Props {
+  lang: Lang;
+  id: string;
+  eyebrow: string;
+  title: string;
+  link?: { href: string; label: string };
+  items: Slide[];
+  band?: 'paper' | 'cream';
+}
+const { lang, id, eyebrow, title, link, items, band = 'paper' } = Astro.props;
+const t = useT(lang);
+const photoLabel = t('ana-sayfa.photo');
+---
+<section class:list={['bigcar', `band-${band}`]} data-bigcar aria-labelledby={`${id}-h`} id={id}>
+  <div class="inner">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{eyebrow}</p>
+        <h2 class="h2" id={`${id}-h`}>{title}</h2>
+      </div>
+      <div class="controls">
+        {link && <a href={link.href} class="link-more">{link.label}</a>}
+        {items.length > 1 && <>
+          <button type="button" class="nav" data-prev aria-label={t('ui.prev')} disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="nav" data-next aria-label={t('ui.next')}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </>}
+      </div>
+    </div>
+    <ul class="track" data-track role="region" aria-roledescription={t('ui.carousel')} aria-label={title} tabindex="0">
+      {items.map((s, i) => (
+        <li class="slide" data-slide aria-roledescription={t('ui.slide')} aria-label={`${i + 1} / ${items.length}`}>
+          <a class="card" href={s.href} rel={s.external ? 'noopener' : undefined}>
+            <div class="photo" style={`--ph:${s.bg}`}>
+              {s.image
+                ? <img src={s.image} alt={s.imageAlt ?? ''} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                : <span class="ph" aria-hidden="true">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                    <span>{photoLabel}</span>
+                  </span>}
+              {s.badge && <span class="badge" style={s.badgeBg ? `background:${s.badgeBg}` : undefined}>{s.badge}</span>}
+              {s.stamp && <span class="stamp"><span class="sl">{s.stamp.label}</span><span class="sv">{s.stamp.value}</span></span>}
+            </div>
+            <div class="body">
+              {s.eyebrow && <span class="ey">{s.eyebrow}</span>}
+              <h3>{s.title}</h3>
+              {s.text && <p>{s.text}</p>}
+              {s.meta && <span class="meta">{s.meta}</span>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {items.length > 1 && (
+      <div class="dots" role="group" aria-label={title}>
+        {items.map((_, i) => <button type="button" data-dot={i} aria-label={`${t('ui.go')} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-bigcar]')) {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-next]');
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    if (slides.length < 2) continue;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const current = () => {
+      const x = track.scrollLeft;
+      let best = 0, d = Infinity;
+      slides.forEach((s, k) => { const dd = Math.abs(s.offsetLeft - slides[0].offsetLeft - x); if (dd < d) { d = dd; best = k; } });
+      return best;
+    };
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const go = (n: number) => {
+      const k = Math.max(0, Math.min(slides.length - 1, n));
+      track.scrollTo({ left: slides[k].offsetLeft - slides[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const sync = () => {
+      const i = atEnd() ? slides.length - 1 : current();
+      dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      if (prev) prev.disabled = track.scrollLeft <= 4;
+      if (next) next.disabled = atEnd();
+    };
+    prev?.addEventListener('click', () => go(current() - 1));
+    next?.addEventListener('click', () => go(current() + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    track.addEventListener('keydown', (e) => {
+      if (e.target !== track) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+    });
+    let raf = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
+</script>
+
+<style>
+  .bigcar { padding-block: 88px; }
+  .band-cream { background: var(--c-cream); border-block: 1.5px solid var(--c-rule); }
+  .inner { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); display: flex; flex-direction: column; gap: 32px; }
+  .controls { display: flex; align-items: center; gap: 12px; }
+  .controls .link-more { margin-right: 8px; }
+  .nav { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--c-navy); display: flex; align-items: center; justify-content: center; cursor: pointer; background: var(--c-navy); color: var(--c-on-navy); }
+  .nav:hover:not(:disabled) { background: var(--c-navy-hover); }
+  .nav:disabled { cursor: default; background: transparent; color: #8E99B0; border-color: #C9CFDC; }
+
+  .track { list-style: none; margin: 0 -12px; padding: 12px; display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 12px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 3px solid var(--c-navy); outline-offset: 2px; border-radius: 12px; }
+  .slide { flex: 0 0 min(760px, 78%); scroll-snap-align: start; display: flex; }
+  .card { flex: 1; display: flex; flex-direction: column; text-decoration: none; color: var(--c-ink); background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-card); transition: transform .2s, box-shadow .2s; }
+  .band-cream .card { background: var(--c-paper); }
+  .card:hover { color: var(--c-ink); transform: translateY(-3px); box-shadow: 0 24px 40px -26px rgba(47, 73, 123, 0.8); }
+  .card:focus-visible { outline: 4px solid var(--c-mustard); outline-offset: 4px; }
+
+  .photo { position: relative; aspect-ratio: 16 / 9; background: var(--ph); border-bottom: 2px solid var(--c-navy); overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .card:hover .photo img { transform: scale(1.03); }
+  .ph { position: absolute; inset: 18px; border: 2px dashed rgba(47, 73, 123, 0.45); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: rgba(47, 73, 123, 0.7); font-family: var(--font-eyebrow); font-style: italic; font-size: 17px; }
+  .badge { position: absolute; top: 16px; left: 16px; padding: 6px 13px; border-radius: var(--r-pill); border: 1.5px solid var(--c-navy); background: var(--c-cream); font-size: 13px; font-weight: 700; color: var(--c-navy); }
+  .stamp { position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 14px; background: var(--c-mustard); color: var(--c-ink); border-radius: 10px; transform: rotate(-3deg); box-shadow: inset 0 0 0 2px var(--c-mustard), inset 0 0 0 4px var(--c-ink); }
+  .sl { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; }
+  .sv { font-family: var(--font-heading); font-weight: 900; font-size: 18px; }
+
+  .body { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .ey { font-family: var(--font-eyebrow); font-style: italic; font-size: 16px; color: var(--c-brown); }
+  h3 { font-family: var(--font-heading); font-size: clamp(1.4rem, 1.1rem + 1vw, 1.875rem); line-height: 1.15; font-weight: 900; color: var(--c-navy); }
+  .card:hover h3 { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .body p { font-size: 16px; line-height: 1.55; color: var(--c-ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 600; color: var(--c-ink-3); }
+
+  .dots { display: flex; justify-content: center; flex-wrap: wrap; }
+  .dots button { height: 24px; min-width: 24px; border: none; padding: 0 2px; cursor: pointer; background: none; display: flex; align-items: center; justify-content: center; }
+  .dots button::before { content: ''; width: 10px; height: 10px; border-radius: var(--r-pill); background: var(--c-dash); transition: width .2s; }
+  .dots button[aria-current='true']::before { width: 28px; background: var(--c-navy); }
+
+  @media (max-width: 768px) {
+    .bigcar { padding-block: 64px; }
+    .slide { flex-basis: 86%; }
+    .photo { aspect-ratio: 4 / 3; }
+    .body { padding: 18px 20px 22px; }
+    .nav { width: 44px; height: 44px; }
+  }
+</style>

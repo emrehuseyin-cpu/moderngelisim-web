@@ -16,7 +16,7 @@ const alternates = { tr: detailPath('projects', entry.slug, 'tr'), en: detailPat
 <Base lang={lang} page="projects" alternates={alternates} title={d.title} description={d.description}>
   <div class="wrap">
     <p class="back"><a href={path('projects', lang)}>← {t('ana-sayfa.projLink').replace(/\s*→$/, '')}</a></p>
-    <Legend lang={lang} />
+    {d.steps.length > 0 && <Legend lang={lang} />}
     <div class="file-wrap">
       <ProjectFile lang={lang} entry={entry} headingLevel={1}>
         {entry.body?.trim() && <div class="prose"><Content /></div>}

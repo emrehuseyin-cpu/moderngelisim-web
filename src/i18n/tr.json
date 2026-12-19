@@ -8,7 +8,7 @@
     "quote": "“[Bir katılımcının kendi sözleriyle: bu deneyimden ne öğrendi, Eskişehir’e ne getirdi?]”",
     "quoteBy": "[Ad Soyad · Etkinlik, yıl]",
     "cEy": "Açık çağrılar",
-    "cH": "Şimdi başvurabileceğiniz fırsatlar",
+    "cH": "Başvurusu açık çağrılar",
     "cLink": "Tüm fırsatlar →",
     "cLocal": "Eskişehir’de",
     "cLocalSub": "Atölye, gönüllülük, etkinlik",
@@ -32,11 +32,11 @@
         "Döndükten sonra öğrendiklerimizi atölyeler, okullar ve mahallelerdeki çalışmalarla toplulukla paylaşırız."
       ]
     ],
-    "nEy": "Haberler ve duyurular",
-    "nH": "Son haberler",
+    "nEy": "Dernekten",
+    "nH": "Haberler ve duyurular",
     "nLink": "Tüm haberler →",
     "projEy": "Projeler",
-    "projH": "Yürüttüğümüz projeler",
+    "projH": "Projelerimiz",
     "projLink": "Tüm projeler →",
     "prevLabel": "Önceki proje",
     "nextLabel": "Sonraki proje",
@@ -115,7 +115,9 @@
     "orgMore": "+ sizin kurumunuz",
     "ctaEy": "Bize katılın",
     "ctaH": "Gönüllü olun ya da fikrinizi bizimle paylaşın.",
-    "ctaBtn": "Bize yazın"
+    "ctaBtn": "Bize yazın",
+    "scopeLocal": "Eskişehir’de",
+    "scopeIntl": "Uluslararası"
   },
   "hakkimizda": {
     "eyebrow": "Hakkımızda",
@@ -250,7 +252,7 @@
   "projeler": {
     "eyebrow": "Projeler",
     "h1": "Her proje bir öğrenme haritası.",
-    "lead": "Her proje; Eskişehir’deki atölyelerden uluslararası buluşmalara uzanan faaliyetlerden ve ortaya çıkan ürünlerden oluşur. Bir proje seçin, adımlarını görün.",
+    "lead": "Eskişehir’den Avrupa’ya uzanan Erasmus+ ortaklıklarımız ve yerel çalışmalarımız. Bir proje seçin; künyesini, ortaklarını ve fotoğraflarını görün.",
     "stamp": "Proje haritası",
     "legendT": "Simgeler:",
     "kLocal": "Yerel faaliyet",
@@ -286,7 +288,14 @@
     ],
     "ctaEy": "Proje fikriniz mi var?",
     "ctaH": "Birlikte geliştirelim.",
-    "ctaBtn": "Bize yazın"
+    "ctaBtn": "Bize yazın",
+    "all": "Tümü",
+    "search": "Proje ara",
+    "searchPh": "Proje adı, ülke ya da kuruluş…",
+    "count": "proje",
+    "none": "Bu seçime uyan proje yok.",
+    "galleryT": "Fotoğraflar",
+    "coverT": "Kapak fotoğrafı"
   },
   "takvim": {
     "eyebrow": "Takvim",
@@ -642,6 +651,9 @@
     "updated": "Son güncelleme",
     "newsPrev": "Önceki haber",
     "newsNext": "Sonraki haber",
-    "newsGo": "Haber"
+    "newsGo": "Haber",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "go": "Slayta git"
   }
 }

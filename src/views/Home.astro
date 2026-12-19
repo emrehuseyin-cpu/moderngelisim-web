@@ -2,13 +2,12 @@
 import Base from '../layouts/Base.astro';
 import EskisehirPanorama from '../components/EskisehirPanorama.astro';
 import SectionHead from '../components/SectionHead.astro';
-import NewsCarousel from '../components/NewsCarousel.astro';
-import ProjectCarousel from '../components/ProjectCarousel.astro';
-import CallTicket from '../components/CallTicket.astro';
+import BigCarousel, { type Slide } from '../components/BigCarousel.astro';
 import EventRow from '../components/EventRow.astro';
 import Journey from '../components/Journey.astro';
 import CtaBox from '../components/CtaBox.astro';
-import { useT } from '../i18n';
+import { useT, formatDate, formatShort } from '../i18n';
+import { AREA_BG, areaIndex } from '../lib/areas';
 import { path, detailPath, type Lang } from '../i18n/routes';
 import { byLang, byOrder, ts } from '../lib/content';
 
@@ -19,8 +18,6 @@ const k = (s: string) => t(`ana-sayfa.${s}`);
 
 const projects = (await byLang('projects', lang)).filter((p) => p.data.showOnHome).sort(byOrder);
 const calls = (await byLang('calls', lang)).sort((a, b) => ts(a.data.deadline) - ts(b.data.deadline) || byOrder(a, b));
-const callsLocal = calls.filter((c) => c.data.scope === 'local').slice(0, 2);
-const callsIntl = calls.filter((c) => c.data.scope === 'international').slice(0, 2);
 // Yaklaşan 3 etkinlik: bugünden sonrakiler; hiç yoksa en son eklenenler
 const now = Date.now();
 const allEvents = (await byLang('events', lang)).sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
@@ -30,10 +27,44 @@ const news = (await byLang('news', lang)).sort((a, b) => ts(b.data.date) - ts(a.
 // Öne çıkan haber önce, sonra en yeniler; en fazla 8 kart
 const featured = news.find((n) => n.data.featured);
 const newsSlides = (featured ? [featured, ...news.filter((n) => n !== featured)] : news).slice(0, 8);
+const areaNames = t.raw<string[]>('ana-sayfa.areaNames');
+const cats = t.raw<string[]>('haberler.cats'); // [Haber, Duyuru]
+const cycle = ['var(--c-peach)', 'var(--c-sky)', 'var(--c-sage)', 'var(--c-lilac)', 'var(--c-mustard-light)'];
+
+const projectSlides: Slide[] = projects.map((p, i) => ({
+  href: detailPath('projects', p.slug, lang),
+  image: p.data.image, imageAlt: p.data.imageAlt,
+  bg: p.data.area ? AREA_BG[p.data.area] : cycle[i % cycle.length],
+  badge: p.data.tag,
+  eyebrow: [p.data.years, p.data.area ? areaNames[areaIndex(p.data.area)] : null].filter(Boolean).join(' · '),
+  title: p.data.title,
+  text: p.data.summary,
+}));
+const callSlides: Slide[] = calls.map((c) => {
+  const local = c.data.scope === 'local';
+  const external = !!c.data.applyUrl && /^https?:/.test(c.data.applyUrl);
+  return {
+    href: c.data.applyUrl || path('opportunities', lang) + '#cagrilar', external,
+    image: c.data.image, imageAlt: c.data.imageAlt,
+    bg: local ? 'var(--c-mustard-light)' : 'var(--c-peach)',
+    badge: local ? k('scopeLocal') : k('scopeIntl'), badgeBg: local ? 'var(--c-sage)' : 'var(--c-lilac)',
+    stamp: { label: k('deadlineL'), value: c.data.deadline instanceof Date ? formatShort(c.data.deadline, lang) : c.data.deadline },
+    eyebrow: c.data.kind,
+    title: c.data.title,
+    meta: `${c.data.place} · ${c.data.dates}`,
+  };
+});
+const newsSlidesData: Slide[] = newsSlides.map((n, i) => ({
+  href: detailPath('news', n.slug, lang),
+  image: n.data.image, imageAlt: n.data.imageAlt,
+  bg: cycle[i % cycle.length],
+  badge: n.data.type === 'news' ? cats[0] : cats[1], badgeBg: n.data.type === 'news' ? 'var(--c-sage)' : 'var(--c-mustard)',
+  eyebrow: formatDate(n.data.date, lang),
+  title: n.data.title,
+  text: n.data.summary,
+}));
 const partners = (await byLang('partners', lang)).filter((p) => p.data.scope === 'local' && p.data.showOnHome).sort(byOrder);
 
-const chipBg = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-lilac)', 'var(--c-sage)', 'var(--c-cream)'];
-const chips = t.raw<string[]>('ana-sayfa.chips');
 ---
 <Base lang={lang} page="home">
   <header class="hero">
@@ -51,35 +82,11 @@ const chips = t.raw<string[]>('ana-sayfa.chips');
     <div class="seal" aria-hidden="true"><div><span>{k('b1')}</span><span>{k('b2')}</span><span class="city">Eskişehir</span></div></div>
   </section>
 
-  <section class="about wrap" aria-labelledby="about-h">
-    <div class="about-head">
-      <p class="eyebrow">{k('aboutEy')}</p>
-      <h2 class="h2" id="about-h">{k('aboutH')}</h2>
-    </div>
-    <div class="about-body">
-      <p class="about-p">{k('aboutP')}</p>
-      <ul class="chips">{chips.map((c, i) => <li style={`background:${chipBg[i]}`} class:list={{ outlined: i === 4 }}>{c}</li>)}</ul>
-      <a href={path('about', lang)} class="link-more">{k('aboutLink')}</a>
-    </div>
-  </section>
+  <BigCarousel lang={lang} id="projeler" eyebrow={k('projEy')} title={k('projH')} link={{ href: path('projects', lang), label: k('projLink') }} items={projectSlides} />
 
-  <NewsCarousel lang={lang} items={newsSlides} />
+  {callSlides.length > 0 && <BigCarousel lang={lang} id="cagrilar" band="cream" eyebrow={k('cEy')} title={k('cH')} link={{ href: path('opportunities', lang), label: k('cLink') }} items={callSlides} />}
 
-  <section class="calls wrap" aria-labelledby="calls-h">
-    <SectionHead eyebrow={k('cEy')} title={k('cH')} id="calls-h" link={{ href: path('opportunities', lang), label: k('cLink') }} />
-    <div class="calls-grid">
-      <div class="calls-col" style="background:var(--c-sage)">
-        <div class="calls-head"><h3>{k('cLocal')}</h3><span>{k('cLocalSub')}</span></div>
-        {callsLocal.map((c) => <CallTicket lang={lang} entry={c} href={path('opportunities', lang) + '#cagrilar'} deadlineLabel={k('deadlineL')} />)}
-      </div>
-      <div class="calls-col" style="background:var(--c-lilac)">
-        <div class="calls-head"><h3>{k('cIntl')}</h3><span>{k('cIntlSub')}</span></div>
-        {callsIntl.map((c) => <CallTicket lang={lang} entry={c} href={path('opportunities', lang) + '#cagrilar'} deadlineLabel={k('deadlineL')} />)}
-      </div>
-    </div>
-  </section>
-
-  <ProjectCarousel lang={lang} projects={projects} />
+  {newsSlidesData.length > 0 && <BigCarousel lang={lang} id="duyurular" eyebrow={k('nEy')} title={k('nH')} link={{ href: path('news', lang), label: k('nLink') }} items={newsSlidesData} />}
 
   <section class="band-cream" aria-labelledby="ev-h">
     <div class="events wrap">
@@ -129,22 +136,6 @@ const chips = t.raw<string[]>('ana-sayfa.chips');
   .seal { position: absolute; left: 4px; top: 18px; width: 128px; height: 128px; border-radius: 50%; background: var(--c-mustard); color: var(--c-ink); display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-12deg); font-family: var(--font-heading); font-weight: 900; font-size: 14px; line-height: 1.15; letter-spacing: 0.06em; box-shadow: inset 0 0 0 5px var(--c-mustard), inset 0 0 0 7px var(--c-ink); }
   .seal > div { display: flex; flex-direction: column; align-items: center; }
   .seal .city { font-family: var(--font-eyebrow); font-style: italic; font-weight: 400; letter-spacing: 0; }
-  /* Hakkımızda */
-  .about { padding-block: 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
-  .about-head { flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px; }
-  .about-body { flex: 1 1 520px; display: flex; flex-direction: column; gap: 24px; }
-  .about-p { font-size: 19px; line-height: 1.65; color: var(--c-ink-2); }
-  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .chips li { padding: 10px 17px; border-radius: var(--r-pill); font-size: 15px; font-weight: 600; }
-  .chips li.outlined { border: 1px solid var(--c-rule); }
-  .link-more { align-self: flex-start; }
-  /* Çağrılar */
-  .calls { padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 32px; }
-  .calls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px; }
-  .calls-col { display: flex; flex-direction: column; gap: 14px; border-radius: var(--r-lg); padding: 26px; }
-  .calls-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
-  .calls-head h3 { font-size: 22px; font-weight: 700; }
-  .calls-head span { font-family: var(--font-eyebrow); font-style: italic; font-size: 16px; color: var(--c-ink); }
   /* Etkinlikler */
   .events { padding-block: 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
   .ev-intro { flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px; }
@@ -167,9 +158,7 @@ const chips = t.raw<string[]>('ana-sayfa.chips');
   @media (max-width: 768px) {
     .seal { width: 96px; height: 96px; font-size: 11px; top: 24px; left: 6px; }
     .panorama { border-radius: 20px; }
-    .about { padding-block: 72px; }
     .events, .partners { padding-block: 72px; }
-    .calls-col { padding: 18px; }
     .postcard { padding: 22px; }
   }
   @media (max-width: 480px) { .seal { width: 78px; height: 78px; font-size: 9px; top: 30px; } }

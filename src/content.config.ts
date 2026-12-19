@@ -29,6 +29,10 @@ const projects = defineCollection({
     showOnHome: z.boolean().default(true),
     website: z.string().url().optional(),
     websiteLabel: z.string().optional(),
+    // Kapak fotoğrafı (kartlarda ve proje sayfasında) ve galeri. Dosyalar public/images/projeler/<proje>/ altına.
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    gallery: z.array(z.object({ src: z.string(), alt: z.string().default('') })).default([]),
     facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
     steps: z.array(z.object({
       type: z.enum(['local', 'intl', 'out']),
@@ -62,6 +66,8 @@ const calls = defineCollection({
     dates: z.string(),
     order: z.number().default(100),
     applyUrl: z.string().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
   }),
 });
 
