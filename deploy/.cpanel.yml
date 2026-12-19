@@ -1,0 +1,8 @@
+# cPanel Git Version Control dağıtım ayarı. Bu dosya "deploy" dalının köküne otomatik kopyalanır.
+# KULLANICI_ADI yerine cPanel kullanıcı adınızı yazın (cPanel ana sayfasında sağ üstte görünür).
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/KULLANICI_ADI/public_html/
+    - /bin/cp -Rf ./* $DEPLOYPATH
+    - /bin/cp -f ./.htaccess $DEPLOYPATH

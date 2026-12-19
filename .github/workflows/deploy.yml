@@ -1,0 +1,36 @@
+# main dalına her gönderimde siteyi derler ve çıktıyı "deploy" dalına koyar.
+# cPanel > Git Version Control bu "deploy" dalını çeker ve .cpanel.yml ile public_html'e kopyalar.
+name: Derle ve deploy dalına yayınla
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: https://www.moderngelisim.org.tr
+      - name: cPanel dağıtım dosyasını çıktıya ekle
+        run: cp deploy/.cpanel.yml dist/.cpanel.yml
+      - name: dist klasörünü deploy dalına gönder
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy
+          publish_dir: ./dist
+          force_orphan: true
+          enable_jekyll: true
+          commit_message: "Yayın: ${{ github.event.head_commit.message }}"

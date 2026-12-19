@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(false, 405);
 if (!empty($_POST['website'])) out(true);
 // Çok hızlı gönderim (< 3 sn) bot sayılır.
 $ts = isset($_POST['_ts']) ? (int)$_POST['_ts'] : 0;
-if ($ts > 0 && (time() * 1000 - $ts) < 3000) out(true);
+if ($ts > 0 && (microtime(true) * 1000 - $ts) < 3000) out(true);
 
 $clean = function ($k, $max = 5000) {
   $v = isset($_POST[$k]) ? trim((string)$_POST[$k]) : '';

@@ -1,16 +1,140 @@
 ---
-// TODO: tasarim-kaynagi/ ve icerik/ gelince referansa göre kurulacak.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import CtaBox from '../components/CtaBox.astro';
-import { useT } from '../i18n';
-import { path, type Lang } from '../i18n/routes';
+import SectionHead from '../components/SectionHead.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Stamp from '../components/stamps/News.astro';
+import { useT, formatDate } from '../i18n';
+import { detailPath, type Lang } from '../i18n/routes';
+import { byLang, byOrder, ts } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const k = (s: string) => t(`haberler.${s}`);
+const news = (await byLang('news', lang)).sort((a, b) => ts(b.data.date) - ts(a.data.date) || byOrder(a, b));
+const featured = news.find((n) => n.data.featured) ?? news[0];
+const archive = news.filter((n) => n !== featured);
+const cats = t.raw<string[]>('haberler.cats');
+const filters = t.raw<string[]>('haberler.filters');
+const photoBg = ['var(--c-sage)', 'var(--c-lilac)', 'var(--c-mustard-light)', 'var(--c-peach)'];
+const PER_PAGE = 9;
 ---
-<Base lang={lang} page="news" title={t('nav.news')}>
-  <PageHero eyebrow={t('site.name')} title={t('nav.news')} intro="[GİRİŞ METNİ — icerik/ dosyasından]" />
-  <section class="container section"><p>[Bölümler tasarım kaynağına göre eklenecek]</p></section>
-  <CtaBox title="[ÇAĞRI BAŞLIĞI]" button={t('nav.join')} href={path('contact', lang)} />
+<Base lang={lang} page="news" title={t('ortak.menu.5')} description={k('lead')}>
+  <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-mustard-light)" tilt={-1.6}><Stamp /></PageHero>
+
+  {featured && (
+    <section class="wrap feat-sec">
+      <article class="featured">
+        <div class="photo-slot fphoto" style="background:var(--c-peach)">
+          {featured.data.image ? <img src={featured.data.image} alt={featured.data.imageAlt ?? ''} loading="lazy" decoding="async" /> : <span>{k('photo')}</span>}
+        </div>
+        <div class="fbody">
+          <div class="meta"><span class="chip" style={`background:${featured.data.type === 'announcement' ? 'var(--c-mustard)' : 'var(--c-sage)'}`}>{featured.data.type === 'news' ? cats[0] : cats[1]}</span><span>{formatDate(featured.data.date, lang)}</span></div>
+          <h2>{featured.data.title}</h2>
+          <p>{featured.data.summary}</p>
+          <a href={detailPath('news', featured.slug, lang)} class="link-more">{t('ui.readMore')} →<span class="visually-hidden">: {featured.data.title}</span></a>
+        </div>
+      </article>
+    </section>
+  )}
+
+  <section class="wrap archive" aria-labelledby="arch-h" data-archive data-per-page={PER_PAGE}>
+    <SectionHead eyebrow={k('listEy')} title={k('listH')} id="arch-h">
+      <div class="filters" role="group" aria-label={k('filterLabel')}>
+        {filters.map((f, i) => <button type="button" data-filter={['all', 'news', 'announcement'][i]} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
+      </div>
+    </SectionHead>
+    <ul class="grid">
+      {archive.map((n, i) => (
+        <li data-type={n.data.type}>
+          <article class="card">
+            <div class="photo-slot" style={`background:${photoBg[i % 4]}`}>
+              {n.data.image ? <img src={n.data.image} alt={n.data.imageAlt ?? ''} loading="lazy" decoding="async" /> : <span>{k('photo')}</span>}
+            </div>
+            <div class="cbody">
+              <div class="meta"><span class="chip" style={`background:${n.data.type === 'news' ? 'var(--c-sage)' : 'var(--c-lilac)'}`}>{n.data.type === 'news' ? cats[0] : cats[1]}</span><span>{formatDate(n.data.date, lang)}</span></div>
+              <h3><a href={detailPath('news', n.slug, lang)}>{n.data.title}</a></h3>
+              <p>{n.data.summary}</p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <nav class="pager" aria-label={t('ui.page')} data-pager hidden>
+      <button type="button" data-pg="prev" aria-label={t('ui.prevPage')}>‹</button>
+      <span data-pages></span>
+      <button type="button" data-pg="next" aria-label={t('ui.nextPage')}>›</button>
+    </nav>
+  </section>
+
+  <Newsletter lang={lang} />
 </Base>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-archive]')) {
+    const per = Number(root.dataset.perPage);
+    const items = [...root.querySelectorAll<HTMLElement>('li[data-type]')];
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const pager = root.querySelector<HTMLElement>('[data-pager]')!;
+    const pagesEl = root.querySelector<HTMLElement>('[data-pages]')!;
+    const label = pager.getAttribute('aria-label');
+    let filter = 'all', page = 1;
+    const render = () => {
+      const match = items.filter((it) => filter === 'all' || it.dataset.type === filter);
+      const pages = Math.max(1, Math.ceil(match.length / per));
+      page = Math.min(page, pages);
+      items.forEach((it) => (it.hidden = true));
+      match.slice((page - 1) * per, page * per).forEach((it) => (it.hidden = false));
+      pager.hidden = pages < 2;
+      pagesEl.innerHTML = Array.from({ length: pages }, (_, i) => `<button type="button" data-p="${i + 1}" aria-label="${label} ${i + 1}"${i + 1 === page ? ' aria-current="page"' : ''}>${i + 1}</button>`).join('');
+      (pager.querySelector('[data-pg="prev"]') as HTMLButtonElement).disabled = page === 1;
+      (pager.querySelector('[data-pg="next"]') as HTMLButtonElement).disabled = page === pages;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      filter = b.dataset.filter!; page = 1; render();
+    }));
+    pager.addEventListener('click', (e) => {
+      const el = (e.target as HTMLElement).closest('button');
+      if (!el) return;
+      if (el.dataset.p) page = Number(el.dataset.p);
+      else page += el.dataset.pg === 'next' ? 1 : -1;
+      render();
+      root.scrollIntoView({ block: 'start' });
+    });
+    render();
+  }
+</script>
+
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
+  .feat-sec { padding-bottom: 64px; }
+  .featured { display: flex; flex-wrap: wrap; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-lg); overflow: hidden; }
+  .fphoto { flex: 1 1 520px; min-height: 360px; padding: 16px; }
+  .fbody { flex: 1 1 420px; padding: 40px; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+  .meta { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--c-ink-3); }
+  .fbody h2 { font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.375rem); font-weight: 900; line-height: 1.1; }
+  .fbody p { font-size: 17px; line-height: 1.6; color: var(--c-ink-2); }
+  .link-more { align-self: flex-start; }
+  .archive { padding-bottom: 96px; display: flex; flex-direction: column; gap: 28px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters button, .pager button { padding: 9px 16px; border-radius: var(--r-pill); font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid var(--c-navy); background: transparent; color: var(--c-navy); }
+  .filters button[aria-pressed='true'], .pager :global(button[aria-current='page']) { background: var(--c-navy); color: var(--c-on-navy); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; }
+  .grid li[hidden] { display: none; }
+  .card { height: 100%; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .card .photo-slot { aspect-ratio: 16 / 10; padding: 12px; }
+  .cbody { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .card h3 { font-size: 20px; line-height: 1.25; font-weight: 700; }
+  .card h3 a { text-decoration: none; color: var(--c-navy); }
+  .card h3 a::after { content: ''; position: absolute; inset: 0; }
+  .card:hover h3 a { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; }
+  .card:has(a:focus-visible) { outline: 3px solid var(--c-navy); outline-offset: 3px; }
+  .card h3 a:focus-visible { outline: none; box-shadow: none; }
+  .card p { font-size: 15px; line-height: 1.5; color: var(--c-ink-2); }
+  .pager { display: flex; justify-content: center; align-items: center; gap: 8px; }
+  .pager[hidden] { display: none; }
+  .pager [data-pages] { display: flex; gap: 6px; }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  @media (max-width: 600px) { .fbody { padding: 24px; } .fphoto { min-height: 220px; } }
+</style>

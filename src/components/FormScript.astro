@@ -1,0 +1,32 @@
+---
+// [data-ajax-form] formlarını sayfayı yenilemeden gönderir; başarı / hata mesajını gösterir.
+---
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-ajax-form]')) {
+    const ts = form.querySelector<HTMLInputElement>('input[name="_ts"]');
+    if (ts) ts.value = String(Date.now());
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = form.dataset.sending || label;
+      status.hidden = true;
+      let ok = false;
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const json = await res.json().catch(() => ({}));
+        ok = res.ok && json.ok !== false;
+      } catch { ok = false; }
+      btn.disabled = false;
+      btn.textContent = label;
+      status.textContent = ok ? form.dataset.success! : form.dataset.error!;
+      status.dataset.state = ok ? 'success' : 'error';
+      status.hidden = false;
+      status.focus();
+      if (ok) form.reset();
+    });
+  }
+</script>

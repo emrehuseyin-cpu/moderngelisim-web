@@ -635,6 +635,10 @@
       "local": "Yerel proje"
     },
     "carousel": "karusel",
-    "slide": "slayt"
+    "slide": "slayt",
+    "mapTitle": "Dernek adresinin haritası",
+    "mapLink": "Haritayı büyük açın →",
+    "required": "zorunlu",
+    "updated": "Son güncelleme"
   }
 }

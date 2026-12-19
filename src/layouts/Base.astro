@@ -15,7 +15,8 @@ interface Props {
   alternates?: Partial<Record<Lang, string>>;
   ogImage?: string;
 }
-const { lang, title, description, page, alternates: alt, ogImage = '/images/og-image.png' } = Astro.props;
+const { lang, title, description, page, alternates: alt } = Astro.props;
+const ogImage = Astro.props.ogImage || '/images/og-image.png';
 const t = useT(lang);
 const alternates: Partial<Record<Lang, string>> = alt ?? (page ? routes[page] : {});
 const siteName = t('ui.siteName');

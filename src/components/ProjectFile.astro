@@ -1,0 +1,73 @@
+---
+// Projenin "dosya kartı": sekme, etiket, başlık, künye ve dikey proje adımları zaman çizelgesi.
+import { useT } from '../i18n';
+import type { Lang } from '../i18n/routes';
+interface Props { lang: Lang; entry: any; id?: string; hidden?: boolean; headingLevel?: 1 | 2; }
+const { lang, entry, id, hidden = false, headingLevel = 2 } = Astro.props;
+const t = useT(lang);
+const d = entry.data;
+const col: Record<string, string> = { local: 'var(--c-mustard-light)', mixed: 'var(--c-peach)', intl: 'var(--c-sage)' };
+const plc: Record<string, string> = { local: 'var(--c-sage)', intl: 'var(--c-lilac)', out: 'var(--c-mustard-light)' };
+const kindLabel: Record<string, string> = { local: t('projeler.kLocal'), intl: t('projeler.kIntl'), out: t('projeler.kOut') };
+const H = headingLevel === 1 ? 'h1' : 'h2';
+---
+<article class="file pastel" id={id} hidden={hidden} style={`--file-bg:${col[d.kind]}`} data-project-panel={entry.slug}>
+  <div class="tab" aria-hidden="true"></div>
+  <div class="body">
+    <div class="top">
+      <span class="tag">{d.program}</span>
+      <span class="years">{d.years}</span>
+    </div>
+    <H class="title">{d.title}</H>
+    <p class="text">{d.description}</p>
+    {d.facts.length > 0 && (
+      <dl class="facts">{d.facts.map((f: any) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+    )}
+    {d.steps.length > 0 && <>
+      <p class="route-t">{t('projeler.routeT')}</p>
+      <ol class="route">
+        <li class="line" aria-hidden="true"></li>
+        {d.steps.map((s: any) => (
+          <li class="stop">
+            <span class:list={['mark', s.type]} aria-hidden="true"></span>
+            <div class="card">
+              <div><span class="when">{s.date}</span><strong>{s.title}</strong><span class="visually-hidden"> ({kindLabel[s.type]})</span></div>
+              <span class="place" style={`background:${plc[s.type]}`}>{s.place}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </>}
+    {d.website && <a href={d.website} rel="noopener" class="link-more">{d.websiteLabel ?? d.website}</a>}
+    <slot />
+  </div>
+</article>
+<style>
+  .file { position: relative; padding-top: 30px; min-width: 0; }
+  .file[hidden] { display: none; }
+  .tab { position: absolute; top: 0; left: 28px; width: 200px; height: 34px; border-radius: 14px 14px 0 0; border: 2px solid var(--c-navy); border-bottom: none; background: var(--file-bg); }
+  .body { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 32px 34px; border: 2px solid var(--c-navy); border-radius: 4px 20px 20px 20px; background: var(--file-bg); box-shadow: 0 22px 40px -28px rgba(47, 73, 123, 0.7); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .tag { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: var(--r-pill); border: 1.5px solid var(--c-navy); background: var(--c-cream); }
+  .years { font-family: var(--font-heading); font-weight: 900; font-size: 14px; letter-spacing: 0.06em; color: var(--c-navy); }
+  .title { margin-top: 6px; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem); font-weight: 900; line-height: 1.1; }
+  .text { font-size: 17px; line-height: 1.6; }
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; padding: 16px 0; border-block: 1.5px dashed var(--c-navy); }
+  .facts div { display: flex; flex-direction: column; gap: 2px; }
+  dt { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; color: var(--c-brown); }
+  dd { margin: 0; font-size: 15px; font-weight: 700; }
+  .route-t { margin-top: 4px; font-family: var(--font-eyebrow); font-style: italic; font-size: 20px; color: var(--c-brown); }
+  .route { list-style: none; margin: 0; padding: 0 0 0 8px; position: relative; display: flex; flex-direction: column; }
+  .line { position: absolute; left: 25px; top: 18px; bottom: 18px; border-left: 3px dashed var(--c-navy); }
+  .stop { position: relative; display: flex; gap: 18px; align-items: flex-start; padding: 10px 0; }
+  .mark { flex-shrink: 0; width: 28px; height: 28px; margin-top: 12px; border: 3px solid var(--c-navy); position: relative; z-index: 1; }
+  .mark.local { background: var(--c-sage); border-radius: 50%; }
+  .mark.intl { background: var(--c-lilac); border-radius: 50%; }
+  .mark.out { background: var(--c-mustard-light); border-radius: 3px; }
+  .card { flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; background: var(--c-cream); border-radius: 12px; padding: 12px 16px; }
+  .card > div { display: flex; flex-direction: column; gap: 2px; }
+  .when { font-size: 13px; font-weight: 700; color: var(--c-ink-3); }
+  .card strong { font-family: var(--font-heading); font-size: 17px; color: var(--c-navy); }
+  .place { align-self: center; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: var(--r-pill); border: 1.5px solid var(--c-navy); }
+  @media (max-width: 600px) { .body { padding: 24px 18px; } .tab { left: 16px; width: 140px; } }
+</style>

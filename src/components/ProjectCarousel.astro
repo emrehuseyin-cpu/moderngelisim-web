@@ -29,7 +29,7 @@ const stubBg = (k: string) => (k === 'intl' ? 'var(--c-sage)' : 'var(--c-mustard
     <ul class="track" data-track>
       {projects.map((p, i) => (
         <li class:list={['card', { active: i === 0 }]} style={`--tilt:${tilt[i % 5]}`} data-slide aria-roledescription={t('ui.slide')} aria-label={`${i + 1} / ${projects.length}`}>
-          <div class="stub" style={`background:${stubBg(p.data.kind)}`}>
+          <div class="stub pastel" style={`background:${stubBg(p.data.kind)}`}>
             <span class="kind">{kindLabel(p.data.kind)}</span><span class="years">{p.data.years}</span>
           </div>
           <div class="body">
@@ -103,7 +103,9 @@ const stubBg = (k: string) => (k === 'intl' ? 'var(--c-sage)' : 'var(--c-mustard
   .card:hover h3 a { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; }
   p { font-size: 15px; line-height: 1.5; color: var(--c-ink-2); }
   .dots { display: flex; justify-content: center; gap: 8px; }
-  .dots button { width: 12px; height: 12px; border-radius: var(--r-pill); border: none; padding: 0; cursor: pointer; background: var(--c-dash); transition: width .2s; }
-  .dots button[aria-current='true'] { width: 28px; background: var(--c-navy); }
+  .dots { gap: 0; }
+  .dots button { height: 24px; min-width: 24px; border: none; padding: 0 2px; cursor: pointer; background: none; display: flex; align-items: center; justify-content: center; }
+  .dots button::before { content: ''; width: 12px; height: 12px; border-radius: var(--r-pill); background: var(--c-dash); transition: width .2s; }
+  .dots button[aria-current='true']::before { width: 28px; background: var(--c-navy); }
   @media (max-width: 640px) { .card { flex-basis: 280px; } }
 </style>

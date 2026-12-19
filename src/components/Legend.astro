@@ -1,0 +1,21 @@
+---
+import { useT } from '../i18n';
+import type { Lang } from '../i18n/routes';
+interface Props { lang: Lang }
+const t = useT(Astro.props.lang);
+---
+<div class="legend">
+  <strong>{t('projeler.legendT')}</strong>
+  <span><span class="m local" aria-hidden="true"></span>{t('projeler.kLocal')}</span>
+  <span><span class="m intl" aria-hidden="true"></span>{t('projeler.kIntl')}</span>
+  <span><span class="m out" aria-hidden="true"></span>{t('projeler.kOut')}</span>
+</div>
+<style>
+  .legend { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; padding: 18px 24px; background: var(--c-cream); border: 1.5px dashed var(--c-dash); border-radius: 16px; font-size: 15px; }
+  strong { font-family: var(--font-heading); color: var(--c-navy); }
+  .legend > span { display: flex; align-items: center; gap: 8px; }
+  .m { width: 18px; height: 18px; border: 2.5px solid var(--c-navy); }
+  .local { background: var(--c-sage); border-radius: 50%; }
+  .intl { background: var(--c-lilac); border-radius: 50%; }
+  .out { width: 16px; height: 16px; background: var(--c-mustard-light); }
+</style>

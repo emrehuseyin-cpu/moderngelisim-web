@@ -1,16 +1,103 @@
 ---
-// TODO: tasarim-kaynagi/ ve icerik/ gelince referansa göre kurulacak.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
 import CtaBox from '../components/CtaBox.astro';
+import Stamp from '../components/stamps/Partnerships.astro';
 import { useT } from '../i18n';
 import { path, type Lang } from '../i18n/routes';
+import { byLang, byOrder } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const k = (s: string) => t(`is-birlikleri.${s}`);
+const partners = (await byLang('partners', lang)).sort(byOrder);
+const local = partners.filter((p) => p.data.scope === 'local');
+const intl = partners.filter((p) => p.data.scope === 'international');
+const offers = t.raw<string[]>('is-birlikleri.offers');
+const steps = t.raw<[string, string][]>('is-birlikleri.steps');
+const logoBg = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-lilac)', 'var(--c-sage)'];
+const pcBg = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-lilac)'];
+const pcRot = ['-1deg', '0.8deg', '-0.6deg'];
 ---
-<Base lang={lang} page="partnerships" title={t('nav.partnerships')}>
-  <PageHero eyebrow={t('site.name')} title={t('nav.partnerships')} intro="[GİRİŞ METNİ — icerik/ dosyasından]" />
-  <section class="container section"><p>[Bölümler tasarım kaynağına göre eklenecek]</p></section>
-  <CtaBox title="[ÇAĞRI BAŞLIĞI]" button={t('nav.join')} href={path('contact', lang)} />
+<Base lang={lang} page="partnerships" title={t('ortak.menu.6')} description={k('lead')}>
+  <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-peach)" tilt={1.5}><Stamp /></PageHero>
+
+  <section class="wrap block first" aria-labelledby="loc-h">
+    <SectionHead eyebrow={k('locEy')} title={k('locH')} id="loc-h" />
+    <ul class="local">
+      {local.map((p, i) => {
+        const inner = <>
+          <div class="logo" style={`background:${logoBg[i % 4]}`}>
+            {p.data.logo ? <img src={p.data.logo} alt={p.data.name} loading="lazy" decoding="async" /> : <span aria-hidden="true">{k('logo')}</span>}
+          </div>
+          <h3>{p.data.name}</h3>
+          {p.data.type && <span class="kind">{p.data.type}</span>}
+        </>;
+        return <li>{p.data.url ? <a class="lcard" href={p.data.url} rel="noopener">{inner}</a> : <article class="lcard">{inner}</article>}</li>;
+      })}
+    </ul>
+  </section>
+
+  <section class="band-cream" aria-labelledby="off-h">
+    <div class="wrap offer">
+      <div class="off-l">
+        <div class="head"><p class="eyebrow">{k('offEy')}</p><h2 class="h2" id="off-h">{k('offH')}</h2></div>
+        <ul class="offers">{offers.map((o) => <li><span class="ring" aria-hidden="true"></span>{o}</li>)}</ul>
+      </div>
+      <ol class="steps">
+        {steps.map(([title, text], i) => (
+          <li><span class="badge" aria-hidden="true">{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="eu-h">
+    <SectionHead eyebrow={k('euEy')} title={k('euH')} id="eu-h"><p class="eu-p">{k('euP')}</p></SectionHead>
+    <ul class="eu">
+      {intl.map((p, i) => (
+        <li class="pc" style={`transform:rotate(${pcRot[i % 3]})`}>
+          <div class="pc-top"><span>{p.data.city}</span><span class="mini" style={`background:${pcBg[i % 3]}`} aria-hidden="true"></span></div>
+          <h3>{p.data.url ? <a href={p.data.url} rel="noopener">{p.data.name}</a> : p.data.name}</h3>
+          <span class="country">{p.data.country}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CtaBox eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('contact', lang)} />
 </Base>
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
+  .block { padding-block: 96px; display: flex; flex-direction: column; gap: 32px; }
+  .block.first { padding-top: 0; }
+  .local { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .lcard { height: 100%; text-decoration: none; color: var(--c-ink); background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .logo { width: 100%; height: 110px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--c-navy); overflow: hidden; }
+  .logo img { max-height: 80%; max-width: 80%; object-fit: contain; }
+  .lcard h3 { font-size: 19px; line-height: 1.25; font-weight: 700; }
+  .kind { font-family: var(--font-eyebrow); font-style: italic; font-size: 16px; color: var(--c-brown); }
+  .offer { padding-block: 88px; display: flex; flex-wrap: wrap; gap: 48px; }
+  .off-l { flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px; }
+  .head { display: flex; flex-direction: column; gap: 8px; }
+  .offers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .offers li { display: flex; gap: 14px; align-items: center; font-size: 17px; }
+  .ring { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; border: 5px solid var(--c-mustard); }
+  .steps { flex: 1 1 420px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .steps li { display: flex; gap: 18px; align-items: flex-start; background: var(--c-paper); border-radius: 16px; padding: 22px; }
+  .badge { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--c-navy); color: var(--c-on-navy); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 900; font-size: 17px; }
+  .steps div { display: flex; flex-direction: column; gap: 4px; }
+  .steps h3 { font-size: 20px; font-weight: 700; }
+  .steps p { font-size: 16px; line-height: 1.5; color: var(--c-ink-2); }
+  .eu-p { max-width: 460px; font-size: 16px; color: var(--c-ink-2); }
+  .eu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .pc { background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-postcard); padding: 26px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 14px 30px -22px rgba(47, 73, 123, 0.6); }
+  .pc-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px dashed var(--c-dash); padding-bottom: 12px; }
+  .pc-top span:first-child { font-family: var(--font-eyebrow); font-style: italic; font-size: 17px; color: var(--c-brown); }
+  .mini { width: 40px; height: 48px; border: 4px dotted var(--c-cream); outline: 1.5px solid var(--c-navy); outline-offset: -8px; }
+  .pc h3 { font-size: 22px; font-weight: 700; }
+  .pc h3 a { color: var(--c-navy); }
+  .country { font-size: 15px; color: var(--c-ink-3); }
+  @media (max-width: 768px) { .block, .offer { padding-block: 72px; } .block.first { padding-top: 0; } }
+</style>

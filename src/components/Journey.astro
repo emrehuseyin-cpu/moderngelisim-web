@@ -2,7 +2,7 @@
 // "Bir gezi değil, bir öğrenme yolculuğu" bandı (ana sayfa ve Fırsatlar sayfasında ortak).
 import { useT } from '../i18n';
 import type { Lang } from '../i18n/routes';
-interface Props { lang: Lang; page: 'ana-sayfa' | 'firsatlar'; buttonHref: string; }
+interface Props { lang: Lang; page: 'ana-sayfa' | 'firsatlar'; buttonHref?: string; }
 const { lang, page, buttonHref } = Astro.props;
 const t = useT(lang);
 const k = (s: string) => t(`${page}.${s}`);
@@ -17,7 +17,7 @@ const dotBg = ['var(--c-sage)', 'var(--c-mustard-light)', 'var(--c-peach)'];
         <h2 class="h2" id={`journey-${page}`}>{k('jH')}</h2>
         <p class="p">{k('jP')}</p>
       </div>
-      <a href={buttonHref} class="btn btn-mustard">{k('jBtn')}</a>
+      {buttonHref && <a href={buttonHref} class="btn btn-mustard">{k('jBtn')}</a>}
     </div>
     <ol class="stops">
       <li class="line" aria-hidden="true"></li>

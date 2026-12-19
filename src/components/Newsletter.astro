@@ -1,0 +1,42 @@
+---
+// Bülten kutusu. Servis bağlantısı src/site.config.ts > forms.newsletter içinde.
+import FormScript from './FormScript.astro';
+import { useT } from '../i18n';
+import { newsletterAction } from '../site.config';
+import type { Lang } from '../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const nl = newsletterAction();
+---
+<section class="nl-wrap">
+  <div class="nl on-navy">
+    <div class="txt"><p class="eyebrow">{t('haberler.nlEy')}</p><h2 id="nl-h">{t('haberler.nlH')}</h2></div>
+    <form action={nl.url} method="post" target={nl.ajax ? undefined : '_blank'} data-ajax-form={nl.ajax ? '' : undefined} aria-labelledby="nl-h"
+      data-success={t('ui.form.nlSuccess')} data-error={t('ui.form.nlError')} data-sending={t('ui.form.sending')}>
+      <input type="hidden" name="form_type" value="newsletter" />
+      <input type="hidden" name="_ts" value="" />
+      <input type="hidden" name="lang" value={lang} />
+      <div class="hp" aria-hidden="true"><label>{t('ui.form.honeypot')}<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <label class="field">{t('haberler.nlLabel')}<input type="email" name={nl.field} required autocomplete="email" /></label>
+      <button type="submit">{t('haberler.nlBtn')}</button>
+      <p class="status" data-status role="status" tabindex="-1" hidden></p>
+    </form>
+  </div>
+</section>
+<FormScript />
+<style>
+  .nl-wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--pad-x) var(--section-y); }
+  .nl { background: var(--c-navy); color: var(--c-on-navy); border-radius: var(--r-lg); padding: 44px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .txt { flex: 1 1 380px; display: flex; flex-direction: column; gap: 8px; }
+  h2 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.125rem); font-weight: 900; color: var(--c-on-navy); }
+  form { flex: 1 1 420px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .field { flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  input[type='email'] { padding: 14px 16px; border-radius: var(--r-pill); border: none; background: var(--c-on-navy); color: var(--c-ink); }
+  button { background: var(--c-mustard); color: var(--c-ink); font-weight: 700; font-size: 16px; padding: 14px 26px; border-radius: var(--r-pill); border: none; cursor: pointer; }
+  button:disabled { opacity: .7; cursor: wait; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .status { flex-basis: 100%; font-weight: 600; padding: 10px 14px; border-radius: 12px; background: var(--c-on-navy); color: var(--c-ink); }
+  .status[data-state='error'] { background: #F6C4AE; }
+  @media (max-width: 600px) { .nl { padding: 28px; } }
+</style>

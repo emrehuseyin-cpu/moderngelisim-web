@@ -1,24 +1,60 @@
 ---
-// TODO: etkinlik detay görünümü tasarım kaynağına göre güncellenecek.
 import Base from '../layouts/Base.astro';
+import CtaBox from '../components/CtaBox.astro';
 import { render } from 'astro:content';
-import { useT, formatDate } from '../i18n';
+import { useT, formatDate, formatTime, dateParts } from '../i18n';
 import { detailPath, path, type Lang } from '../i18n/routes';
+import { AREA_BG, areaIndex } from '../lib/areas';
 interface Props { lang: Lang; entry: any }
 const { lang, entry } = Astro.props;
 const t = useT(lang);
 const { Content } = await render(entry);
 const d = entry.data;
+const p = dateParts(d.start);
 const self = detailPath('events', entry.slug, lang);
 const alternates = { tr: detailPath('events', entry.slug, 'tr'), en: detailPath('events', entry.slug, 'en') };
+const areaName = t.raw<string[]>('takvim.areas')[areaIndex(d.area)];
+const mshort = t.raw<string[]>('takvim.mshort');
+const time = formatTime(d.start, lang) + (d.end ? ` – ${formatTime(d.end, lang)}` : '');
 ---
-<Base lang={lang} page="calendar" alternates={alternates} title={d.title} description={d.title}>
-  <article class="container section">
-    <p><a href={path('calendar', lang)}>← {t('nav.calendar')}</a></p>
-    <p class="eyebrow"><time datetime={d.start.toISOString()}>{formatDate(d.start, lang, { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</time></p>
-    <h1>{d.title}</h1>
-    <p><strong>{t('common.location')}:</strong> {d.location}</p>
-    <Content />
-    <a class="btn btn-outline" href={self.replace(/\/$/, '.ics')} download>{t('common.addToCalendar')} (.ics)</a>
+<Base lang={lang} page="calendar" alternates={alternates} title={d.title} description={`${formatDate(d.start, lang)} · ${d.location}`}>
+  <article class="wrap">
+    <p class="back"><a href={path('calendar', lang)}>← {t('ortak.menu.3')}</a></p>
+    <div class="ticket">
+      <time class="date" datetime={d.start.toISOString()} style={`background:${AREA_BG[d.area as keyof typeof AREA_BG]}`}>
+        <span class="d">{p.d}</span><span class="m">{mshort[p.m]} {p.y}</span>
+      </time>
+      <div class="body">
+        <p class="eyebrow">{areaName}</p>
+        <h1>{d.title}</h1>
+        <dl>
+          <div><dt>{t('ui.time')}</dt><dd>{formatDate(d.start, lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · {time}</dd></div>
+          <div><dt>{t('ui.location')}</dt><dd>{d.location}</dd></div>
+        </dl>
+        {entry.body?.trim() && <div class="prose"><Content /></div>}
+        <a class="btn btn-navy" href={self.replace(/\/$/, '.ics')} download>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+          {t('ui.addToCalendar')}
+        </a>
+      </div>
+    </div>
   </article>
+  <CtaBox eyebrow={t('takvim.ctaEy')} title={t('takvim.ctaH')} button={t('takvim.ctaBtn')} href={path('contact', lang)} />
 </Base>
+<style>
+  .wrap { max-width: 960px; margin: 0 auto; padding: 48px var(--pad-x) var(--section-y); display: flex; flex-direction: column; gap: 24px; }
+  .back a { font-weight: 700; }
+  .ticket { display: flex; flex-wrap: wrap; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: 22px; overflow: hidden; }
+  .date { flex: 0 0 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 28px 0; border-right: 2px dashed var(--c-navy); }
+  .d { font-family: var(--font-heading); font-size: 64px; font-weight: 900; line-height: 1; color: var(--c-navy); }
+  .m { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--c-navy); }
+  .body { flex: 1 1 400px; padding: 32px 36px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); font-weight: 900; line-height: 1.1; }
+  dl { margin: 0; display: flex; flex-direction: column; gap: 10px; padding: 14px 0; border-block: 1.5px dashed var(--c-dash); }
+  dl div { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  dt { flex: 0 0 80px; font-family: var(--font-eyebrow); font-style: italic; color: var(--c-brown); }
+  dd { margin: 0; font-weight: 700; }
+  .prose { font-size: 17px; line-height: 1.7; }
+  .btn { align-self: flex-start; }
+  @media (max-width: 600px) { .date { flex-basis: 100%; flex-direction: row; gap: 12px; padding: 16px; border-right: 0; border-bottom: 2px dashed var(--c-navy); } .d { font-size: 40px; } .body { padding: 24px; } }
+</style>

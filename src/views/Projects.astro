@@ -1,16 +1,124 @@
 ---
-// TODO: tasarim-kaynagi/ ve icerik/ gelince referansa göre kurulacak.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
 import CtaBox from '../components/CtaBox.astro';
+import Legend from '../components/Legend.astro';
+import ProjectFile from '../components/ProjectFile.astro';
+import Stamp from '../components/stamps/Projects.astro';
 import { useT } from '../i18n';
-import { path, type Lang } from '../i18n/routes';
+import { path, detailPath, type Lang } from '../i18n/routes';
+import { byLang, byOrder } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const k = (s: string) => t(`projeler.${s}`);
+const projects = (await byLang('projects', lang)).filter((p) => p.data.showOnProjectsPage).sort(byOrder);
+const has = (p: any, type: string) => p.data.steps.some((s: any) => s.type === type);
+const col: Record<string, string> = { local: 'var(--c-mustard-light)', mixed: 'var(--c-peach)', intl: 'var(--c-sage)' };
+const filters = t.raw<string[]>('projeler.filters');
+const how = t.raw<[string, string, string][]>('projeler.how');
+const howBg = ['var(--c-sage)', 'var(--c-lilac)', 'var(--c-mustard-light)'];
 ---
-<Base lang={lang} page="projects" title={t('nav.projects')}>
-  <PageHero eyebrow={t('site.name')} title={t('nav.projects')} intro="[GİRİŞ METNİ — icerik/ dosyasından]" />
-  <section class="container section"><p>[Bölümler tasarım kaynağına göre eklenecek]</p></section>
-  <CtaBox title="[ÇAĞRI BAŞLIĞI]" button={t('nav.join')} href={path('contact', lang)} />
+<Base lang={lang} page="projects" title={t('ortak.menu.2')} description={k('lead')}>
+  <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-sage)" tilt={-1.5}><Stamp /></PageHero>
+
+  <div class="wrap legend-wrap"><Legend lang={lang} /></div>
+
+  <section class="wrap explorer" data-projects>
+    <div class="side">
+      <div class="filters" role="group" aria-label={k('filterLabel')}>
+        {filters.map((f, i) => <button type="button" data-filter={['all', 'local', 'intl'][i]} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
+      </div>
+      <ul class="tabs">
+        {projects.map((p, i) => (
+          <li data-local={String(has(p, 'local'))} data-intl={String(has(p, 'intl'))}>
+            <a href={detailPath('projects', p.slug, lang)} data-select={p.slug} aria-controls={`pf-${p.slug}`} aria-current={i === 0 ? 'true' : undefined} style={`--sel-bg:${col[p.data.kind]}`}>
+              <span class="y">{p.data.years}</span>
+              <span class="n">{p.data.title}</span>
+              <span class="chips">
+                {has(p, 'local') && <span style="background:var(--c-sage)">{k('chipL')}</span>}
+                {has(p, 'intl') && <span style="background:var(--c-lilac)">{k('chipI')}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="panel" aria-live="polite">
+      {projects.map((p, i) => <ProjectFile lang={lang} entry={p} id={`pf-${p.slug}`} hidden={i !== 0} />)}
+    </div>
+  </section>
+
+  <section class="band-cream" aria-labelledby="how-h">
+    <div class="wrap how">
+      <SectionHead eyebrow={k('howEy')} title={k('howH')} id="how-h" />
+      <ul class="how-grid">
+        {how.map(([no, title, text], i) => <li style={`background:${howBg[i]}`}><span class="no">{no}</span><h3>{title}</h3><p>{text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+  <div class="spacer"></div>
+  <CtaBox eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('contact', lang)} />
 </Base>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-projects]')) {
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-select]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-project-panel]')];
+    const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const select = (slug: string) => {
+      links.forEach((l) => (l.dataset.select === slug ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+      panels.forEach((p) => (p.hidden = p.dataset.projectPanel !== slug));
+    };
+    links.forEach((l) => l.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      select(l.dataset.select!);
+      if (window.innerWidth < 900) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        root.querySelector('.panel')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    }));
+    filters.forEach((b) => b.addEventListener('click', () => {
+      filters.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const f = b.dataset.filter;
+      const visible: string[] = [];
+      links.forEach((l) => {
+        const li = l.parentElement as HTMLElement;
+        const show = f === 'all' || li.dataset[f as 'local' | 'intl'] === 'true';
+        li.hidden = !show;
+        if (show) visible.push(l.dataset.select!);
+      });
+      const cur = links.find((l) => l.getAttribute('aria-current') === 'true')?.dataset.select;
+      if (!cur || !visible.includes(cur)) { if (visible[0]) select(visible[0]); else panels.forEach((p) => (p.hidden = true)); }
+    }));
+  }
+</script>
+
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
+  .legend-wrap { padding-bottom: 40px; }
+  .explorer { padding-bottom: var(--section-y); display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters button { padding: 9px 14px; border-radius: var(--r-pill); font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid var(--c-navy); background: transparent; color: var(--c-navy); }
+  .filters button[aria-pressed='true'] { background: var(--c-navy); color: var(--c-on-navy); }
+  .tabs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .tabs li[hidden] { display: none; }
+  .tabs a { text-decoration: none; display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border-radius: 16px 16px 16px 4px; border: 2px solid var(--c-navy); background: var(--c-cream); color: var(--c-ink); transition: transform .2s, box-shadow .2s; }
+  .tabs a[aria-current='true'] { --c-brown: #6E4532; background: var(--sel-bg); transform: translateX(10px); box-shadow: -6px 6px 0 var(--c-navy); }
+  .y { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; color: var(--c-brown); }
+  .n { font-family: var(--font-heading); font-size: 20px; font-weight: 900; color: var(--c-navy); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
+  .chips span { padding: 3px 9px; border-radius: var(--r-pill); }
+  .panel { flex: 999 1 560px; min-width: 0; }
+  .how { padding-block: 88px; display: flex; flex-direction: column; gap: 32px; }
+  .how-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .how-grid li { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 18px; }
+  .no { font-family: var(--font-heading); font-weight: 900; font-size: 13px; letter-spacing: 0.08em; color: var(--c-navy); }
+  .how-grid h3 { font-size: 22px; font-weight: 700; }
+  .how-grid p { font-size: 15px; line-height: 1.55; }
+  .spacer { height: var(--section-y); }
+  @media (max-width: 768px) { .how { padding-block: 72px; } .tabs a[aria-current='true'] { transform: translateX(6px); } }
+</style>

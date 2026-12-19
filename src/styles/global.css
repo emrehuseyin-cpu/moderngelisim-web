@@ -54,7 +54,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .bg-cream .stamp { border-color: var(--c-cream); }
 
 /* Etiket (chip) */
-.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: var(--r-pill); line-height: 1.4; }
+.chip { color: var(--c-ink); display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: var(--r-pill); line-height: 1.4; }
 .chip-outline { border: 1.5px solid var(--c-navy); }
 
 /* Fotoğraf yer tutucu */
@@ -68,3 +68,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Pastel zeminlerde kahve üst başlık AA kontrastı için bir ton koyulaşır */
+.stamp, .pastel { --c-brown: #6E4532; }

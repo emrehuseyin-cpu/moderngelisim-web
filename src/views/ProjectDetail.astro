@@ -1,6 +1,8 @@
 ---
-// TODO: proje dosya kartı ve adımlar görünümü tasarım kaynağına göre güncellenecek.
 import Base from '../layouts/Base.astro';
+import Legend from '../components/Legend.astro';
+import ProjectFile from '../components/ProjectFile.astro';
+import CtaBox from '../components/CtaBox.astro';
 import { render } from 'astro:content';
 import { useT } from '../i18n';
 import { detailPath, path, type Lang } from '../i18n/routes';
@@ -11,16 +13,21 @@ const { Content } = await render(entry);
 const d = entry.data;
 const alternates = { tr: detailPath('projects', entry.slug, 'tr'), en: detailPath('projects', entry.slug, 'en') };
 ---
-<Base lang={lang} page="projects" alternates={alternates} title={d.title} description={d.summary}>
-  <article class="container section">
-    <p><a href={path('projects', lang)}>← {t('common.allProjects')}</a></p>
-    <p class="eyebrow">{d.program} · {d.years}</p>
-    <h1>{d.title}</h1>
-    <p>{d.description}</p>
-    <Content />
-    {d.steps.length > 0 && (
-      <ol class="steps">{d.steps.map((s: any) => <li data-type={s.type}><strong>{s.date}</strong> — {s.title} · {s.place}</li>)}</ol>
-    )}
-    {d.website && <p><a href={d.website} rel="noopener">{d.website.replace(/^https?:\/\//, '')}</a></p>}
-  </article>
+<Base lang={lang} page="projects" alternates={alternates} title={d.title} description={d.description}>
+  <div class="wrap">
+    <p class="back"><a href={path('projects', lang)}>← {t('ana-sayfa.projLink').replace(/\s*→$/, '')}</a></p>
+    <Legend lang={lang} />
+    <div class="file-wrap">
+      <ProjectFile lang={lang} entry={entry} headingLevel={1}>
+        {entry.body?.trim() && <div class="prose"><Content /></div>}
+      </ProjectFile>
+    </div>
+  </div>
+  <CtaBox eyebrow={t('projeler.ctaEy')} title={t('projeler.ctaH')} button={t('projeler.ctaBtn')} href={path('contact', lang)} />
 </Base>
+<style>
+  .wrap { max-width: 960px; margin: 0 auto; padding: 48px var(--pad-x) var(--section-y); display: flex; flex-direction: column; gap: 32px; }
+  .back a { font-weight: 700; }
+  .prose { font-size: 17px; line-height: 1.7; }
+  .prose :global(p) { margin-bottom: 1em; }
+</style>

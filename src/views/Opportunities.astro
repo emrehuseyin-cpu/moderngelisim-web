@@ -1,16 +1,173 @@
 ---
-// TODO: tasarim-kaynagi/ ve icerik/ gelince referansa göre kurulacak.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Journey from '../components/Journey.astro';
 import CtaBox from '../components/CtaBox.astro';
-import { useT } from '../i18n';
+import Stamp from '../components/stamps/Opportunities.astro';
+import { useT, formatShort } from '../i18n';
 import { path, type Lang } from '../i18n/routes';
+import { byLang, byOrder, ts } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const k = (s: string) => t(`firsatlar.${s}`);
+const calls = (await byLang('calls', lang)).sort((a, b) => (a.data.scope === b.data.scope ? 0 : a.data.scope === 'local' ? -1 : 1) || ts(a.data.deadline) - ts(b.data.deadline) || byOrder(a, b));
+const filters = t.raw<string[]>('firsatlar.filters');
+const principles = t.raw<[string, string, string][]>('firsatlar.principles');
+const typesL = t.raw<[string, string][]>('firsatlar.typesL');
+const typesI = t.raw<[string, string][]>('firsatlar.typesI');
+const faq = t.raw<[string, string][]>('firsatlar.faq');
+const stories = [0, 1, 2].map((i) => ({ q: k(`st${i}q`), n: k(`st${i}n`), c: k(`st${i}c`) }));
+const storyBg = ['var(--c-lilac)', 'var(--c-sage)', 'var(--c-peach)'];
+const storyRot = ['-1.2deg', '0.9deg', '-0.6deg'];
+const prBg = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-sage)'];
+const prRot = ['-1deg', '0.8deg', '-0.6deg'];
 ---
-<Base lang={lang} page="opportunities" title={t('nav.opportunities')}>
-  <PageHero eyebrow={t('site.name')} title={t('nav.opportunities')} intro="[GİRİŞ METNİ — icerik/ dosyasından]" />
-  <section class="container section"><p>[Bölümler tasarım kaynağına göre eklenecek]</p></section>
-  <CtaBox title="[ÇAĞRI BAŞLIĞI]" button={t('nav.join')} href={path('contact', lang)} />
+<Base lang={lang} page="opportunities" title={t('ortak.menu.4')} description={k('lead')}>
+  <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-lilac)" tilt={1.8}><Stamp /></PageHero>
+
+  <section class="wrap calls" id="cagrilar" aria-labelledby="calls-h" data-calls>
+    <SectionHead eyebrow={k('callsEy')} title={k('callsH')} id="calls-h">
+      <div class="filters" role="group" aria-label={k('filterLabel')}>
+        {filters.map((f, i) => <button type="button" data-filter={['all', 'local', 'international'][i]} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
+      </div>
+    </SectionHead>
+    <ul class="grid">
+      {calls.map((c) => {
+        const d = c.data;
+        return (
+          <li data-scope={d.scope}>
+            <article class="call">
+              <div class="stub" style={`background:${d.scope === 'local' ? 'var(--c-sage)' : 'var(--c-lilac)'}`}>
+                <span class="dl">{k('deadlineL')}</span>
+                <span class="date">{d.deadline instanceof Date ? <time datetime={d.deadline.toISOString().slice(0, 10)}>{formatShort(d.deadline, lang)}</time> : d.deadline}</span>
+                <span class="scope">{d.scope === 'local' ? k('scopeL') : k('scopeI')}</span>
+              </div>
+              <div class="body">
+                <span class="kind">{d.kind}</span>
+                <h3>{d.title}</h3>
+                <span class="meta">{d.place} · {d.dates}</span>
+                <a class="apply" href={d.applyUrl || path('contact', lang) + '#form'} rel={d.applyUrl?.startsWith('http') ? 'noopener' : undefined}>{k('apply')}<span class="visually-hidden">: {d.title}</span></a>
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <Journey lang={lang} page="firsatlar" />
+
+  <section class="wrap block" aria-labelledby="pr-h">
+    <SectionHead eyebrow={k('prEy')} title={k('prH')} id="pr-h" />
+    <ul class="principles">
+      {principles.map(([no, title, text], i) => (
+        <li class="stamp" style={`background:${prBg[i]};transform:rotate(${prRot[i]});padding:12px`}>
+          <div class="stamp-inner pr"><span class="no">{no}</span><h3>{title}</h3><p>{text}</p></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band-cream" aria-labelledby="ty-h">
+    <div class="wrap block ty-block">
+      <SectionHead eyebrow={k('tyEy')} title={k('tyH')} id="ty-h" />
+      <div class="types">
+        <div class="tcol" style="background:var(--c-sage)"><h3>{k('tyL')}</h3><dl>{typesL.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+        <div class="tcol" style="background:var(--c-lilac)"><h3>{k('tyI')}</h3><dl>{typesI.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="st-h">
+    <SectionHead eyebrow={k('stEy')} title={k('stH')} id="st-h" />
+    <div class="stories">
+      {stories.map((s, i) => (
+        <figure style={`transform:rotate(${storyRot[i]})`}>
+          <div class="photo-slot" style={`background:${storyBg[i]}`}><span>{k('photo')}</span></div>
+          <blockquote>{s.q}</blockquote>
+          <figcaption><strong>{s.n}</strong><span>{s.c}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap faq-sec" aria-labelledby="faq-h">
+    <div class="faq-head"><p class="eyebrow">{k('faqEy')}</p><h2 class="h2" id="faq-h">{k('faqH')}</h2></div>
+    <div class="faq">
+      {faq.map(([q, a], i) => (
+        <details open={i === 0}>
+          <summary><span>{q}</span><span class="pm" aria-hidden="true">+</span></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <CtaBox eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('contact', lang)} />
 </Base>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-calls]')) {
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-scope]')];
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((it) => (it.hidden = b.dataset.filter !== 'all' && it.dataset.scope !== b.dataset.filter));
+    }));
+  }
+</script>
+
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
+  .calls { padding-bottom: 96px; display: flex; flex-direction: column; gap: 28px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters button { padding: 9px 16px; border-radius: var(--r-pill); font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid var(--c-navy); background: transparent; color: var(--c-navy); }
+  .filters button[aria-pressed='true'] { background: var(--c-navy); color: var(--c-on-navy); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 16px; }
+  .grid li[hidden] { display: none; }
+  .call { height: 100%; display: flex; align-items: stretch; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-sm); overflow: hidden; }
+  .stub { flex: 0 0 132px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 16px; color: var(--c-navy); border-right: 2px dashed var(--c-navy); }
+  .dl { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+  .date { font-family: var(--font-heading); font-size: 18px; font-weight: 900; }
+  .scope { margin-top: 6px; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: var(--r-pill); background: var(--c-cream); align-self: flex-start; }
+  .body { flex: 1; min-width: 0; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; }
+  .kind { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; color: var(--c-brown); }
+  .body h3 { font-size: 19px; line-height: 1.25; font-weight: 700; }
+  .meta { font-size: 13px; color: var(--c-ink-3); }
+  .apply { align-self: flex-start; margin-top: 8px; text-decoration: none; background: var(--c-mustard); color: var(--c-ink); font-weight: 700; font-size: 14px; padding: 9px 18px; border-radius: var(--r-pill); }
+  .apply:hover { background: #F0C62A; color: var(--c-ink); }
+  .block { padding-block: 96px; display: flex; flex-direction: column; gap: 36px; }
+  .principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .pr { min-height: 200px; display: flex; flex-direction: column; gap: 10px; }
+  .no { font-family: var(--font-heading); font-weight: 900; font-size: 13px; color: var(--c-navy); }
+  .pr h3 { margin-top: auto; font-size: 22px; font-weight: 700; }
+  .pr p { font-size: 15px; line-height: 1.5; }
+  .ty-block { padding-block: 88px; gap: 32px; }
+  .types { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px; }
+  .tcol { display: flex; flex-direction: column; gap: 12px; border-radius: 22px; padding: 28px; }
+  .tcol h3 { font-size: 22px; font-weight: 700; }
+  .tcol dl { margin: 0; }
+  .tcol dl div { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1.5px dashed var(--c-navy); }
+  .tcol dt { font-size: 17px; font-weight: 700; }
+  .tcol dd { margin: 0; font-size: 15px; line-height: 1.5; }
+  .stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+  figure { background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-postcard); padding: 14px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 14px 30px -22px rgba(47, 73, 123, 0.6); }
+  figure .photo-slot { aspect-ratio: 4 / 3; padding: 12px; }
+  blockquote { padding: 0 6px; font-family: var(--font-eyebrow); font-style: italic; font-size: 18px; line-height: 1.45; color: var(--c-navy); }
+  figcaption { padding: 0 6px 6px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  figcaption span { color: var(--c-brown); }
+  .faq-sec { padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px; }
+  .faq-head { flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px; }
+  .faq { flex: 1 1 600px; display: flex; flex-direction: column; gap: 12px; }
+  details { background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: 16px; overflow: hidden; }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; cursor: pointer; font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: var(--c-navy); }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline-offset: -4px; }
+  .pm { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--c-mustard-light); display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; transition: transform .2s; }
+  details[open] .pm { transform: rotate(45deg); }
+  details p { padding: 0 24px 22px; font-size: 16px; line-height: 1.6; color: var(--c-ink-2); }
+  @media (max-width: 768px) { .block { padding-block: 72px; } .ty-block { padding-block: 72px; } .faq-sec { gap: 28px; } }
+  @media (max-width: 480px) { .stub { flex-basis: 104px; padding: 12px; } }
+</style>

@@ -1,16 +1,72 @@
 ---
-// TODO: tasarim-kaynagi/ ve icerik/ gelince referansa göre kurulacak.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import AreaIcon from '../components/AreaIcon.astro';
 import CtaBox from '../components/CtaBox.astro';
+import Stamp from '../components/stamps/WhatWeDo.astro';
 import { useT } from '../i18n';
 import { path, type Lang } from '../i18n/routes';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const k = (s: string) => t(`ne-yapiyoruz.${s}`);
+const bg = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-lilac)', 'var(--c-sage)'];
+const rot = ['-1.5deg', '1.2deg', '-1deg', '1.5deg'];
+const areas = t.raw<[string, string, string, string, string][]>('ne-yapiyoruz.areas');
+const groups = t.raw<string[]>('ne-yapiyoruz.groups');
+const groupBg = [...bg, 'var(--c-cream)', 'var(--c-on-navy)'];
 ---
-<Base lang={lang} page="whatWeDo" title={t('nav.whatWeDo')}>
-  <PageHero eyebrow={t('site.name')} title={t('nav.whatWeDo')} intro="[GİRİŞ METNİ — icerik/ dosyasından]" />
-  <section class="container section"><p>[Bölümler tasarım kaynağına göre eklenecek]</p></section>
-  <CtaBox title="[ÇAĞRI BAŞLIĞI]" button={t('nav.join')} href={path('contact', lang)} />
+<Base lang={lang} page="whatWeDo" title={t('ortak.menu.1')} description={k('lead')}>
+  <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-lilac)" tilt={-2}><Stamp /></PageHero>
+
+  <section class="wrap areas">
+    {areas.map(([title, text, e1, e2, e3], i) => (
+      <article class:list={['row', { rev: i % 2 === 1 }]} aria-labelledby={`area-${i}`}>
+        <div class="stamp big" style={`background:${bg[i]};transform:rotate(${rot[i]})`}>
+          <div class="stamp-inner in">
+            <div class="top"><AreaIcon index={i} size={72} /><span class="no">MGD · 0{i + 1}</span></div>
+            <span class="city">Eskişehir</span>
+          </div>
+        </div>
+        <div class="txt">
+          <h2 id={`area-${i}`}>{title}</h2>
+          <p>{text}</p>
+          <h3 class="ex">{k('exLabel')}</h3>
+          <ul class="pills"><li>{e1}</li><li>{e2}</li><li>{e3}</li></ul>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="band-navy on-navy" aria-labelledby="who-h">
+    <div class="wrap who">
+      <div class="head"><p class="eyebrow">{k('whoEy')}</p><h2 class="h2" id="who-h">{k('whoH')}</h2></div>
+      <ul class="groups">{groups.map((g, i) => <li style={`background:${groupBg[i]}`}>{g}</li>)}</ul>
+    </div>
+  </section>
+  <div class="spacer"></div>
+  <CtaBox eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('partnerships', lang)} />
 </Base>
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
+  .areas { padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 40px; }
+  .row { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 40px 0; border-top: 1.5px dashed var(--c-dash); }
+  .row.rev { flex-direction: row-reverse; }
+  .big { flex: 0 1 300px; height: 300px; border-width: 10px; }
+  .in { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .no { font-family: var(--font-heading); font-weight: 900; font-size: 14px; color: var(--c-navy); }
+  .city { font-family: var(--font-eyebrow); font-style: italic; font-size: 18px; color: var(--c-brown); }
+  .txt { flex: 1 1 480px; display: flex; flex-direction: column; gap: 16px; }
+  .txt h2 { font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.375rem); font-weight: 900; line-height: 1.1; }
+  .txt p { font-size: 18px; line-height: 1.65; color: var(--c-ink-2); }
+  .ex { font-family: var(--font-eyebrow); font-style: italic; font-weight: 400; font-size: 17px; color: var(--c-brown); }
+  .pills, .groups { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pills li { padding: 10px 16px; border-radius: var(--r-pill); background: var(--c-cream); border: 1.5px solid var(--c-navy); font-size: 15px; font-weight: 600; }
+  .who { padding-block: 88px; display: flex; flex-direction: column; gap: 28px; }
+  .head { display: flex; flex-direction: column; gap: 8px; }
+  .groups { gap: 12px; }
+  .groups li { padding: 12px 20px; border-radius: var(--r-pill); font-size: 16px; font-weight: 600; color: var(--c-ink); }
+  .spacer { height: var(--section-y); }
+  @media (max-width: 768px) { .big { flex-basis: 100%; max-width: 300px; height: 260px; } .row { gap: 32px; } .who { padding-block: 72px; } }
+</style>

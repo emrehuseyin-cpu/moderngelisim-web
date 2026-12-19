@@ -1,16 +1,185 @@
 ---
-// TODO: tasarim-kaynagi/ ve icerik/ gelince referansa göre kurulacak.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBox from '../components/CtaBox.astro';
-import { useT } from '../i18n';
-import { path, type Lang } from '../i18n/routes';
+import Stamp from '../components/stamps/Calendar.astro';
+import { useT, formatTime, dateParts } from '../i18n';
+import { path, detailPath, type Lang } from '../i18n/routes';
+import { byLang } from '../lib/content';
+import { AREAS, AREA_BG } from '../lib/areas';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const k = (s: string) => t(`takvim.${s}`);
+const events = (await byLang('events', lang)).sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
+const data = events.map((e) => {
+  const p = dateParts(e.data.start);
+  return { y: p.y, m: p.m, d: p.d, a: AREAS.indexOf(e.data.area), title: e.data.title, meta: `${formatTime(e.data.start, lang)} · ${e.data.location}`, href: detailPath('events', e.slug, lang) };
+});
+// Başlangıç ayı: sıradaki ilk etkinliğin ayı; yoksa bu ay
+const now = new Date();
+const next = events.find((e) => e.data.start.getTime() >= now.getTime() - 864e5);
+const start = next ? dateParts(next.data.start) : dateParts(now);
+const i18n = {
+  months: t.raw<string[]>('takvim.months'), mshort: t.raw<string[]>('takvim.mshort'), areas: t.raw<string[]>('takvim.areas'),
+  inMonth: k('inMonth'), onDay: k('onDay'), empty: k('empty'),
+};
+const areas = t.raw<string[]>('takvim.areas');
+const wd = t.raw<string[]>('takvim.wd');
+const colors = AREAS.map((a) => AREA_BG[a]);
 ---
-<Base lang={lang} page="calendar" title={t('nav.calendar')}>
-  <PageHero eyebrow={t('site.name')} title={t('nav.calendar')} intro="[GİRİŞ METNİ — icerik/ dosyasından]" />
-  <section class="container section"><p>[Bölümler tasarım kaynağına göre eklenecek]</p></section>
-  <CtaBox title="[ÇAĞRI BAŞLIĞI]" button={t('nav.join')} href={path('contact', lang)} />
+<Base lang={lang} page="calendar" title={t('ortak.menu.3')} description={k('lead')}>
+  <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-peach)" tilt={-1.5}><Stamp /></PageHero>
+
+  <section class="wrap cal-sec" data-calendar data-ym={start.y * 12 + start.m}>
+    <script type="application/json" data-events set:html={JSON.stringify({ events: data, i18n, colors })} />
+    <div class="filters" role="group" aria-label={k('filterLabel')}>
+      <button type="button" data-area="-1" aria-pressed="true">{k('all')}</button>
+      {areas.map((a, i) => <button type="button" data-area={i} aria-pressed="false" style={`--bg:${colors[i]}`}>{a}</button>)}
+    </div>
+    <div class="layout">
+      <div class="cal">
+        <div class="cal-head">
+          <button type="button" class="mnav" data-prev aria-label={k('prevM')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <h2 data-title aria-live="polite">{i18n.months[start.m]} {start.y}</h2>
+          <button type="button" class="mnav" data-next aria-label={k('nextM')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+        <div class="grid" role="grid" aria-label={k("h1")}>
+          <div class="wd" role="row">{wd.map((w) => <span role="columnheader">{w}</span>)}</div>
+          <div class="days" data-days role="rowgroup"></div>
+        </div>
+        <div class="legend">{areas.map((a, i) => <span><span class="sw" style={`background:${colors[i]}`} aria-hidden="true"></span>{a}</span>)}</div>
+      </div>
+      <div class="list">
+        <h3 class="eyebrow" data-list-title>{k('inMonth')}</h3>
+        <ul data-list></ul>
+        <p class="empty" data-empty hidden>{k('empty')}</p>
+        <noscript>
+          <ul class="ns">{events.map((e) => <li><a href={detailPath('events', e.slug, lang)}>{e.data.title}</a></li>)}</ul>
+        </noscript>
+        <a href={path('contact', lang)} class="link-more">{k('suggest')}</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBox eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('contact', lang)} />
 </Base>
+
+<script>
+  type Ev = { y: number; m: number; d: number; a: number; title: string; meta: string; href: string };
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  for (const root of document.querySelectorAll<HTMLElement>('[data-calendar]')) {
+    const { events, i18n, colors } = JSON.parse(root.querySelector('[data-events]')!.textContent!) as { events: Ev[]; i18n: any; colors: string[] };
+    let ym = Number(root.dataset.ym);
+    let area = -1;
+    let day = 0;
+    const days = root.querySelector<HTMLElement>('[data-days]')!;
+    const title = root.querySelector<HTMLElement>('[data-title]')!;
+    const list = root.querySelector<HTMLElement>('[data-list]')!;
+    const listTitle = root.querySelector<HTMLElement>('[data-list-title]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const filterBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-area]')];
+
+    const render = (focusDay?: number) => {
+      const y = Math.floor(ym / 12), m = ym % 12;
+      const evs = events.filter((e) => e.y === y && e.m === m && (area < 0 || e.a === area));
+      title.textContent = `${i18n.months[m]} ${y}`;
+      const first = (new Date(y, m, 1).getDay() + 6) % 7;
+      const dim = new Date(y, m + 1, 0).getDate();
+      let html = '';
+      let cell = 0;
+      const open = () => (cell % 7 === 0 ? '<div role="row" class="wk">' : '');
+      const close = () => (cell % 7 === 0 ? '</div>' : '');
+      for (let i = 0; i < first; i++) { html += open(); html += '<span role="gridcell" class="pad"></span>'; cell++; html += close(); }
+      for (let d = 1; d <= dim; d++) {
+        html += open();
+        const e = evs.filter((x) => x.d === d);
+        const label = `${d} ${i18n.months[m]}${e.length ? ', ' + e.map((x) => x.title).join(', ') : ''}`;
+        html += `<span role="gridcell"><button type="button" data-day="${d}" aria-pressed="${d === day}" aria-label="${esc(label)}" tabindex="-1" class="${e.length ? 'has' : ''}" style="${e.length ? `background:${colors[e[0].a]}` : ''}">${d}${e.length ? '<span class="dot" aria-hidden="true"></span>' : ''}</button></span>`;
+        cell++;
+        html += close();
+      }
+      if (cell % 7) html += '</div>';
+      days.innerHTML = html;
+      const btns = [...days.querySelectorAll<HTMLButtonElement>('button')];
+      const focusable = btns.find((b) => Number(b.dataset.day) === (focusDay || day)) || btns.find((b) => b.classList.contains('has')) || btns[0];
+      focusable.tabIndex = 0;
+      if (focusDay) focusable.focus();
+
+      const shown = day ? evs.filter((e) => e.d === day) : evs;
+      listTitle.textContent = day ? i18n.onDay : i18n.inMonth;
+      list.innerHTML = shown.map((e) => `<li><a class="ev" href="${esc(e.href)}"><span class="date" style="background:${colors[e.a]}"><span class="d">${e.d}</span><span class="m">${esc(i18n.mshort[e.m])}</span></span><span class="body"><span class="area">${esc(i18n.areas[e.a])}</span><strong>${esc(e.title)}</strong><span class="meta">${esc(e.meta)}</span></span></a></li>`).join('');
+      empty.hidden = shown.length > 0;
+    };
+
+    days.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-day]');
+      if (!b) return;
+      const d = Number(b.dataset.day);
+      day = day === d ? 0 : d;
+      render(d);
+    });
+    days.addEventListener('keydown', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-day]');
+      if (!b) return;
+      const d = Number(b.dataset.day);
+      const dim = days.querySelectorAll('button').length;
+      const moves: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: 1 - d, End: dim - d };
+      if (!(e.key in moves)) return;
+      e.preventDefault();
+      const n = Math.min(dim, Math.max(1, d + moves[e.key]));
+      days.querySelectorAll<HTMLButtonElement>('button').forEach((x) => (x.tabIndex = -1));
+      const target = days.querySelector<HTMLButtonElement>(`button[data-day="${n}"]`)!;
+      target.tabIndex = 0;
+      target.focus();
+    });
+    root.querySelector('[data-prev]')!.addEventListener('click', () => { ym--; day = 0; render(); });
+    root.querySelector('[data-next]')!.addEventListener('click', () => { ym++; day = 0; render(); });
+    filterBtns.forEach((b) => b.addEventListener('click', () => {
+      area = Number(b.dataset.area); day = 0;
+      filterBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    }));
+    render();
+  }
+</script>
+
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
+  .cal-sec { padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 28px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; }
+  .filters button { padding: 10px 18px; border-radius: var(--r-pill); font-size: 15px; font-weight: 700; cursor: pointer; border: 2px solid var(--c-navy); color: var(--c-ink); background: var(--bg, transparent); }
+  .filters button[aria-pressed='true'] { background: var(--c-navy); color: var(--c-on-navy); }
+  .layout { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .cal { flex: 1 1 520px; min-width: 0; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: 22px; padding: 28px; }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1.5px dashed var(--c-dash); }
+  .cal-head h2 { font-size: 30px; font-weight: 900; }
+  .mnav { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--c-navy); background: transparent; color: var(--c-navy); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .mnav:hover { background: var(--c-paper); }
+  .grid { padding-top: 16px; }
+  .wd, .days :global(.wk) { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .days { display: flex; flex-direction: column; gap: 6px; }
+  .wd span { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--c-brown); padding-bottom: 6px; }
+  .days :global(button) { position: relative; width: 100%; height: 58px; border-radius: 12px; font-size: 16px; font-weight: 500; cursor: pointer; color: var(--c-ink); border: 2px solid transparent; background: var(--c-paper); }
+  .days :global(button.has) { font-weight: 800; }
+  .days :global(button[aria-pressed='true']) { border-color: var(--c-navy); }
+  .days :global(.dot) { position: absolute; left: 50%; bottom: 7px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--c-navy); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 18px; margin-top: 14px; border-top: 1.5px dashed var(--c-dash); font-size: 13px; }
+  .legend > span { display: flex; align-items: center; gap: 6px; }
+  .sw { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--c-navy); }
+  .list { flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px; }
+  .list h3 { font-weight: 400; }
+  .list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .list :global(.ev) { text-decoration: none; color: var(--c-ink); display: flex; align-items: stretch; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: 16px; overflow: hidden; }
+  .list :global(.ev:hover strong) { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; }
+  .list :global(.date) { flex: 0 0 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px 0; border-right: 2px dashed var(--c-navy); }
+  .list :global(.d) { font-family: var(--font-heading); font-size: 32px; font-weight: 900; line-height: 1; color: var(--c-navy); }
+  .list :global(.m) { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--c-navy); }
+  .list :global(.body) { flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; }
+  .list :global(.area) { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; color: var(--c-brown); }
+  .list :global(strong) { font-family: var(--font-heading); font-size: 19px; color: var(--c-navy); }
+  .list :global(.meta) { font-size: 14px; color: var(--c-ink-3); }
+  .empty { padding: 24px; border: 2px dashed var(--c-dash); border-radius: 16px; font-size: 16px; color: var(--c-ink-3); }
+  .link-more { align-self: flex-start; margin-top: 6px; }
+  @media (max-width: 600px) { .cal { padding: 16px; } .days :global(button) { height: 44px; font-size: 14px; } .cal-head h2 { font-size: 22px; } .wd, .days :global(.wk) { gap: 4px; } }
+</style>

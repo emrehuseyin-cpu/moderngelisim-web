@@ -635,6 +635,10 @@
       "local": "Local project"
     },
     "carousel": "carousel",
-    "slide": "slide"
+    "slide": "slide",
+    "mapTitle": "Map of our address",
+    "mapLink": "Open larger map →",
+    "required": "required",
+    "updated": "Last updated"
   }
 }

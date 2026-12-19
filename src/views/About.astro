@@ -1,16 +1,127 @@
 ---
-// TODO: tasarim-kaynagi/ ve icerik/ gelince referansa göre kurulacak.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
 import CtaBox from '../components/CtaBox.astro';
+import Stamp from '../components/stamps/About.astro';
 import { useT } from '../i18n';
 import { path, type Lang } from '../i18n/routes';
+import { byLang, byOrder } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const k = (s: string) => t(`hakkimizda.${s}`);
+const bg = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-lilac)', 'var(--c-sage)'];
+const rot = ['-1.2deg', '0.8deg', '-0.6deg', '1.2deg'];
+const values = t.raw<[string, string][]>('hakkimizda.values');
+const steps = t.raw<[string, string][]>('hakkimizda.steps');
+const info = t.raw<[string, string][]>('hakkimizda.info');
+const team = (await byLang('team', lang)).sort(byOrder);
 ---
-<Base lang={lang} page="about" title={t('nav.about')}>
-  <PageHero eyebrow={t('site.name')} title={t('nav.about')} intro="[GİRİŞ METNİ — icerik/ dosyasından]" />
-  <section class="container section"><p>[Bölümler tasarım kaynağına göre eklenecek]</p></section>
-  <CtaBox title="[ÇAĞRI BAŞLIĞI]" button={t('nav.join')} href={path('contact', lang)} />
+<Base lang={lang} page="about" title={t('ortak.menu.0')} description={k('lead')}>
+  <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-mustard-light)" tilt={2}><Stamp /></PageHero>
+
+  <section class="wrap mv">
+    <article class="mis">
+      <h2 class="eyebrow">{k('misEy')}</h2>
+      <p>{k('mis')}</p>
+    </article>
+    <article class="vis on-navy">
+      <h2 class="eyebrow">{k('visEy')}</h2>
+      <p>{k('vis')}</p>
+    </article>
+  </section>
+
+  <section class="band-cream bg-cream" aria-labelledby="val-h">
+    <div class="wrap block">
+      <SectionHead eyebrow={k('valEy')} title={k('valH')} id="val-h" />
+      <ul class="values">
+        {values.map(([title, text], i) => (
+          <li class="stamp" style={`background:${bg[i]};transform:rotate(${rot[i]});padding:12px`}>
+            <div class="stamp-inner val">
+              <span class="no">0{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block how" aria-labelledby="how-h">
+    <SectionHead eyebrow={k('howEy')} title={k('howH')} id="how-h" />
+    <ol class="steps">
+      {steps.map(([title, text], i) => (
+        <li>
+          <span class="badge" style={`background:${bg[i]}`} aria-hidden="true">{i + 1}</span>
+          <div><h3>{title}</h3><p>{text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap block team-sec" aria-labelledby="team-h">
+    <SectionHead eyebrow={k('teamEy')} title={k('teamH')} id="team-h"><p class="team-p">{k('teamP')}</p></SectionHead>
+    <ul class="team">
+      {team.map((m, i) => (
+        <li>
+          <div class="ring" style={`background:${bg[i % 4]}`}>
+            {m.data.photo ? <img src={m.data.photo} alt={m.data.name} width="160" height="160" loading="lazy" decoding="async" /> : <span aria-hidden="true">{k('photo')}</span>}
+          </div>
+          <div><h3>{m.data.name}</h3><p>{m.data.role}</p></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap info-sec">
+    <div class="info">
+      <h2 class="eyebrow">{k('infoEy')}</h2>
+      <dl>
+        {info.map(([key, v]) => <div class="row"><dt>{key}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <CtaBox eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('contact', lang)} />
 </Base>
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
+  .block { padding-block: 96px; display: flex; flex-direction: column; gap: 36px; }
+  .band-cream .block { padding-block: 88px; }
+  .mv { padding-bottom: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px; }
+  .mv article { border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 12px; }
+  .mv p { font-family: var(--font-heading); font-size: 26px; font-weight: 800; line-height: 1.3; }
+  .mis { background: var(--c-cream); border: 2px solid var(--c-navy); }
+  .mis p { color: var(--c-navy); }
+  .vis { background: var(--c-navy); color: var(--c-on-navy); }
+  .mv .eyebrow { font-size: 20px; }
+  .values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .val { min-height: 180px; display: flex; flex-direction: column; gap: 10px; }
+  .no { font-family: var(--font-heading); font-weight: 900; font-size: 13px; color: var(--c-navy); }
+  .val h3 { margin-top: auto; font-size: 24px; font-weight: 900; }
+  .val p { font-size: 15px; line-height: 1.5; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .steps li { display: flex; gap: 18px; align-items: flex-start; }
+  .badge { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; border: 6px solid var(--c-mustard); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 900; font-size: 18px; color: var(--c-navy); }
+  .steps div { display: flex; flex-direction: column; gap: 6px; }
+  .steps h3 { font-size: 21px; font-weight: 700; }
+  .steps p { font-size: 16px; line-height: 1.55; color: var(--c-ink-2); }
+  .team-sec { padding-top: 0; }
+  .team-p { max-width: 440px; font-size: 16px; color: var(--c-ink-2); }
+  .team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .team li { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .ring { width: 180px; height: 180px; border-radius: 50%; border: 10px solid var(--c-mustard); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--c-navy); overflow: hidden; }
+  .ring img { width: 100%; height: 100%; object-fit: cover; }
+  .team h3 { font-size: 20px; font-weight: 700; }
+  .team p { margin-top: 4px; font-size: 15px; color: var(--c-ink-3); }
+  .info-sec { padding-bottom: 96px; }
+  .info { background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-postcard); padding: 36px; display: flex; flex-direction: column; gap: 6px; transform: rotate(-0.4deg); }
+  .info .eyebrow { padding-bottom: 10px; }
+  dl { margin: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 12px 0; border-top: 1.5px dashed var(--c-dash); font-size: 16px; }
+  dt { flex: 0 0 220px; color: var(--c-ink-3); }
+  dd { margin: 0; flex: 1 1 280px; font-weight: 700; }
+  @media (max-width: 768px) { .block, .band-cream .block { padding-block: 72px; } .mv article, .info { padding: 24px; } .mv p { font-size: 22px; } }
+</style>

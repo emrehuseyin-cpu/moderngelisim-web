@@ -11,7 +11,7 @@ const otherHref = alternates[other] ?? path('home', other);
 <header class="site-header">
   <nav class="bar" aria-label={t('ui.mainNav')}>
     <a href={path('home', lang)} class="brand">
-      <img src="/images/logo-mgd.png" alt={t('ui.logoAlt')} width="115" height="52" />
+      <picture><source srcset="/images/logo-mgd.webp" type="image/webp" /><img src="/images/logo-mgd.png" alt={t('ui.logoAlt')} width="115" height="52" /></picture>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
       data-open={t('ui.openMenu')} data-close={t('ui.closeMenu')} aria-label={t('ui.openMenu')}>
