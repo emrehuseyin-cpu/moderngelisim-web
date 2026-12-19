@@ -43,7 +43,6 @@ jobs:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
           CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
-          REPO_ROOT: /home1/uejnbpte/repositories/moderngelisim-web
         run: |
           if [ -z "$CPANEL_HOST" ] || [ -z "$CPANEL_USER" ] || [ -z "$CPANEL_TOKEN" ]; then
             echo "::warning::cPanel secret'ları tanımlı değil, otomatik yayın atlandı."
@@ -56,6 +55,13 @@ jobs:
           check() {
             echo "$1" | jq -e '.status == 1' >/dev/null || { echo "$1"; echo "::error::cPanel API hatası ($2)"; exit 1; }
           }
+          # 0) cPanel'deki depo yolunu bul (moderngelisim-web adını taşıyan depo)
+          list=$(api VersionControl/retrieve) || true
+          check "$list" "depo listesi"
+          echo "$list" | jq -r '.data[] | "Depo: \(.repository_root)  kaynak: \(.source_repository.remote_url // "-")"'
+          REPO_ROOT=$(echo "$list" | jq -r '[.data[] | select((.source_repository.remote_url // "" | test("moderngelisim-web")) or (.repository_root | test("moderngelisim")))][0].repository_root // empty')
+          if [ -z "$REPO_ROOT" ]; then echo "::error::cPanel'de moderngelisim-web deposu bulunamadı"; exit 1; fi
+          echo "Kullanılan depo: $REPO_ROOT"
           # 1) Uzak depodan son deploy dalını çek
           out=$(api VersionControl/update -G --data-urlencode "repository_root=${REPO_ROOT}" --data-urlencode "branch=deploy") || true
           check "$out" "çekme"
