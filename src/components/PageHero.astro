@@ -1,0 +1,35 @@
+---
+/**
+ * Alt sayfa başı: solda italik üst başlık, H1, giriş; sağda eğik posta pulu içinde küçük SVG çizim.
+ * Çizimi slot olarak verin: <PageHero ...><svg .../></PageHero>
+ */
+interface Props { eyebrow: string; title: string; lead: string; stampLabel: string; stampBg?: string; tilt?: number; }
+const { eyebrow, title, lead, stampLabel, stampBg = 'var(--c-mustard-light)', tilt = 2 } = Astro.props;
+---
+<header class="page-hero">
+  <div class="text">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+  </div>
+  <div class="stamp hero-stamp" style={`background:${stampBg};transform:rotate(${tilt}deg)`}>
+    <div class="inner">
+      <slot />
+      <div class="cap"><span>{stampLabel}</span><span class="mgd" aria-hidden="true">MGD</span></div>
+    </div>
+  </div>
+</header>
+<style>
+  .page-hero { max-width: var(--container); margin: 0 auto; padding: 72px var(--pad-x) 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
+  .text { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .eyebrow { font-size: 22px; }
+  h1 { font-size: var(--fs-h1); font-weight: 900; line-height: 1.04; }
+  .lead { max-width: 640px; }
+  .hero-stamp { flex: 0 1 300px; border-width: 10px; box-shadow: var(--shadow-stamp); }
+  .inner { border: 2px solid var(--c-navy); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .inner :global(svg) { width: 100%; height: auto; display: block; }
+  .cap { display: flex; justify-content: space-between; align-items: baseline; }
+  .cap span:first-child { font-family: var(--font-eyebrow); font-style: italic; font-size: 16px; color: var(--c-brown); }
+  .mgd { font-family: var(--font-heading); font-weight: 900; font-size: 13px; color: var(--c-navy); }
+  @media (max-width: 768px) { .page-hero { padding-top: 48px; padding-bottom: 56px; gap: 40px; } .hero-stamp { flex-basis: 240px; margin-inline: auto; } }
+</style>

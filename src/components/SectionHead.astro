@@ -1,0 +1,13 @@
+---
+// Üst başlık + H2 (+ isteğe bağlı sağda bağlantı ya da slot).
+interface Props { eyebrow: string; title: string; link?: { href: string; label: string }; id?: string; }
+const { eyebrow, title, link, id } = Astro.props;
+---
+<div class="section-head">
+  <div>
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="h2" id={id}>{title}</h2>
+  </div>
+  {link && <a href={link.href} class="link-more">{link.label}</a>}
+  <slot />
+</div>

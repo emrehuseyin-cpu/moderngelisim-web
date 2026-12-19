@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+import EskisehirPanorama from '../components/EskisehirPanorama.astro';
+import SectionHead from '../components/SectionHead.astro';
+import AreaIcon from '../components/AreaIcon.astro';
+import ProjectCarousel from '../components/ProjectCarousel.astro';
+import CallTicket from '../components/CallTicket.astro';
+import EventRow from '../components/EventRow.astro';
+import Journey from '../components/Journey.astro';
+import CtaBox from '../components/CtaBox.astro';
+import { useT, formatDate } from '../i18n';
+import { path, detailPath, type Lang } from '../i18n/routes';
+import { byLang, byOrder, ts } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const k = (s: string) => t(`ana-sayfa.${s}`);
+
+const projects = (await byLang('projects', lang)).filter((p) => p.data.showOnHome).sort(byOrder);
+const calls = (await byLang('calls', lang)).sort((a, b) => ts(a.data.deadline) - ts(b.data.deadline) || byOrder(a, b));
+const callsLocal = calls.filter((c) => c.data.scope === 'local').slice(0, 2);
+const callsIntl = calls.filter((c) => c.data.scope === 'international').slice(0, 2);
+// Yaklaşan 3 etkinlik: bugünden sonrakiler; hiç yoksa en son eklenenler
+const now = Date.now();
+const allEvents = (await byLang('events', lang)).sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
+const upcoming = allEvents.filter((e) => e.data.start.getTime() >= now - 864e5);
+const events = (upcoming.length ? upcoming : allEvents).slice(0, 3);
+const news = (await byLang('news', lang)).sort((a, b) => ts(b.data.date) - ts(a.data.date) || byOrder(a, b));
+const featured = news.find((n) => n.data.featured) ?? news[0];
+const latest = news.filter((n) => n !== featured).slice(0, 3);
+const partners = (await byLang('partners', lang)).filter((p) => p.data.scope === 'local' && p.data.showOnHome).sort(byOrder);
+const cats = t.raw<string[]>('haberler.cats'); // [Haber, Duyuru]
+const catLabel = (type: string) => (type === 'news' ? cats[0] : cats[1]);
+
+const chipBg = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-lilac)', 'var(--c-sage)', 'var(--c-cream)'];
+const areaBg = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-lilac)', 'var(--c-sage)'];
+const areaRot = ['-1.5deg', '1deg', '-0.8deg', '1.4deg'];
+const areas = t.raw<[string, string][]>('ana-sayfa.areas');
+const chips = t.raw<string[]>('ana-sayfa.chips');
+---
+<Base lang={lang} page="home">
+  <header class="hero">
+    <p class="eyebrow">{k('eyebrow')}</p>
+    <h1>{k('h1a')} <span class="underline-accent">{k('h1b')}</span> {k('h1c')}</h1>
+    <p class="lead">{k('lead')}</p>
+    <div class="btns">
+      <a href={path('whatWeDo', lang)} class="btn btn-navy">{k('btn1')}</a>
+      <a href={path('partnerships', lang)} class="btn btn-outline">{k('btn2')}</a>
+    </div>
+  </header>
+
+  <section class="panorama-wrap">
+    <div class="panorama"><EskisehirPanorama label={k('svgLabel')} /></div>
+    <div class="seal" aria-hidden="true"><div><span>{k('b1')}</span><span>{k('b2')}</span><span class="city">Eskişehir</span></div></div>
+  </section>
+
+  <section class="about wrap" aria-labelledby="about-h">
+    <div class="about-head">
+      <p class="eyebrow">{k('aboutEy')}</p>
+      <h2 class="h2" id="about-h">{k('aboutH')}</h2>
+    </div>
+    <div class="about-body">
+      <p class="about-p">{k('aboutP')}</p>
+      <ul class="chips">{chips.map((c, i) => <li style={`background:${chipBg[i]}`} class:list={{ outlined: i === 4 }}>{c}</li>)}</ul>
+      <a href={path('about', lang)} class="link-more">{k('aboutLink')}</a>
+    </div>
+  </section>
+
+  <section class="areas wrap" aria-labelledby="areas-h">
+    <SectionHead eyebrow={k('areasEy')} title={k('areasH')} id="areas-h" link={{ href: path('whatWeDo', lang), label: k('areasLink') }} />
+    <ul class="area-grid">
+      {areas.map(([title, text], i) => (
+        <li class="stamp" style={`background:${areaBg[i]};transform:rotate(${areaRot[i]})`}>
+          <div class="stamp-inner area-inner">
+            <div class="area-top"><AreaIcon index={i} /><span class="no">MGD · 0{i + 1}</span></div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <ProjectCarousel lang={lang} projects={projects} />
+
+  <section class="calls wrap" aria-labelledby="calls-h">
+    <SectionHead eyebrow={k('cEy')} title={k('cH')} id="calls-h" link={{ href: path('opportunities', lang), label: k('cLink') }} />
+    <div class="calls-grid">
+      <div class="calls-col" style="background:var(--c-sage)">
+        <div class="calls-head"><h3>{k('cLocal')}</h3><span>{k('cLocalSub')}</span></div>
+        {callsLocal.map((c) => <CallTicket lang={lang} entry={c} href={path('opportunities', lang) + '#cagrilar'} deadlineLabel={k('deadlineL')} />)}
+      </div>
+      <div class="calls-col" style="background:var(--c-lilac)">
+        <div class="calls-head"><h3>{k('cIntl')}</h3><span>{k('cIntlSub')}</span></div>
+        {callsIntl.map((c) => <CallTicket lang={lang} entry={c} href={path('opportunities', lang) + '#cagrilar'} deadlineLabel={k('deadlineL')} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-cream" aria-labelledby="ev-h">
+    <div class="events wrap">
+      <div class="ev-intro">
+        <p class="eyebrow">{k('evEy')}</p>
+        <h2 class="h2" id="ev-h">{k('evH')}</h2>
+        <p class="ev-p">{k('evP')}</p>
+        <a href={path('calendar', lang)} class="btn btn-navy">{k('evBtn')}</a>
+      </div>
+      <div class="ev-list">{events.map((e) => <EventRow lang={lang} entry={e} />)}</div>
+    </div>
+  </section>
+
+  <Journey lang={lang} page="ana-sayfa" buttonHref={path('opportunities', lang)} />
+
+  <section class="news wrap" aria-labelledby="news-h">
+    <SectionHead eyebrow={k('nEy')} title={k('nH')} id="news-h" link={{ href: path('news', lang), label: k('nLink') }} />
+    <div class="news-grid">
+      {featured && (
+        <a class="featured" href={detailPath('news', featured.slug, lang)}>
+          <div class="photo-slot" style="background:var(--c-peach)">
+            {featured.data.image ? <img src={featured.data.image} alt={featured.data.imageAlt ?? ''} loading="lazy" decoding="async" /> : <span>{k('photo')}</span>}
+          </div>
+          <div class="f-body">
+            <div class="meta"><span class="chip" style={`background:${featured.data.type === 'announcement' ? 'var(--c-mustard)' : 'var(--c-sage)'}`}>{catLabel(featured.data.type)}</span><span>{formatDate(featured.data.date, lang)}</span></div>
+            <strong>{featured.data.title}</strong>
+            <span class="f-text">{featured.data.summary}</span>
+          </div>
+        </a>
+      )}
+      <div class="news-list">
+        {latest.map((n, i) => (
+          <a href={detailPath('news', n.slug, lang)}>
+            <div class="meta"><span class="chip" style={`background:${n.data.type === 'news' ? 'var(--c-sage)' : 'var(--c-lilac)'}`}>{catLabel(n.data.type)}</span><span>{formatDate(n.data.date, lang)}</span></div>
+            <strong>{n.data.title}</strong>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-navy on-navy" aria-labelledby="part-h">
+    <div class="partners wrap">
+      <div class="part-txt">
+        <p class="eyebrow">{k('partEy')}</p>
+        <h2 class="h2" id="part-h">{k('partH')}</h2>
+        <p class="part-p">{k('partP')}</p>
+        <a href={path('partnerships', lang)} class="btn btn-mustard btn-part">{k('partBtn')}</a>
+      </div>
+      <div class="postcard">
+        <div class="pc-head"><span>{k('cardTitle')}</span><span class="mini-stamp" aria-hidden="true"></span></div>
+        <ul>
+          {partners.map((p) => <li>{p.data.name}</li>)}
+        </ul>
+        <span class="more">{k('orgMore')}</span>
+      </div>
+    </div>
+  </section>
+
+  <CtaBox plain eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('contact', lang)} />
+</Base>
+
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
+  /* Hero */
+  .hero { max-width: var(--container); margin: 0 auto; padding: 64px var(--pad-x) 0; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+  .hero .eyebrow { font-size: 22px; }
+  .hero h1 { max-width: 1000px; font-size: var(--fs-h1-hero); font-weight: 900; line-height: 1; }
+  .hero .lead { max-width: 660px; }
+  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .panorama-wrap { max-width: var(--container); margin: 0 auto; padding: 48px var(--pad-x) 0; position: relative; }
+  .panorama { border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow-hero); }
+  .seal { position: absolute; left: 4px; top: 18px; width: 128px; height: 128px; border-radius: 50%; background: var(--c-mustard); color: var(--c-ink); display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-12deg); font-family: var(--font-heading); font-weight: 900; font-size: 14px; line-height: 1.15; letter-spacing: 0.06em; box-shadow: inset 0 0 0 5px var(--c-mustard), inset 0 0 0 7px var(--c-ink); }
+  .seal > div { display: flex; flex-direction: column; align-items: center; }
+  .seal .city { font-family: var(--font-eyebrow); font-style: italic; font-weight: 400; letter-spacing: 0; }
+  /* Hakkımızda */
+  .about { padding-block: 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .about-head { flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px; }
+  .about-body { flex: 1 1 520px; display: flex; flex-direction: column; gap: 24px; }
+  .about-p { font-size: 19px; line-height: 1.65; color: var(--c-ink-2); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips li { padding: 10px 17px; border-radius: var(--r-pill); font-size: 15px; font-weight: 600; }
+  .chips li.outlined { border: 1px solid var(--c-rule); }
+  .link-more { align-self: flex-start; }
+  /* Alanlar */
+  .areas { padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 40px; }
+  .area-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; }
+  .area-inner { min-height: 250px; display: flex; flex-direction: column; gap: 12px; }
+  .area-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .no { font-family: var(--font-heading); font-weight: 900; font-size: 14px; color: var(--c-navy); }
+  .area-inner h3 { margin-top: auto; font-size: 22px; font-weight: 800; }
+  .area-inner p { font-size: 15px; line-height: 1.5; }
+  /* Çağrılar */
+  .calls { padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 32px; }
+  .calls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px; }
+  .calls-col { display: flex; flex-direction: column; gap: 14px; border-radius: var(--r-lg); padding: 26px; }
+  .calls-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
+  .calls-head h3 { font-size: 22px; font-weight: 700; }
+  .calls-head span { font-family: var(--font-eyebrow); font-style: italic; font-size: 16px; color: var(--c-ink); }
+  /* Etkinlikler */
+  .events { padding-block: 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .ev-intro { flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px; }
+  .ev-p { font-size: 17px; color: var(--c-ink-2); }
+  .ev-intro .btn { align-self: flex-start; margin-top: 6px; }
+  .ev-list { flex: 1 1 560px; display: flex; flex-direction: column; gap: 14px; }
+  /* Haberler */
+  .news { padding-block: var(--section-y); display: flex; flex-direction: column; gap: 32px; }
+  .news-grid { display: flex; flex-wrap: wrap; gap: 28px; }
+  .featured { flex: 1 1 520px; text-decoration: none; color: var(--c-ink); background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+  .featured .photo-slot { aspect-ratio: 16 / 8; }
+  .f-body { padding: 26px 28px; display: flex; flex-direction: column; gap: 10px; }
+  .meta { display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--c-ink-3); }
+  .featured strong { font-family: var(--font-heading); font-size: 28px; line-height: 1.2; color: var(--c-navy); }
+  .f-text { font-size: 16px; line-height: 1.55; color: var(--c-ink-2); }
+  .featured:hover strong, .news-list a:hover strong { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .news-list { flex: 1 1 380px; display: flex; flex-direction: column; border-top: 2px solid var(--c-navy); }
+  .news-list a { text-decoration: none; color: var(--c-ink); display: flex; flex-direction: column; gap: 6px; padding: 22px 4px; border-bottom: 1.5px dashed var(--c-dash); }
+  .news-list strong { font-family: var(--font-heading); font-size: 20px; color: var(--c-navy); }
+  /* İş birlikleri */
+  .partners { padding-block: 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .part-txt { flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px; }
+  .part-p { font-size: 18px; line-height: 1.6; color: var(--c-on-navy-2); }
+  .btn-part { align-self: flex-start; padding: 16px 28px; }
+  .postcard { flex: 1 1 420px; background: var(--c-paper); color: var(--c-ink); border-radius: var(--r-postcard); padding: 30px; display: flex; flex-direction: column; gap: 14px; transform: rotate(1.2deg); box-shadow: 0 18px 40px -20px rgba(0,0,0,0.5); }
+  .pc-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px dashed var(--c-dash); padding-bottom: 12px; }
+  .pc-head span:first-child, .more { font-family: var(--font-eyebrow); font-style: italic; font-size: 18px; color: var(--c-brown); }
+  .mini-stamp { width: 44px; height: 52px; background: var(--c-peach); border: 4px dotted var(--c-paper); outline: 1.5px solid var(--c-navy); outline-offset: -8px; }
+  .postcard ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .postcard li { font-size: 17px; font-weight: 600; border-bottom: 1px solid var(--c-rule); padding-bottom: 10px; }
+  .more { font-size: 17px; }
+
+  @media (max-width: 768px) {
+    .seal { width: 96px; height: 96px; font-size: 11px; top: 24px; left: 6px; }
+    .panorama { border-radius: 20px; }
+    .about { padding-block: 72px; }
+    .events, .partners { padding-block: 72px; }
+    .calls-col { padding: 18px; }
+    .postcard { padding: 22px; }
+  }
+  @media (max-width: 480px) { .seal { width: 78px; height: 78px; font-size: 9px; top: 30px; } }
+</style>

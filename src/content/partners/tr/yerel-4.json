@@ -1,0 +1,8 @@
+{
+  "name": "[KURUM ADI]",
+  "scope": "local",
+  "type": "[Belediye]",
+  "order": 4,
+  "showOnHome": false,
+  "logo": ""
+}

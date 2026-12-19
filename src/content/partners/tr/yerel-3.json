@@ -1,0 +1,8 @@
+{
+  "name": "[KURUM ADI]",
+  "scope": "local",
+  "type": "[Okul]",
+  "order": 3,
+  "showOnHome": true,
+  "logo": ""
+}

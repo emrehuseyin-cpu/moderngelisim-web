@@ -1,0 +1,640 @@
+{
+  "ana-sayfa": {
+    "jEy": "International mobility",
+    "jH": "Not a trip, but a learning journey.",
+    "jP": "We don’t see international mobility as a trip. It is a chance to meet people from other countries, to learn and create together, and to become part of a community. Our participants bring what they learn back to Eskişehir.",
+    "jBtn": "International opportunities",
+    "photo": "Photo",
+    "quote": "“[In a participant’s own words: what did they learn, and what did they bring back to Eskişehir?]”",
+    "quoteBy": "[Full name · Activity, year]",
+    "cEy": "Open calls",
+    "cH": "Opportunities open now",
+    "cLink": "All opportunities →",
+    "cLocal": "In Eskişehir",
+    "cLocalSub": "Workshops, volunteering, events",
+    "cIntl": "International",
+    "cIntlSub": "Exchanges, training courses, volunteering",
+    "deadlineL": "DEADLINE",
+    "stopsD": [
+      [
+        "Before",
+        "We prepare",
+        "We talk about our goals and get to know the topic, the partners and the people we will work with."
+      ],
+      [
+        "During",
+        "We learn together",
+        "In workshops, discussions and group work we meet new perspectives and take an active part in the programme."
+      ],
+      [
+        "After",
+        "We share what we learned",
+        "Back home, we share what we learned with the community through workshops and activities in schools and neighbourhoods."
+      ]
+    ],
+    "nEy": "News and announcements",
+    "nH": "Latest news",
+    "nLink": "All news →",
+    "projEy": "Projects",
+    "projH": "Projects we run",
+    "projLink": "All projects →",
+    "prevLabel": "Previous project",
+    "nextLabel": "Next project",
+    "goLabel": "Project",
+    "evEy": "Events calendar",
+    "evH": "Upcoming events",
+    "evP": "Workshops, reading evenings, environmental activities and meet-ups. Our events are open to everyone.",
+    "evBtn": "Full calendar",
+    "months": [
+      "JAN",
+      "FEB",
+      "MAR",
+      "APR",
+      "MAY",
+      "JUN",
+      "JUL",
+      "AUG",
+      "SEP",
+      "OCT",
+      "NOV",
+      "DEC"
+    ],
+    "areaNames": [
+      "Education",
+      "Solidarity",
+      "Culture & Arts",
+      "Environment"
+    ],
+    "eyebrow": "Modern Development Association · Eskişehir",
+    "h1a": "Working",
+    "h1b": "together",
+    "h1c": "for our community in Eskişehir.",
+    "lead": "We work with local institutions in education, culture and the arts, social solidarity and the environment, reaching people across the city.",
+    "btn1": "What we do",
+    "btn2": "Work with us",
+    "b1": "FOR",
+    "b2": "EVERYONE",
+    "svgLabel": "Vintage pastel panorama of Eskişehir: Sazova Fairy Tale Castle, Kurşunlu Mosque, the Clock Tower, Odunpazarı houses, Odunpazarı Modern Museum, a bridge, gondola and tram on the Porsuk River",
+    "aboutEy": "About us",
+    "aboutH": "A local association, open to everyone.",
+    "aboutP": "We work for a more aware, democratic and caring society. With schools, public institutions, clubs and other NGOs, we listen to needs on the ground and develop solutions together.",
+    "aboutLink": "Learn more →",
+    "chips": [
+      "Children",
+      "Young people",
+      "Adults",
+      "Women",
+      "Disadvantaged groups"
+    ],
+    "areasEy": "What we do",
+    "areasH": "Our fields of work",
+    "areasLink": "See all →",
+    "areas": [
+      [
+        "Education and Workshops",
+        "Workshops and seminars for all ages, using non-formal education methods."
+      ],
+      [
+        "Social Solidarity",
+        "Work that helps disadvantaged groups access their rights."
+      ],
+      [
+        "Culture and Arts",
+        "Theatre, literature readings and exhibitions."
+      ],
+      [
+        "Environment and Sustainability",
+        "Work on waste management, recycling and environmental awareness."
+      ]
+    ],
+    "partEy": "Partnerships",
+    "partH": "We work with local institutions.",
+    "partP": "Whether you are a school, municipality, public body, club or association, we identify the need together, design the activity together and run it with our trainers and volunteers.",
+    "partBtn": "Propose a partnership",
+    "cardTitle": "Institutions we work with",
+    "orgMore": "+ your institution",
+    "ctaEy": "Join us",
+    "ctaH": "Volunteer with us or share your idea.",
+    "ctaBtn": "Write to us"
+  },
+  "hakkimizda": {
+    "eyebrow": "About us",
+    "h1": "Founded by young people, open to everyone.",
+    "lead": "Modern Development Association was founded in Eskişehir by young people to respond to local needs. Today we work with people of all ages across the city, together with local institutions.",
+    "stamp": "Tepebaşı · Eskişehir",
+    "misEy": "Our mission",
+    "mis": "To help build a more aware and democratic society, starting locally, through culture, the arts, education and solidarity.",
+    "visEy": "Our vision",
+    "vis": "A more sustainable and enlightened way of living together.",
+    "valEy": "What we believe in",
+    "valH": "Our values",
+    "values": [
+      [
+        "Democratic",
+        "We make decisions together and make room for every voice."
+      ],
+      [
+        "Secular",
+        "We work with everyone equally, without discrimination."
+      ],
+      [
+        "Community-focused",
+        "We start every activity by listening to local needs."
+      ],
+      [
+        "Volunteering",
+        "Our work is driven by our volunteers."
+      ]
+    ],
+    "howEy": "Our approach",
+    "howH": "How we work",
+    "steps": [
+      [
+        "We listen",
+        "We learn about the needs of the neighbourhood, school or institution on site."
+      ],
+      [
+        "We plan together",
+        "We plan activities together with partner institutions and participants."
+      ],
+      [
+        "We share",
+        "We openly share our results and what we have learned."
+      ]
+    ],
+    "teamEy": "Team",
+    "teamH": "Our team",
+    "teamP": "We are a team of volunteers, trainers, project managers and specialists.",
+    "photo": "Photo",
+    "infoEy": "Official details",
+    "info": [
+      [
+        "Name",
+        "Modern Gelişim Derneği (Modern Development Association)"
+      ],
+      [
+        "Type",
+        "Non-governmental organisation (association)"
+      ],
+      [
+        "Tax number",
+        "6221814392"
+      ],
+      [
+        "Association registry number",
+        "26-019-023"
+      ],
+      [
+        "OID",
+        "E10007875"
+      ],
+      [
+        "Address",
+        "Cumhuriyet Mah. Sakarya-1 Cad. No:83 Kat:7, Tepebaşı / Eskişehir, Türkiye"
+      ]
+    ],
+    "ctaEy": "Join us",
+    "ctaH": "Volunteer with us or share your idea.",
+    "ctaBtn": "Write to us"
+  },
+  "ne-yapiyoruz": {
+    "eyebrow": "What we do",
+    "h1": "Four fields, shaped by local needs.",
+    "lead": "We start every activity by listening to the needs of the neighbourhood, school or institution, and plan the content together with our partners.",
+    "stamp": "Eskişehir",
+    "exLabel": "Examples of our work",
+    "areas": [
+      [
+        "Education and Workshops",
+        "We run workshops and seminars that build participants’ knowledge and skills through non-formal education methods.",
+        "Skills workshops",
+        "Seminars",
+        "Non-formal learning activities"
+      ],
+      [
+        "Social Solidarity",
+        "We run inclusive awareness activities to help disadvantaged groups access their rights.",
+        "Awareness campaigns",
+        "Information on rights",
+        "[EXAMPLE ACTIVITY]"
+      ],
+      [
+        "Culture and Arts",
+        "Through theatre, literature readings and exhibitions, we create spaces where people can express themselves.",
+        "Theatre",
+        "Literature readings",
+        "Exhibitions"
+      ],
+      [
+        "Environment and Sustainability",
+        "We work on waste management, recycling and environmental awareness.",
+        "Waste management",
+        "Recycling",
+        "Environmental awareness"
+      ]
+    ],
+    "whoEy": "Who we work with",
+    "whoH": "We work with people across the city.",
+    "groups": [
+      "Children",
+      "Young people",
+      "Adults",
+      "Women",
+      "Disadvantaged groups",
+      "Local institutions"
+    ],
+    "ctaEy": "Partnerships",
+    "ctaH": "Planning an activity with your institution?",
+    "ctaBtn": "See partnerships"
+  },
+  "projeler": {
+    "eyebrow": "Projects",
+    "h1": "Every project is a learning map.",
+    "lead": "Each project is made up of activities, from workshops in Eskişehir to international meetings, and the products they create. Choose a project to see its steps.",
+    "stamp": "Project map",
+    "legendT": "Key:",
+    "kLocal": "Local activity",
+    "kIntl": "International mobility",
+    "kOut": "Project output",
+    "filterLabel": "Filter projects",
+    "filters": [
+      "All",
+      "With local activities",
+      "With international activities"
+    ],
+    "chipL": "Local",
+    "chipI": "International",
+    "routeT": "Project steps",
+    "howEy": "Our approach",
+    "howH": "Projects, activities and mobility",
+    "how": [
+      [
+        "01",
+        "A project is a framework",
+        "It starts from a need and has a clear goal, partners and timeline."
+      ],
+      [
+        "02",
+        "Activities make up the project",
+        "Workshops, meetings and mobilities; some take place in Eskişehir, some in other countries."
+      ],
+      [
+        "03",
+        "Outputs are open to all",
+        "Products such as booklets, calendars and exhibitions remain available to everyone after the project ends."
+      ]
+    ],
+    "ctaEy": "Have a project idea?",
+    "ctaH": "Let’s develop it together.",
+    "ctaBtn": "Write to us"
+  },
+  "takvim": {
+    "eyebrow": "Calendar",
+    "h1": "Events calendar",
+    "lead": "Workshops, reading evenings, exhibitions and environmental activities. Our events are open to everyone; choose a day in the calendar to see the details.",
+    "stamp": "This month in Eskişehir",
+    "filterLabel": "Filter by field",
+    "all": "All",
+    "areas": [
+      "Education",
+      "Solidarity",
+      "Culture & Arts",
+      "Environment"
+    ],
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "mshort": [
+      "JAN",
+      "FEB",
+      "MAR",
+      "APR",
+      "MAY",
+      "JUN",
+      "JUL",
+      "AUG",
+      "SEP",
+      "OCT",
+      "NOV",
+      "DEC"
+    ],
+    "wd": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "prevM": "Previous month",
+    "nextM": "Next month",
+    "inMonth": "Events this month",
+    "onDay": "Events on the selected day",
+    "empty": "There are no events planned for this selection.",
+    "suggest": "Suggest an event →",
+    "ctaEy": "Become an event partner",
+    "ctaH": "Let’s plan the next event together.",
+    "ctaBtn": "Write to us"
+  },
+  "firsatlar": {
+    "jEy": "International mobility",
+    "jH": "Not a trip, but a learning journey.",
+    "jP": "We don’t see international mobility as a trip. It is a chance to meet people from other countries, to learn and create together, and to become part of a community. Our participants bring what they learn back to Eskişehir.",
+    "jBtn": "International opportunities",
+    "photo": "Photo",
+    "quote": "“[In a participant’s own words: what did they learn, and what did they bring back to Eskişehir?]”",
+    "quoteBy": "[Full name · Activity, year]",
+    "eyebrow": "Opportunities",
+    "h1": "Learning opportunities in Eskişehir and abroad.",
+    "lead": "From workshops and volunteering in Eskişehir to international learning mobilities, you can find all our open calls here. Each one is a chance to learn, contribute and become part of a community.",
+    "stamp": "Learning opportunities",
+    "callsEy": "Open calls",
+    "callsH": "Calls open for applications",
+    "filterLabel": "Filter calls",
+    "filters": [
+      "All",
+      "In Eskişehir",
+      "International"
+    ],
+    "deadlineL": "DEADLINE",
+    "apply": "Apply",
+    "scopeL": "Local",
+    "scopeI": "International",
+    "stopsD": [
+      [
+        "Before",
+        "We prepare",
+        "We talk about our goals and get to know the topic, the partners and the people we will work with."
+      ],
+      [
+        "During",
+        "We learn together",
+        "In workshops, discussions and group work we meet new perspectives and take an active part in the programme."
+      ],
+      [
+        "After",
+        "We share what we learned",
+        "Back home, we share what we learned with the community through workshops and activities in schools and neighbourhoods."
+      ]
+    ],
+    "prEy": "Why it is not a trip",
+    "prH": "Our three principles for international mobility",
+    "principles": [
+      [
+        "01",
+        "We meet around a topic",
+        "Every mobility has a learning goal and a full programme."
+      ],
+      [
+        "02",
+        "Participation comes first",
+        "Participants are not spectators; they contribute to workshops and create together."
+      ],
+      [
+        "03",
+        "Coming home is half the process",
+        "What we learn is shared with the community in Eskişehir through a workshop, talk or product."
+      ]
+    ],
+    "tyEy": "Types of opportunity",
+    "tyH": "Find the right opportunity for you",
+    "tyL": "In Eskişehir",
+    "tyI": "International",
+    "typesL": [
+      [
+        "Volunteering",
+        "Taking on tasks at our events and joining the team."
+      ],
+      [
+        "Workshop facilitation",
+        "Learning non-formal methods and running workshops."
+      ],
+      [
+        "Joining events",
+        "Taking part in workshops, reading evenings and meet-ups."
+      ]
+    ],
+    "typesI": [
+      [
+        "Youth exchanges",
+        "Learning together with young people from other countries around a theme."
+      ],
+      [
+        "Training courses",
+        "Building skills as a youth worker or trainer."
+      ],
+      [
+        "Long-term volunteering",
+        "Volunteering at an organisation in another country."
+      ],
+      [
+        "Joint learning activities",
+        "Learning with our partners within our projects."
+      ]
+    ],
+    "stEy": "Participant stories",
+    "stH": "In our participants’ words",
+    "st0q": "“[The participant’s own words]”",
+    "st0n": "[Full name]",
+    "st0c": "[Activity, country]",
+    "st1q": "“[The participant’s own words]”",
+    "st1n": "[Full name]",
+    "st1c": "[Activity, country]",
+    "st2q": "“[The participant’s own words]”",
+    "st2n": "[Full name]",
+    "st2c": "[Activity, country]",
+    "faqEy": "Good to know",
+    "faqH": "Frequently asked questions",
+    "faq": [
+      [
+        "Is international mobility a trip?",
+        "No. International mobilities are learning processes with a full programme. Participants take an active part in workshops, discussions and group work, and share what they learned in Eskişehir when they return."
+      ],
+      [
+        "Who can take part?",
+        "Each call has its own conditions. Requirements on age, profile and experience are given in the call."
+      ],
+      [
+        "How are costs covered?",
+        "Each call states which costs the programme covers."
+      ],
+      [
+        "Do I need to speak English?",
+        "The working language is usually English, and a basic level is often enough. We support you during the preparation."
+      ],
+      [
+        "What happens after I return?",
+        "Together we plan a local workshop, talk or activity where you share your experience."
+      ]
+    ],
+    "ctaEy": "Any questions?",
+    "ctaH": "Write to us and we will help.",
+    "ctaBtn": "Get in touch"
+  },
+  "haberler": {
+    "eyebrow": "News",
+    "h1": "News and announcements",
+    "lead": "News from the association, event announcements, open calls and updates from our projects.",
+    "stamp": "News from Eskişehir",
+    "photo": "Photo",
+    "fLink": "Explore the site →",
+    "listEy": "Archive",
+    "listH": "Latest news",
+    "filterLabel": "Filter news",
+    "filters": [
+      "All",
+      "News",
+      "Announcements"
+    ],
+    "cats": [
+      "News",
+      "Announcement"
+    ],
+    "nlEy": "Newsletter",
+    "nlH": "Get our news by email.",
+    "nlLabel": "Your email address",
+    "nlBtn": "Subscribe"
+  },
+  "is-birlikleri": {
+    "eyebrow": "Partnerships",
+    "h1": "We work with local institutions.",
+    "lead": "Whether you are a school, municipality, public body, club or association, we identify the need together, design the activity together and run it with our trainers and volunteers.",
+    "stamp": "Eskişehir",
+    "logo": "Logo",
+    "locEy": "In Eskişehir",
+    "locH": "Local institutions we work with",
+    "offEy": "Support",
+    "offH": "What we can offer your institution",
+    "offers": [
+      "Trainers and facilitators",
+      "Volunteer support",
+      "Activity and workshop design",
+      "Links to our international partners"
+    ],
+    "steps": [
+      [
+        "We identify the need together",
+        "A short meeting to agree on the goal and the participants."
+      ],
+      [
+        "We plan the activity together",
+        "We agree on the content, timeline and roles."
+      ],
+      [
+        "We share the results",
+        "After the activity, we share the results with you in a short report."
+      ]
+    ],
+    "euEy": "International",
+    "euH": "Our international partners",
+    "euP": "We share our experience from Eskişehir with partners in other countries and bring their good practices back to our city.",
+    "ctaEy": "Let’s work together",
+    "ctaH": "Propose a partnership.",
+    "ctaBtn": "Get in touch"
+  },
+  "iletisim": {
+    "eyebrow": "Contact",
+    "h1": "Get in touch.",
+    "lead": "Write to us to volunteer, plan an activity with your institution or share an idea. We will get back to you as soon as possible.",
+    "stamp": "Tepebaşı · Eskişehir",
+    "formEy": "Your message",
+    "name": "Full name",
+    "email": "Email",
+    "subject": "Subject",
+    "subjects": [
+      "Volunteering",
+      "Institutional partnership",
+      "Project idea",
+      "Other"
+    ],
+    "msg": "Message",
+    "send": "Send",
+    "addrEy": "Our address",
+    "projMail": "For projects:",
+    "map": "Map",
+    "ways": [
+      [
+        "Volunteer",
+        "Take part in our activities and learn to facilitate workshops."
+      ],
+      [
+        "Partner with us",
+        "Let’s plan an activity together for your school, municipality or club."
+      ],
+      [
+        "Share your idea",
+        "Have an idea for your neighbourhood? Let’s make it happen together."
+      ]
+    ]
+  },
+  "ortak": {
+    "menu": [
+      "About",
+      "What we do",
+      "Projects",
+      "Calendar",
+      "Opportunities",
+      "News",
+      "Partnerships",
+      "Contact"
+    ],
+    "menuDugme": "Join us",
+    "slogan": "Working together for our community in Eskişehir.",
+    "altBilgiBasliklar": [
+      "PAGES",
+      "CONTACT"
+    ],
+    "kurumsal": "Tax no 6221814392 · Association reg. no 26-019-023 · OID E10007875"
+  },
+  "ui": {
+    "siteName": "Modern Gelişim Derneği",
+    "metaDescription": "Modern Gelişim Derneği is a civil society organisation in Eskişehir, Türkiye, working with local institutions in education, culture and arts, social solidarity and the environment.",
+    "skip": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLang": "Türkçeye geç",
+    "mainNav": "Main navigation",
+    "footerNav": "Footer navigation",
+    "logoAlt": "Modern Gelişim Derneği",
+    "home": "Home",
+    "privacy": "Privacy Notice (KVKK)",
+    "phoneLabel": "Phone",
+    "back": "Back",
+    "readMore": "Read more",
+    "addToCalendar": "Add to calendar (.ics)",
+    "location": "Venue",
+    "time": "Time",
+    "page": "Page",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "sample": "Sample content",
+    "form": {
+      "sending": "Sending…",
+      "success": "Thank you, your message has reached us. We will get back to you soon.",
+      "error": "Your message could not be sent. Please try again or write to bilgi@moderngelisim.org.tr.",
+      "honeypot": "Leave this field empty",
+      "consent": "I have read the {link} and consent to the processing of my personal data accordingly.",
+      "choose": "Choose",
+      "nlSuccess": "Thank you for subscribing to our newsletter.",
+      "nlError": "We could not save your subscription. Please try again."
+    },
+    "projectKind": {
+      "intl": "International project",
+      "local": "Local project"
+    },
+    "carousel": "carousel",
+    "slide": "slide"
+  }
+}

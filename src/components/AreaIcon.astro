@@ -1,0 +1,11 @@
+---
+// Dört alanın sade simgeleri (tasarımdaki biçimlerin SVG hali): daire, yarım daire, kubbe, yaprak.
+interface Props { index: number; size?: number; }
+const { index, size = 60 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 60 60" aria-hidden="true">
+  {index === 0 && <circle cx="30" cy="30" r="30" fill="#2F497B" />}
+  {index === 1 && <><path d="M30 0a30 30 0 0 0 0 60z" fill="#2F497B" /><path d="M30 0a30 30 0 0 1 0 60z" fill="#E6B908" /></>}
+  {index === 2 && <path d="M0 60V30a30 30 0 0 1 60 0v30z" fill="#2F497B" />}
+  {index === 3 && <path d="M0 0h30a30 30 0 0 1 30 30v30H30A30 30 0 0 1 0 30z" fill="#2F497B" />}
+</svg>

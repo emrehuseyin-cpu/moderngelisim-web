@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { path } from '../i18n/routes';
+---
+<Base lang="tr" title="404">
+  <section class="container section">
+    <h1>Sayfa bulunamadı</h1>
+    <p lang="en">Page not found.</p>
+    <p><a class="btn btn-primary" href={path('home', 'tr')}>Ana sayfa</a> <a class="btn btn-outline" href={path('home', 'en')} lang="en">Home</a></p>
+  </section>
+</Base>

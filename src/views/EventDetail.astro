@@ -1,0 +1,24 @@
+---
+// TODO: etkinlik detay görünümü tasarım kaynağına göre güncellenecek.
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { useT, formatDate } from '../i18n';
+import { detailPath, path, type Lang } from '../i18n/routes';
+interface Props { lang: Lang; entry: any }
+const { lang, entry } = Astro.props;
+const t = useT(lang);
+const { Content } = await render(entry);
+const d = entry.data;
+const self = detailPath('events', entry.slug, lang);
+const alternates = { tr: detailPath('events', entry.slug, 'tr'), en: detailPath('events', entry.slug, 'en') };
+---
+<Base lang={lang} page="calendar" alternates={alternates} title={d.title} description={d.title}>
+  <article class="container section">
+    <p><a href={path('calendar', lang)}>← {t('nav.calendar')}</a></p>
+    <p class="eyebrow"><time datetime={d.start.toISOString()}>{formatDate(d.start, lang, { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</time></p>
+    <h1>{d.title}</h1>
+    <p><strong>{t('common.location')}:</strong> {d.location}</p>
+    <Content />
+    <a class="btn btn-outline" href={self.replace(/\/$/, '.ics')} download>{t('common.addToCalendar')} (.ics)</a>
+  </article>
+</Base>

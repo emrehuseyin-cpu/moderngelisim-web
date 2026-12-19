@@ -1,0 +1,26 @@
+---
+// TODO: proje dosya kartı ve adımlar görünümü tasarım kaynağına göre güncellenecek.
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { useT } from '../i18n';
+import { detailPath, path, type Lang } from '../i18n/routes';
+interface Props { lang: Lang; entry: any }
+const { lang, entry } = Astro.props;
+const t = useT(lang);
+const { Content } = await render(entry);
+const d = entry.data;
+const alternates = { tr: detailPath('projects', entry.slug, 'tr'), en: detailPath('projects', entry.slug, 'en') };
+---
+<Base lang={lang} page="projects" alternates={alternates} title={d.title} description={d.summary}>
+  <article class="container section">
+    <p><a href={path('projects', lang)}>← {t('common.allProjects')}</a></p>
+    <p class="eyebrow">{d.program} · {d.years}</p>
+    <h1>{d.title}</h1>
+    <p>{d.description}</p>
+    <Content />
+    {d.steps.length > 0 && (
+      <ol class="steps">{d.steps.map((s: any) => <li data-type={s.type}><strong>{s.date}</strong> — {s.title} · {s.place}</li>)}</ol>
+    )}
+    {d.website && <p><a href={d.website} rel="noopener">{d.website.replace(/^https?:\/\//, '')}</a></p>}
+  </article>
+</Base>

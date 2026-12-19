@@ -1,0 +1,85 @@
+---
+import { useT } from '../i18n';
+import { navOrder, path, type Lang, type RouteKey } from '../i18n/routes';
+interface Props { lang: Lang; current?: RouteKey; alternates: Partial<Record<Lang, string>>; }
+const { lang, current, alternates } = Astro.props;
+const t = useT(lang);
+const menu = t.raw<string[]>('ortak.menu');
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
+const otherHref = alternates[other] ?? path('home', other);
+---
+<header class="site-header">
+  <nav class="bar" aria-label={t('ui.mainNav')}>
+    <a href={path('home', lang)} class="brand">
+      <img src="/images/logo-mgd.png" alt={t('ui.logoAlt')} width="115" height="52" />
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
+      data-open={t('ui.openMenu')} data-close={t('ui.closeMenu')} aria-label={t('ui.openMenu')}>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+    </button>
+    <div id="site-menu" class="menu">
+      <ul>
+        {navOrder.map((k, i) => (
+          <li><a href={path(k, lang)} aria-current={k === current ? 'page' : undefined}>{menu[i]}</a></li>
+        ))}
+      </ul>
+      <a class="lang" href={otherHref} hreflang={other} lang={other} aria-label={t('ui.switchLang')}>
+        <span class:list={{ on: lang === 'tr' }}>TR</span><span class:list={{ on: lang === 'en' }}>EN</span>
+      </a>
+      <a class="join" href={path('contact', lang) + '#katil'}>{t('ortak.menuDugme')}</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('site-menu');
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? btn.dataset.close! : btn.dataset.open!);
+      menu.classList.toggle('open', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); }
+    });
+  }
+</script>
+
+<style>
+  .site-header { background: var(--c-paper); }
+  .bar {
+    max-width: var(--container); margin: 0 auto; padding: 20px var(--pad-x);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    border-bottom: 1.5px dashed var(--c-dash); position: relative;
+  }
+  .brand { display: flex; }
+  .brand img { height: 52px; width: auto; }
+  .menu { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 15px; font-weight: 500; }
+  .menu ul { display: contents; list-style: none; }
+  .menu li { display: contents; }
+  .menu ul a { text-decoration: none; color: var(--c-ink); }
+  .menu ul a:hover { text-decoration: underline; text-decoration-color: var(--c-dash); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .menu ul a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; text-underline-offset: 6px; font-weight: 700; color: var(--c-navy); }
+  .lang { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: var(--r-pill); border: 1.5px solid var(--c-navy); font-size: 13px; font-weight: 700; text-decoration: none; color: var(--c-navy); }
+  .lang span { padding: 5px 9px; border-radius: var(--r-pill); }
+  .lang span.on { background: var(--c-navy); color: var(--c-on-navy); }
+  .join { text-decoration: none; background: var(--c-mustard); color: var(--c-ink); font-weight: 700; padding: 12px 22px; border-radius: var(--r-pill); }
+  .join:hover { background: #F0C62A; color: var(--c-ink); }
+  .menu-toggle { display: none; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid var(--c-navy); background: transparent; color: var(--c-navy); cursor: pointer; }
+
+  @media (max-width: 1140px) {
+    .menu-toggle { display: inline-flex; }
+    .menu { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0 4px; font-size: 17px; }
+    .menu.open { display: flex; }
+    .menu ul { display: block; margin: 0; padding: 0; }
+    .menu li { display: block; }
+    .menu ul a { display: block; padding: 12px 2px; border-top: 1.5px dashed var(--c-dash); }
+    .menu .lang { align-self: flex-start; margin-top: 16px; }
+    .menu .join { align-self: flex-start; margin-top: 12px; }
+    .menu-toggle[aria-expanded='true'] .l1 { transform: translate(0, 5px) rotate(45deg); transform-origin: 12px 7px; }
+    .menu-toggle[aria-expanded='true'] .l2 { opacity: 0; }
+    .menu-toggle[aria-expanded='true'] .l3 { transform: translate(0, -5px) rotate(-45deg); transform-origin: 12px 17px; }
+  }
+</style>

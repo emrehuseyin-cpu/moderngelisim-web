@@ -1,0 +1,21 @@
+---
+// TODO: haber detay görünümü tasarım kaynağına göre güncellenecek.
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { useT, formatDate } from '../i18n';
+import { detailPath, path, type Lang } from '../i18n/routes';
+interface Props { lang: Lang; entry: any }
+const { lang, entry } = Astro.props;
+const t = useT(lang);
+const { Content } = await render(entry);
+const d = entry.data;
+const alternates = { tr: detailPath('news', entry.slug, 'tr'), en: detailPath('news', entry.slug, 'en') };
+---
+<Base lang={lang} page="news" alternates={alternates} title={d.title} description={d.summary}>
+  <article class="container section">
+    <p><a href={path('news', lang)}>← {t('nav.news')}</a></p>
+    <p class="eyebrow"><time datetime={d.date instanceof Date ? d.date.toISOString() : undefined}>{formatDate(d.date, lang)}</time></p>
+    <h1>{d.title}</h1>
+    <Content />
+  </article>
+</Base>

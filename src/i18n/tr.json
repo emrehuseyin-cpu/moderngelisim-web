@@ -1,0 +1,640 @@
+{
+  "ana-sayfa": {
+    "jEy": "Uluslararası hareketlilik",
+    "jH": "Bir gezi değil, bir öğrenme yolculuğu.",
+    "jP": "Uluslararası hareketlilikleri bir gezi olarak görmüyoruz. Bunlar, farklı ülkelerden insanlarla bir araya gelip birlikte öğrenmek, üretmek ve bir topluluğun parçası olmak için birer fırsat. Katılımcılarımız öğrendiklerini Eskişehir’e geri getirir.",
+    "jBtn": "Uluslararası fırsatlar",
+    "photo": "Fotoğraf",
+    "quote": "“[Bir katılımcının kendi sözleriyle: bu deneyimden ne öğrendi, Eskişehir’e ne getirdi?]”",
+    "quoteBy": "[Ad Soyad · Etkinlik, yıl]",
+    "cEy": "Açık çağrılar",
+    "cH": "Şimdi başvurabileceğiniz fırsatlar",
+    "cLink": "Tüm fırsatlar →",
+    "cLocal": "Eskişehir’de",
+    "cLocalSub": "Atölye, gönüllülük, etkinlik",
+    "cIntl": "Uluslararası",
+    "cIntlSub": "Değişim, eğitim kursu, gönüllülük",
+    "deadlineL": "SON BAŞVURU",
+    "stopsD": [
+      [
+        "Önce",
+        "Hazırlanırız",
+        "Hedeflerimizi konuşur; konuyu, ortakları ve birlikte çalışacağımız kişileri tanırız."
+      ],
+      [
+        "Sırasında",
+        "Birlikte öğreniriz",
+        "Atölyelerde, tartışmalarda ve ortak çalışmalarda farklı bakış açılarıyla tanışır, programa etkin olarak katılırız."
+      ],
+      [
+        "Sonra",
+        "Öğrendiklerimizi paylaşırız",
+        "Döndükten sonra öğrendiklerimizi atölyeler, okullar ve mahallelerdeki çalışmalarla toplulukla paylaşırız."
+      ]
+    ],
+    "nEy": "Haberler ve duyurular",
+    "nH": "Son haberler",
+    "nLink": "Tüm haberler →",
+    "projEy": "Projeler",
+    "projH": "Yürüttüğümüz projeler",
+    "projLink": "Tüm projeler →",
+    "prevLabel": "Önceki proje",
+    "nextLabel": "Sonraki proje",
+    "goLabel": "Proje",
+    "evEy": "Etkinlik takvimi",
+    "evH": "Yaklaşan etkinlikler",
+    "evP": "Atölyeler, okuma akşamları, çevre etkinlikleri ve buluşmalar. Etkinliklerimiz herkese açıktır.",
+    "evBtn": "Tüm takvim",
+    "months": [
+      "OCA",
+      "ŞUB",
+      "MAR",
+      "NİS",
+      "MAY",
+      "HAZ",
+      "TEM",
+      "AĞU",
+      "EYL",
+      "EKİ",
+      "KAS",
+      "ARA"
+    ],
+    "areaNames": [
+      "Eğitim",
+      "Dayanışma",
+      "Kültür-Sanat",
+      "Çevre"
+    ],
+    "eyebrow": "Modern Gelişim Derneği · Eskişehir",
+    "h1a": "Eskişehir’de toplum için",
+    "h1b": "birlikte",
+    "h1c": "çalışıyoruz.",
+    "lead": "Eğitim, kültür-sanat, sosyal dayanışma ve çevre alanlarında yerel kurumlarla birlikte çalışıyor, şehrin her kesiminden insana ulaşıyoruz.",
+    "btn1": "Neler yapıyoruz",
+    "btn2": "Birlikte çalışalım",
+    "b1": "HERKES",
+    "b2": "İÇİN",
+    "svgLabel": "Vintage pastel Eskişehir panoraması: Sazova Masal Şatosu, Kurşunlu Camii, Saat Kulesi, Odunpazarı evleri, Odunpazarı Modern Müze, Porsuk Çayı üzerinde köprü, gondol ve tramvay",
+    "aboutEy": "Hakkımızda",
+    "aboutH": "Yerelde çalışan, herkese açık bir dernek.",
+    "aboutP": "Daha bilinçli, demokratik ve dayanışma içinde bir toplum için çalışıyoruz. Okullar, kamu kurumları, kulüpler ve diğer sivil toplum kuruluşlarıyla birlikte ihtiyaçları yerinde dinliyor, çözümleri birlikte üretiyoruz.",
+    "aboutLink": "Daha fazla bilgi →",
+    "chips": [
+      "Çocuklar",
+      "Gençler",
+      "Yetişkinler",
+      "Kadınlar",
+      "Dezavantajlı gruplar"
+    ],
+    "areasEy": "Ne yapıyoruz",
+    "areasH": "Çalışma alanlarımız",
+    "areasLink": "Tümünü görün →",
+    "areas": [
+      [
+        "Eğitim ve Atölyeler",
+        "Her yaştan katılımcıya yönelik, yaygın eğitim yöntemleriyle atölyeler ve seminerler."
+      ],
+      [
+        "Sosyal Dayanışma",
+        "Dezavantajlı grupların haklarına erişimini destekleyen çalışmalar."
+      ],
+      [
+        "Kültür ve Sanat",
+        "Tiyatro çalışmaları, edebiyat okumaları ve sergiler."
+      ],
+      [
+        "Çevre ve Sürdürülebilirlik",
+        "Atık yönetimi, geri dönüşüm ve çevre bilinci üzerine çalışmalar."
+      ]
+    ],
+    "partEy": "İş birlikleri",
+    "partH": "Yerel kurumlarla birlikte çalışıyoruz.",
+    "partP": "Okul, belediye, kamu kurumu, kulüp ya da dernek fark etmez: ihtiyacı birlikte belirliyor, etkinliği birlikte tasarlıyor, eğitmenlerimiz ve gönüllülerimizle hayata geçiriyoruz.",
+    "partBtn": "İş birliği önerin",
+    "cardTitle": "Birlikte çalıştığımız kurumlar",
+    "orgMore": "+ sizin kurumunuz",
+    "ctaEy": "Bize katılın",
+    "ctaH": "Gönüllü olun ya da fikrinizi bizimle paylaşın.",
+    "ctaBtn": "Bize yazın"
+  },
+  "hakkimizda": {
+    "eyebrow": "Hakkımızda",
+    "h1": "Gençlerin kurduğu, herkese açık bir dernek.",
+    "lead": "Modern Gelişim Derneği, Eskişehir’de yerel ihtiyaçlara yanıt vermek amacıyla gençler tarafından kuruldu. Bugün çocuklardan yetişkinlere, şehrin her kesimiyle ve yerel kurumlarla birlikte çalışıyoruz.",
+    "stamp": "Tepebaşı · Eskişehir",
+    "misEy": "Misyonumuz",
+    "mis": "Kültür, sanat, eğitim ve dayanışma yoluyla, yerelden başlayarak daha bilinçli ve demokratik bir toplum inşa etmek.",
+    "visEy": "Vizyonumuz",
+    "vis": "Daha sürdürülebilir ve aydınlık bir ortak yaşam.",
+    "valEy": "Neye inanıyoruz",
+    "valH": "Değerlerimiz",
+    "values": [
+      [
+        "Demokratik",
+        "Kararları birlikte alır, her sese yer açarız."
+      ],
+      [
+        "Laik",
+        "Herkese eşit mesafede, ayrım yapmadan çalışırız."
+      ],
+      [
+        "Topluluk odaklı",
+        "Her çalışmaya yerel ihtiyaçları dinleyerek başlarız."
+      ],
+      [
+        "Gönüllülük",
+        "Çalışmalarımız gönüllülerimizin emeğiyle yürür."
+      ]
+    ],
+    "howEy": "Yaklaşımımız",
+    "howH": "Nasıl çalışıyoruz",
+    "steps": [
+      [
+        "Dinliyoruz",
+        "Mahallenin, okulun ya da kurumun ihtiyacını yerinde öğreniyoruz."
+      ],
+      [
+        "Birlikte planlıyoruz",
+        "Etkinlikleri ortak kurumlar ve katılımcılarla birlikte planlıyoruz."
+      ],
+      [
+        "Paylaşıyoruz",
+        "Sonuçları ve öğrendiklerimizi herkesle açıkça paylaşıyoruz."
+      ]
+    ],
+    "teamEy": "Ekip",
+    "teamH": "Ekibimiz",
+    "teamP": "Gönüllüler, eğitmenler, proje yöneticileri ve alan uzmanlarından oluşan bir ekibiz.",
+    "photo": "Fotoğraf",
+    "infoEy": "Kurumsal bilgiler",
+    "info": [
+      [
+        "Dernek adı",
+        "Modern Gelişim Derneği"
+      ],
+      [
+        "Türü",
+        "Sivil toplum kuruluşu (dernek)"
+      ],
+      [
+        "Vergi numarası",
+        "6221814392"
+      ],
+      [
+        "Dernek kütük numarası",
+        "26-019-023"
+      ],
+      [
+        "OID",
+        "E10007875"
+      ],
+      [
+        "Adres",
+        "Cumhuriyet Mah. Sakarya-1 Cad. No:83 Kat:7, Tepebaşı / Eskişehir"
+      ]
+    ],
+    "ctaEy": "Bize katılın",
+    "ctaH": "Gönüllü olun ya da fikrinizi bizimle paylaşın.",
+    "ctaBtn": "Bize yazın"
+  },
+  "ne-yapiyoruz": {
+    "eyebrow": "Ne yapıyoruz",
+    "h1": "Dört alanda, yerel ihtiyaçlara göre çalışıyoruz.",
+    "lead": "Her çalışmaya mahallenin, okulun ya da kurumun ihtiyacını dinleyerek başlıyor, içeriği ortaklarımızla birlikte hazırlıyoruz.",
+    "stamp": "Eskişehir",
+    "exLabel": "Örnek çalışmalar",
+    "areas": [
+      [
+        "Eğitim ve Atölyeler",
+        "Yaygın eğitim yöntemleriyle katılımcıların bilgi ve becerilerini geliştiren atölyeler ve seminerler düzenliyoruz.",
+        "Beceri atölyeleri",
+        "Seminerler",
+        "Yaygın eğitim etkinlikleri"
+      ],
+      [
+        "Sosyal Dayanışma",
+        "Dezavantajlı grupların haklarına erişebilmesi için kapsayıcı farkındalık çalışmaları yürütüyoruz.",
+        "Farkındalık kampanyaları",
+        "Haklar konusunda bilgilendirme",
+        "[ÖRNEK ÇALIŞMA]"
+      ],
+      [
+        "Kültür ve Sanat",
+        "Tiyatro çalışmaları, edebiyat okumaları ve sergilerle insanların kendini ifade edebileceği alanlar açıyoruz.",
+        "Tiyatro",
+        "Edebiyat okumaları",
+        "Sergiler"
+      ],
+      [
+        "Çevre ve Sürdürülebilirlik",
+        "Atık yönetimi, geri dönüşüm ve çevre bilinci üzerine çalışmalar yürütüyoruz.",
+        "Atık yönetimi",
+        "Geri dönüşüm",
+        "Çevre bilinci"
+      ]
+    ],
+    "whoEy": "Kimlerle",
+    "whoH": "Şehrin her kesimiyle çalışıyoruz.",
+    "groups": [
+      "Çocuklar",
+      "Gençler",
+      "Yetişkinler",
+      "Kadınlar",
+      "Dezavantajlı gruplar",
+      "Yerel kurumlar"
+    ],
+    "ctaEy": "İş birliği",
+    "ctaH": "Kurumunuzla bir çalışma mı planlıyorsunuz?",
+    "ctaBtn": "İş birlikleri"
+  },
+  "projeler": {
+    "eyebrow": "Projeler",
+    "h1": "Her proje bir öğrenme haritası.",
+    "lead": "Her proje; Eskişehir’deki atölyelerden uluslararası buluşmalara uzanan faaliyetlerden ve ortaya çıkan ürünlerden oluşur. Bir proje seçin, adımlarını görün.",
+    "stamp": "Proje haritası",
+    "legendT": "Simgeler:",
+    "kLocal": "Yerel faaliyet",
+    "kIntl": "Uluslararası hareketlilik",
+    "kOut": "Proje çıktısı",
+    "filterLabel": "Projeleri filtrele",
+    "filters": [
+      "Tümü",
+      "Yerel faaliyetleri olan",
+      "Uluslararası faaliyetleri olan"
+    ],
+    "chipL": "Yerel",
+    "chipI": "Uluslararası",
+    "routeT": "Proje adımları",
+    "howEy": "Yaklaşımımız",
+    "howH": "Proje, faaliyet ve hareketlilik",
+    "how": [
+      [
+        "01",
+        "Proje bir çerçevedir",
+        "Bir ihtiyaçtan doğar; belirli bir amacı, ortakları ve süresi vardır."
+      ],
+      [
+        "02",
+        "Faaliyetler projeyi oluşturur",
+        "Atölyeler, toplantılar ve hareketlilikler; bazıları Eskişehir’de, bazıları başka ülkelerde yapılır."
+      ],
+      [
+        "03",
+        "Çıktılar herkese açıktır",
+        "Kitapçık, takvim ve sergi gibi ürünler proje bittikten sonra da herkesin kullanımına açık kalır."
+      ]
+    ],
+    "ctaEy": "Proje fikriniz mi var?",
+    "ctaH": "Birlikte geliştirelim.",
+    "ctaBtn": "Bize yazın"
+  },
+  "takvim": {
+    "eyebrow": "Takvim",
+    "h1": "Etkinlik takvimi",
+    "lead": "Atölyeler, okuma akşamları, sergiler ve çevre etkinlikleri. Etkinliklerimiz herkese açıktır; ayrıntıları görmek için takvimden bir gün seçin.",
+    "stamp": "Bu ay Eskişehir’de",
+    "filterLabel": "Alana göre filtrele",
+    "all": "Tümü",
+    "areas": [
+      "Eğitim",
+      "Dayanışma",
+      "Kültür-Sanat",
+      "Çevre"
+    ],
+    "months": [
+      "Ocak",
+      "Şubat",
+      "Mart",
+      "Nisan",
+      "Mayıs",
+      "Haziran",
+      "Temmuz",
+      "Ağustos",
+      "Eylül",
+      "Ekim",
+      "Kasım",
+      "Aralık"
+    ],
+    "mshort": [
+      "OCA",
+      "ŞUB",
+      "MAR",
+      "NİS",
+      "MAY",
+      "HAZ",
+      "TEM",
+      "AĞU",
+      "EYL",
+      "EKİ",
+      "KAS",
+      "ARA"
+    ],
+    "wd": [
+      "Pzt",
+      "Sal",
+      "Çar",
+      "Per",
+      "Cum",
+      "Cmt",
+      "Paz"
+    ],
+    "prevM": "Önceki ay",
+    "nextM": "Sonraki ay",
+    "inMonth": "Bu ayın etkinlikleri",
+    "onDay": "Seçili günün etkinlikleri",
+    "empty": "Bu seçim için planlanmış bir etkinlik yok.",
+    "suggest": "Bir etkinlik önerin →",
+    "ctaEy": "Etkinlik ortağı olun",
+    "ctaH": "Bir sonraki etkinliği birlikte planlayalım.",
+    "ctaBtn": "Bize yazın"
+  },
+  "firsatlar": {
+    "jEy": "Uluslararası hareketlilik",
+    "jH": "Bir gezi değil, bir öğrenme yolculuğu.",
+    "jP": "Uluslararası hareketlilikleri bir gezi olarak görmüyoruz. Bunlar, farklı ülkelerden insanlarla bir araya gelip birlikte öğrenmek, üretmek ve bir topluluğun parçası olmak için birer fırsat. Katılımcılarımız öğrendiklerini Eskişehir’e geri getirir.",
+    "jBtn": "Uluslararası fırsatlar",
+    "photo": "Fotoğraf",
+    "quote": "“[Bir katılımcının kendi sözleriyle: bu deneyimden ne öğrendi, Eskişehir’e ne getirdi?]”",
+    "quoteBy": "[Ad Soyad · Etkinlik, yıl]",
+    "eyebrow": "Fırsatlar",
+    "h1": "Eskişehir’de ve yurt dışında öğrenme fırsatları.",
+    "lead": "Eskişehir’deki atölye ve gönüllülük fırsatlarından uluslararası öğrenme hareketliliklerine kadar başvurabileceğiniz çağrıları burada bulabilirsiniz. Her biri öğrenmek, katkı sunmak ve bir topluluğun parçası olmak için bir fırsat.",
+    "stamp": "Öğrenme fırsatları",
+    "callsEy": "Açık çağrılar",
+    "callsH": "Başvurusu açık çağrılar",
+    "filterLabel": "Çağrıları filtrele",
+    "filters": [
+      "Tümü",
+      "Eskişehir’de",
+      "Uluslararası"
+    ],
+    "deadlineL": "SON BAŞVURU",
+    "apply": "Başvur",
+    "scopeL": "Yerel",
+    "scopeI": "Uluslararası",
+    "stopsD": [
+      [
+        "Önce",
+        "Hazırlanırız",
+        "Hedeflerimizi konuşur; konuyu, ortakları ve birlikte çalışacağımız kişileri tanırız."
+      ],
+      [
+        "Sırasında",
+        "Birlikte öğreniriz",
+        "Atölyelerde, tartışmalarda ve ortak çalışmalarda farklı bakış açılarıyla tanışır, programa etkin olarak katılırız."
+      ],
+      [
+        "Sonra",
+        "Öğrendiklerimizi paylaşırız",
+        "Döndükten sonra öğrendiklerimizi atölyeler, okullar ve mahallelerdeki çalışmalarla toplulukla paylaşırız."
+      ]
+    ],
+    "prEy": "Neden gezi değil?",
+    "prH": "Uluslararası hareketlilikte üç ilkemiz",
+    "principles": [
+      [
+        "01",
+        "Bir konu etrafında buluşuruz",
+        "Her hareketliliğin bir öğrenme hedefi ve dolu bir programı vardır."
+      ],
+      [
+        "02",
+        "Katılım esastır",
+        "Katılımcılar izleyici değil; atölyelere katkı sunan, birlikte üreten kişilerdir."
+      ],
+      [
+        "03",
+        "Dönüş, sürecin yarısıdır",
+        "Öğrenilenler Eskişehir’de bir atölye, sunum ya da ürünle toplulukla paylaşılır."
+      ]
+    ],
+    "tyEy": "Fırsat türleri",
+    "tyH": "Size uygun fırsatı bulun",
+    "tyL": "Eskişehir’de",
+    "tyI": "Uluslararası",
+    "typesL": [
+      [
+        "Gönüllülük",
+        "Etkinliklerimizde görev almak ve ekibin bir parçası olmak."
+      ],
+      [
+        "Atölye kolaylaştırıcılığı",
+        "Yaygın eğitim yöntemlerini öğrenip atölye yürütmek."
+      ],
+      [
+        "Etkinliklere katılım",
+        "Atölyelere, okuma akşamlarına ve buluşmalara katılmak."
+      ]
+    ],
+    "typesI": [
+      [
+        "Gençlik değişimleri",
+        "Farklı ülkelerden gençlerle bir tema etrafında birlikte öğrenmek."
+      ],
+      [
+        "Eğitim kursları",
+        "Gençlik çalışanları ve eğitmenler için beceri geliştirmek."
+      ],
+      [
+        "Uzun dönem gönüllülük",
+        "Başka bir ülkedeki bir kurumda gönüllü olarak çalışmak."
+      ],
+      [
+        "Ortak öğrenme etkinlikleri",
+        "Projelerimiz kapsamında ortaklarımızla birlikte öğrenmek."
+      ]
+    ],
+    "stEy": "Katılımcı hikâyeleri",
+    "stH": "Katılımcılarımız anlatıyor",
+    "st0q": "“[Katılımcının kendi sözleri]”",
+    "st0n": "[Ad Soyad]",
+    "st0c": "[Etkinlik, ülke]",
+    "st1q": "“[Katılımcının kendi sözleri]”",
+    "st1n": "[Ad Soyad]",
+    "st1c": "[Etkinlik, ülke]",
+    "st2q": "“[Katılımcının kendi sözleri]”",
+    "st2n": "[Ad Soyad]",
+    "st2c": "[Etkinlik, ülke]",
+    "faqEy": "Merak edilenler",
+    "faqH": "Sık sorulan sorular",
+    "faq": [
+      [
+        "Uluslararası hareketlilik bir gezi mi?",
+        "Hayır. Uluslararası hareketlilikler dolu bir programı olan öğrenme süreçleridir. Katılımcılar atölyelere, tartışmalara ve ortak çalışmalara etkin olarak katılır; döndüklerinde öğrendiklerini Eskişehir’de paylaşır."
+      ],
+      [
+        "Kimler katılabilir?",
+        "Her çağrının kendi koşulları vardır. Yaş, profil ve deneyimle ilgili koşullar çağrı duyurusunda yer alır."
+      ],
+      [
+        "Giderler nasıl karşılanıyor?",
+        "Programın hangi giderleri karşıladığı her çağrıda ayrıca belirtilir."
+      ],
+      [
+        "İngilizce bilmem gerekiyor mu?",
+        "Çalışma dili çoğunlukla İngilizcedir; birçok etkinlikte temel düzey yeterlidir. Hazırlık sürecinde size destek oluyoruz."
+      ],
+      [
+        "Döndükten sonra ne oluyor?",
+        "Deneyiminizi paylaşacağınız yerel bir atölye, sunum ya da çalışmayı birlikte planlıyoruz."
+      ]
+    ],
+    "ctaEy": "Sorunuz mu var?",
+    "ctaH": "Bize yazın, yardımcı olalım.",
+    "ctaBtn": "İletişime geçin"
+  },
+  "haberler": {
+    "eyebrow": "Haberler",
+    "h1": "Haberler ve duyurular",
+    "lead": "Dernekten haberler, etkinlik duyuruları, açık çağrılar ve projelerimizdeki gelişmeler.",
+    "stamp": "Eskişehir’den haberler",
+    "photo": "Fotoğraf",
+    "fLink": "Siteyi keşfedin →",
+    "listEy": "Arşiv",
+    "listH": "Son haberler",
+    "filterLabel": "Haberleri filtrele",
+    "filters": [
+      "Tümü",
+      "Haberler",
+      "Duyurular"
+    ],
+    "cats": [
+      "Haber",
+      "Duyuru"
+    ],
+    "nlEy": "Bülten",
+    "nlH": "Haberlerimizi e-posta ile alın.",
+    "nlLabel": "E-posta adresiniz",
+    "nlBtn": "Abone ol"
+  },
+  "is-birlikleri": {
+    "eyebrow": "İş birlikleri",
+    "h1": "Yerel kurumlarla birlikte çalışıyoruz.",
+    "lead": "Okul, belediye, kamu kurumu, kulüp ya da dernek fark etmez: ihtiyacı birlikte belirliyor, etkinliği birlikte tasarlıyor, eğitmenlerimiz ve gönüllülerimizle hayata geçiriyoruz.",
+    "stamp": "Eskişehir",
+    "logo": "Kurum logosu",
+    "locEy": "Eskişehir’de",
+    "locH": "Birlikte çalıştığımız yerel kurumlar",
+    "offEy": "Destek",
+    "offH": "Kurumunuza neler sunabiliriz?",
+    "offers": [
+      "Eğitmen ve kolaylaştırıcı desteği",
+      "Gönüllü ekip desteği",
+      "Etkinlik ve atölye tasarımı",
+      "Uluslararası ortaklarımızla bağlantı"
+    ],
+    "steps": [
+      [
+        "İhtiyacı birlikte belirleriz",
+        "Kısa bir görüşmeyle hedefi ve katılımcıları netleştiririz."
+      ],
+      [
+        "Etkinliği birlikte planlarız",
+        "İçeriği, takvimi ve görev dağılımını birlikte belirleriz."
+      ],
+      [
+        "Sonuçları paylaşırız",
+        "Etkinlikten sonra kısa bir raporla sonuçları sizinle paylaşırız."
+      ]
+    ],
+    "euEy": "Uluslararası",
+    "euH": "Uluslararası ortaklarımız",
+    "euP": "Eskişehir’deki deneyimimizi farklı ülkelerdeki ortaklarımızla paylaşıyor, onların iyi örneklerini şehrimize taşıyoruz.",
+    "ctaEy": "Kurumunuzla çalışalım",
+    "ctaH": "Bir iş birliği önerin.",
+    "ctaBtn": "İletişime geçin"
+  },
+  "iletisim": {
+    "eyebrow": "İletişim",
+    "h1": "Bize ulaşın.",
+    "lead": "Gönüllü olmak, kurumunuzla bir çalışma planlamak ya da bir fikrinizi paylaşmak için bize yazın; en kısa sürede size dönüş yapacağız.",
+    "stamp": "Tepebaşı · Eskişehir",
+    "formEy": "Mesajınız",
+    "name": "Ad soyad",
+    "email": "E-posta",
+    "subject": "Konu",
+    "subjects": [
+      "Gönüllülük",
+      "Kurum iş birliği",
+      "Proje fikri",
+      "Diğer"
+    ],
+    "msg": "Mesajınız",
+    "send": "Gönder",
+    "addrEy": "Adresimiz",
+    "projMail": "Projeler için:",
+    "map": "Harita",
+    "ways": [
+      [
+        "Gönüllü olun",
+        "Etkinliklerimizde görev alın, atölye kolaylaştırmayı öğrenin."
+      ],
+      [
+        "Kurumunuzla çalışalım",
+        "Okulunuz, belediyeniz ya da kulübünüz için birlikte bir çalışma planlayalım."
+      ],
+      [
+        "Fikrinizi paylaşın",
+        "Mahalleniz için bir fikriniz mi var? Birlikte hayata geçirelim."
+      ]
+    ]
+  },
+  "ortak": {
+    "menu": [
+      "Hakkımızda",
+      "Ne yapıyoruz",
+      "Projeler",
+      "Takvim",
+      "Fırsatlar",
+      "Haberler",
+      "İş birlikleri",
+      "İletişim"
+    ],
+    "menuDugme": "Bize katılın",
+    "slogan": "Eskişehir’de toplum için birlikte çalışıyoruz.",
+    "altBilgiBasliklar": [
+      "SAYFALAR",
+      "İLETİŞİM"
+    ],
+    "kurumsal": "Vergi no 6221814392 · Dernek kütük no 26-019-023 · OID E10007875"
+  },
+  "ui": {
+    "siteName": "Modern Gelişim Derneği",
+    "metaDescription": "Modern Gelişim Derneği, Eskişehir’de eğitim, kültür-sanat, sosyal dayanışma ve çevre alanlarında yerel kurumlarla birlikte çalışan bir sivil toplum kuruluşudur.",
+    "skip": "İçeriğe geç",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "switchLang": "Switch to English",
+    "mainNav": "Ana menü",
+    "footerNav": "Alt bilgi menüsü",
+    "logoAlt": "Modern Gelişim Derneği",
+    "home": "Ana sayfa",
+    "privacy": "KVKK Aydınlatma Metni",
+    "phoneLabel": "Telefon",
+    "back": "Geri",
+    "readMore": "Devamını oku",
+    "addToCalendar": "Takvime ekle (.ics)",
+    "location": "Yer",
+    "time": "Saat",
+    "page": "Sayfa",
+    "prevPage": "Önceki sayfa",
+    "nextPage": "Sonraki sayfa",
+    "sample": "Örnek içerik",
+    "form": {
+      "sending": "Gönderiliyor…",
+      "success": "Teşekkürler, mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.",
+      "error": "Mesajınız gönderilemedi. Lütfen tekrar deneyin ya da bilgi@moderngelisim.org.tr adresine yazın.",
+      "honeypot": "Bu alanı boş bırakın",
+      "consent": "{link}’ni okudum; kişisel verilerimin bu kapsamda işlenmesini kabul ediyorum.",
+      "choose": "Seçin",
+      "nlSuccess": "Teşekkürler, bültenimize kaydoldunuz.",
+      "nlError": "Kaydınız alınamadı. Lütfen tekrar deneyin."
+    },
+    "projectKind": {
+      "intl": "Uluslararası proje",
+      "local": "Yerel proje"
+    },
+    "carousel": "karusel",
+    "slide": "slayt"
+  }
+}

@@ -1,0 +1,35 @@
+---
+// Etkinlik satırı: solda alan renginde tarih koçanı, sağda alan / başlık / saat · yer.
+import { useT, formatTime, dateParts } from '../i18n';
+import { detailPath, type Lang } from '../i18n/routes';
+import { AREA_BG, areaIndex } from '../lib/areas';
+interface Props { lang: Lang; entry: any; bg?: string; }
+const { lang, entry, bg = 'var(--c-paper)' } = Astro.props;
+const t = useT(lang);
+const d = entry.data;
+const p = dateParts(d.start);
+const months = t.raw<string[]>('ana-sayfa.months');
+const areaNames = t.raw<string[]>('ana-sayfa.areaNames');
+---
+<a class="ev" href={detailPath('events', entry.slug, lang)} style={`background:${bg}`}>
+  <time class="date" datetime={d.start.toISOString()} style={`background:${AREA_BG[d.area as keyof typeof AREA_BG]}`}>
+    <span class="d">{p.d}</span><span class="m">{months[p.m]}</span>
+  </time>
+  <div class="body">
+    <span class="area">{areaNames[areaIndex(d.area)]}</span>
+    <strong>{d.title}</strong>
+    <span class="meta">{formatTime(d.start, lang)} · {d.location}</span>
+  </div>
+</a>
+<style>
+  .ev { text-decoration: none; color: var(--c-ink); display: flex; align-items: stretch; border-radius: 16px; overflow: hidden; }
+  .ev:hover { color: var(--c-ink); }
+  .ev:hover strong { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .date { flex: 0 0 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px 0; border-right: 2px dashed var(--c-navy); }
+  .d { font-family: var(--font-heading); font-size: 34px; font-weight: 900; line-height: 1; color: var(--c-navy); }
+  .m { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--c-navy); }
+  .body { flex: 1; padding: 18px 22px; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+  .area { font-family: var(--font-eyebrow); font-style: italic; font-size: 15px; color: var(--c-brown); }
+  strong { font-family: var(--font-heading); font-size: 20px; color: var(--c-navy); }
+  .meta { font-size: 14px; color: var(--c-ink-3); }
+</style>

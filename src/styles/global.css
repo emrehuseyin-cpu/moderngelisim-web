@@ -1,0 +1,70 @@
+@import '@fontsource-variable/raleway';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--c-paper); color: var(--c-ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-heading); color: var(--c-navy); }
+p, figure, blockquote { margin: 0; }
+a { color: var(--c-navy); }
+a:hover { color: var(--c-navy-hover); }
+img, svg { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--c-navy); outline-offset: 3px; box-shadow: 0 0 0 6px var(--c-mustard); border-radius: 4px; }
+.on-navy :focus-visible { outline-color: var(--c-mustard); box-shadow: none; }
+
+.container { max-width: var(--container); margin-inline: auto; padding-inline: var(--pad-x); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; background: var(--c-navy); color: var(--c-on-navy); padding: 10px 18px; border-radius: var(--r-pill); font-weight: 700; }
+.skip-link:focus { top: 16px; }
+
+/* Tipografi yardımcıları */
+.eyebrow { font-family: var(--font-eyebrow); font-style: italic; font-weight: 400; font-size: var(--fs-eyebrow); color: var(--c-brown); }
+.on-navy .eyebrow { color: var(--c-mustard-light); }
+.h2 { font-size: var(--fs-h2); font-weight: 900; line-height: 1.08; color: var(--c-navy); }
+.on-navy .h2 { color: var(--c-on-navy); }
+.lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--c-ink-2); }
+.underline-accent { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 9px; text-underline-offset: 12px; text-decoration-skip-ink: none; }
+.link-more { font-weight: 700; }
+
+/* Bölüm başı (üst başlık + H2 + sağda bağlantı) */
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.section-head > div:first-child { display: flex; flex-direction: column; gap: 8px; }
+
+/* Düğmeler */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: var(--r-pill); border: 2px solid transparent; cursor: pointer; line-height: 1.2; }
+.btn-navy { background: var(--c-navy); color: var(--c-on-navy); }
+.btn-navy:hover { background: var(--c-navy-hover); color: var(--c-on-navy); }
+.btn-mustard { background: var(--c-mustard); color: var(--c-ink); }
+.btn-mustard:hover { background: #F0C62A; color: var(--c-ink); }
+.btn-outline { border-color: var(--c-navy); color: var(--c-navy); background: transparent; padding: 13px 24px; }
+.btn-outline:hover { background: var(--c-cream); }
+.btn-lg { padding: 18px 32px; }
+
+/* Posta pulu kartı: renkli zemin + kâğıt renginde noktalı kenar + iç lacivert çerçeve */
+.stamp { border: 9px dotted var(--c-paper); padding: 14px; }
+.stamp-inner { border: 2px solid var(--c-navy); padding: 22px; height: 100%; }
+.bg-cream .stamp { border-color: var(--c-cream); }
+
+/* Etiket (chip) */
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: var(--r-pill); line-height: 1.4; }
+.chip-outline { border: 1.5px solid var(--c-navy); }
+
+/* Fotoğraf yer tutucu */
+.photo-slot { display: flex; align-items: flex-end; padding: 14px; font-size: 13px; color: var(--c-navy); overflow: hidden; position: relative; }
+.photo-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Arka plan bantları */
+.band-cream { background: var(--c-cream); border-block: 1.5px dashed var(--c-dash); }
+.band-navy { background: var(--c-navy); color: var(--c-on-navy); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

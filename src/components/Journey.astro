@@ -1,0 +1,62 @@
+---
+// "Bir gezi değil, bir öğrenme yolculuğu" bandı (ana sayfa ve Fırsatlar sayfasında ortak).
+import { useT } from '../i18n';
+import type { Lang } from '../i18n/routes';
+interface Props { lang: Lang; page: 'ana-sayfa' | 'firsatlar'; buttonHref: string; }
+const { lang, page, buttonHref } = Astro.props;
+const t = useT(lang);
+const k = (s: string) => t(`${page}.${s}`);
+const stops = t.raw<[string, string, string][]>(`${page}.stopsD`);
+const dotBg = ['var(--c-sage)', 'var(--c-mustard-light)', 'var(--c-peach)'];
+---
+<section class="band-navy on-navy" aria-labelledby={`journey-${page}`}>
+  <div class="inner">
+    <div class="top">
+      <div class="txt">
+        <p class="eyebrow">{k('jEy')}</p>
+        <h2 class="h2" id={`journey-${page}`}>{k('jH')}</h2>
+        <p class="p">{k('jP')}</p>
+      </div>
+      <a href={buttonHref} class="btn btn-mustard">{k('jBtn')}</a>
+    </div>
+    <ol class="stops">
+      <li class="line" aria-hidden="true"></li>
+      {stops.map(([when, title, text], i) => (
+        <li class="stop">
+          <div class="dot" style={`background:${dotBg[i]}`} aria-hidden="true">{i + 1}</div>
+          <span class="when">{when}</span>
+          <strong>{title}</strong>
+          <span class="text">{text}</span>
+        </li>
+      ))}
+    </ol>
+    <figure class="quote">
+      <div class="photo" aria-hidden="true">{k('photo')}</div>
+      <blockquote>
+        <p>{k('quote')}</p>
+        <figcaption>{k('quoteBy')}</figcaption>
+      </blockquote>
+    </figure>
+  </div>
+</section>
+<style>
+  .inner { max-width: var(--container); margin: 0 auto; padding: 96px var(--pad-x); display: flex; flex-direction: column; gap: 48px; }
+  .top { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-end; justify-content: space-between; }
+  .txt { flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px; }
+  .p { font-size: 18px; line-height: 1.65; color: var(--c-on-navy-2); }
+  .btn { align-self: flex-start; }
+  .stops { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+  .line { position: absolute; left: 40px; right: 40px; top: 36px; border-top: 3px dashed var(--c-mustard); }
+  .stop { position: relative; display: flex; flex-direction: column; gap: 12px; }
+  .dot { width: 72px; height: 72px; border-radius: 50%; border: 6px solid var(--c-navy); box-shadow: 0 0 0 4px var(--c-mustard); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 900; font-size: 24px; color: var(--c-navy); }
+  .when { font-family: var(--font-eyebrow); font-style: italic; font-size: 17px; color: var(--c-mustard-light); }
+  strong { font-family: var(--font-heading); font-size: 24px; }
+  .text { font-size: 16px; line-height: 1.6; color: var(--c-on-navy-2); }
+  .quote { background: var(--c-paper); color: var(--c-ink); border-radius: var(--r-postcard); padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; transform: rotate(-0.6deg); }
+  .photo { width: 120px; height: 120px; flex-shrink: 0; border-radius: 50%; border: 8px solid var(--c-mustard); background: var(--c-lilac); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--c-navy); }
+  blockquote { margin: 0; flex: 1 1 420px; display: flex; flex-direction: column; gap: 10px; }
+  blockquote p { font-family: var(--font-eyebrow); font-style: italic; font-size: 24px; line-height: 1.4; color: var(--c-navy); }
+  figcaption { font-size: 15px; font-weight: 600; color: var(--c-ink-3); }
+  @media (max-width: 860px) { .line { display: none; } .stops { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .quote { padding: 24px; } blockquote p { font-size: 20px; } }
+</style>

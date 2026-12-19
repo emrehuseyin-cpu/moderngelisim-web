@@ -1,0 +1,23 @@
+---
+// Sayfa sonu çağrı kutusu: krem kart, lacivert çerçeve. plain = ana sayfadaki çerçevesiz hali.
+interface Props { eyebrow: string; title: string; button: string; href: string; plain?: boolean; }
+const { eyebrow, title, button, href, plain = false } = Astro.props;
+---
+<section class="cta-wrap">
+  <div class:list={['cta', { plain }]}>
+    <div class="txt">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="h2">{title}</h2>
+    </div>
+    <a class="btn btn-navy btn-lg" href={href}>{button}</a>
+  </div>
+</section>
+<style>
+  .cta-wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--pad-x) var(--section-y); }
+  .cta { background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-lg); padding: 44px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .cta.plain { background: none; border: 0; border-radius: 0; padding: 96px 0 0; gap: 32px; }
+  .cta-wrap:has(.plain) { padding-bottom: 96px; }
+  .txt { display: flex; flex-direction: column; gap: 10px; max-width: 640px; }
+  .h2 { font-size: clamp(2rem, 1.4rem + 2vw, 2.625rem); }
+  @media (max-width: 768px) { .cta { padding: 28px; } }
+</style>

@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { useT } from '../i18n';
+import { routes, type Lang, type RouteKey } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Statik sayfa anahtarı; dil düğmesi ve hreflang buradan üretilir */
+  page?: RouteKey;
+  /** Detay sayfaları için iki dildeki yolu doğrudan verin */
+  alternates?: Partial<Record<Lang, string>>;
+  ogImage?: string;
+}
+const { lang, title, description, page, alternates: alt, ogImage = '/images/og-image.png' } = Astro.props;
+const t = useT(lang);
+const alternates: Partial<Record<Lang, string>> = alt ?? (page ? routes[page] : {});
+const siteName = t('ui.siteName');
+const fullTitle = title ? `${title} | ${siteName}` : siteName;
+const desc = description ?? t('ui.metaDescription');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: 'Modern Gelişim Derneği',
+  alternateName: 'MGD',
+  url: Astro.site?.toString(),
+  logo: new URL('/images/logo-mgd.png', Astro.site).toString(),
+  slogan: t('ortak.slogan'),
+  identifier: [{ '@type': 'PropertyValue', name: 'OID', value: 'E10007875' }, { '@type': 'PropertyValue', name: 'Dernek kütük no', value: '26-019-023' }],
+  email: 'bilgi@moderngelisim.org.tr',
+  telephone: ['+902223400923', '+905343380195'],
+  taxID: '6221814392',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Cumhuriyet Mah. Sakarya-1 Cad. No:83 Kat:7',
+    addressLocality: 'Tepebaşı',
+    addressRegion: 'Eskişehir',
+    addressCountry: 'TR',
+  },
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {Object.entries(alternates).map(([l, href]) => (
+      <link rel="alternate" hreflang={l} href={new URL(href!, Astro.site)} />
+    ))}
+    {alternates.tr && <link rel="alternate" hreflang="x-default" href={new URL(alternates.tr, Astro.site)} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#2F497B" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('ui.skip')}</a>
+    <Header lang={lang} current={page} alternates={alternates} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,35 @@
+---
+// Bilet kart: solda renkli son başvuru "koçanı", kesik çizgi, sağda tür / başlık / yer ve ok.
+import { useT, formatShort } from '../i18n';
+import type { Lang } from '../i18n/routes';
+interface Props { lang: Lang; entry: any; href: string; deadlineLabel: string; }
+const { lang, entry, href, deadlineLabel } = Astro.props;
+const d = entry.data;
+const stub = d.scope === 'local' ? 'var(--c-mustard-light)' : 'var(--c-peach)';
+const external = d.applyUrl && /^https?:/.test(d.applyUrl);
+---
+<a class="ticket" href={d.applyUrl || href} rel={external ? 'noopener' : undefined}>
+  <div class="stub" style={`background:${stub}`}>
+    <span class="dl">{deadlineLabel}</span>
+    <span class="date">{d.deadline instanceof Date ? <time datetime={d.deadline.toISOString().slice(0, 10)}>{formatShort(d.deadline, lang)}</time> : d.deadline}</span>
+  </div>
+  <div class="body">
+    <span class="kind">{d.kind}</span>
+    <strong>{d.title}</strong>
+    <span class="meta">{d.place} · {d.dates}</span>
+  </div>
+  <div class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</a>
+<style>
+  .ticket { text-decoration: none; color: var(--c-ink); display: flex; align-items: stretch; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-sm); overflow: hidden; transition: transform .2s; }
+  .ticket:hover { color: var(--c-ink); transform: translateY(-2px); }
+  .stub { flex: 0 0 104px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 14px 16px; border-right: 2px dashed var(--c-navy); color: var(--c-navy); }
+  .dl { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+  .date { font-family: var(--font-heading); font-size: 17px; font-weight: 900; color: var(--c-navy); }
+  .body { flex: 1; min-width: 0; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; }
+  .kind { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; color: var(--c-brown); }
+  strong { font-family: var(--font-heading); font-size: 18px; line-height: 1.25; color: var(--c-navy); }
+  .meta { font-size: 13px; color: var(--c-ink-3); }
+  .arrow { flex: 0 0 auto; display: flex; align-items: center; padding-right: 18px; color: var(--c-navy); }
+  @media (max-width: 480px) { .stub { flex-basis: 88px; padding: 12px; } .body { padding: 14px; } .arrow { padding-right: 12px; } }
+</style>

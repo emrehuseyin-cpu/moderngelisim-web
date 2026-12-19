@@ -1,0 +1,10 @@
+---
+import { byLang } from '../../../lib/content';
+import View from '../../../views/NewsItemDetail.astro';
+export async function getStaticPaths() {
+  const items = await byLang('news', 'en');
+  return items.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<View lang="en" entry={entry} />

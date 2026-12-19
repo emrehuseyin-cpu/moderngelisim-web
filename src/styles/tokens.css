@@ -1,0 +1,68 @@
+/* Tasarım token'ları — Modern Gelişim Derneği (kaynak: MARKA-REHBERI.md + tasarim-kaynagi/) */
+:root {
+  /* Marka */
+  --c-navy: #2F497B;          /* ana renk, başlıklar, düğmeler, koyu bantlar */
+  --c-navy-hover: #1E3158;
+  --c-mustard: #E6B908;       /* vurgu, alt çizgi, halka, düğme zemini — açık zeminde METİN RENGİ DEĞİL */
+  --c-paper: #F5EEE2;         /* sayfa zemini */
+  --c-cream: #FFFBF3;         /* kart zemini */
+  --c-ink: #1E2B45;           /* gövde metni */
+  --c-ink-2: #3A4560;         /* açıklamalar */
+  --c-ink-3: #4A5A7A;         /* küçük metinler */
+  --c-brown: #8A5A44;         /* italik üst başlıklar */
+  --c-dash: #C9BFAE;          /* kesik çizgi, ayırıcı */
+  --c-rule: #DCD2C0;          /* ince düz ayırıcı */
+  --c-on-navy: #FAF7F1;       /* lacivert üstünde metin */
+  --c-on-navy-2: #D5DCEA;     /* lacivert üstünde ikincil metin */
+  --c-on-navy-dash: #6B80A8;
+
+  /* Alan renkleri (pastel) */
+  --c-mustard-light: #F7E7A6; /* Eğitim ve Atölyeler */
+  --c-peach: #F6C4AE;         /* Sosyal Dayanışma */
+  --c-lilac: #D8CEF2;         /* Kültür ve Sanat */
+  --c-sage: #BFD8C2;          /* Çevre ve Sürdürülebilirlik */
+  --c-sky: #BCD5E8;           /* Porsuk Çayı, harita alanları */
+
+  --area-egitim: var(--c-mustard-light);
+  --area-dayanisma: var(--c-peach);
+  --area-kultur: var(--c-lilac);
+  --area-cevre: var(--c-sage);
+
+  /* Yazı tipleri */
+  --font-heading: 'Raleway Variable', 'Raleway', system-ui, sans-serif;
+  --font-body: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+  --font-eyebrow: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+
+  /* Yazı ölçüleri */
+  --fs-h1-hero: clamp(2.75rem, 6vw, 5.125rem);   /* 44–82px */
+  --fs-h1: clamp(2.5rem, 5vw, 4.25rem);          /* 40–68px */
+  --fs-h2: clamp(2rem, 1.4rem + 2vw, 2.75rem);   /* 32–44px */
+  --fs-eyebrow: 1.25rem;                         /* 20px */
+  --fs-lead: 1.1875rem;                          /* 19px */
+
+  /* Boşluklar */
+  --container: 1280px;
+  --pad-x: 32px;
+  --section-y: 104px;
+
+  /* Köşeler */
+  --r-postcard: 6px;
+  --r-sm: 14px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Gölgeler */
+  --shadow-card: 0 16px 30px -24px rgba(47, 73, 123, 0.7);
+  --shadow-stamp: 0 18px 36px -24px rgba(47, 73, 123, 0.5);
+  --shadow-hero: 0 24px 50px -30px rgba(47, 73, 123, 0.45);
+
+  --dur: 0.5s;
+}
+@media (max-width: 768px) {
+  :root { --pad-x: 20px; --section-y: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0s; }
+}

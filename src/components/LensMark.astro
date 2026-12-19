@@ -1,0 +1,9 @@
+---
+// Logodaki "O" yerine geçen hardal mercek işareti (satır içi SVG).
+interface Props { size?: number; label?: string; }
+const { size = 32, label } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 48 48" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <circle cx="20" cy="20" r="15" fill="none" stroke="#E6B908" stroke-width="5" />
+  <path d="M31 31l10 10" stroke="#E6B908" stroke-width="7" stroke-linecap="round" />
+</svg>

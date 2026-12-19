@@ -1,0 +1,16 @@
+---
+// TODO: tasarim-kaynagi/ ve icerik/ gelince referansa göre kurulacak.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBox from '../components/CtaBox.astro';
+import { useT } from '../i18n';
+import { path, type Lang } from '../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<Base lang={lang} page="opportunities" title={t('nav.opportunities')}>
+  <PageHero eyebrow={t('site.name')} title={t('nav.opportunities')} intro="[GİRİŞ METNİ — icerik/ dosyasından]" />
+  <section class="container section"><p>[Bölümler tasarım kaynağına göre eklenecek]</p></section>
+  <CtaBox title="[ÇAĞRI BAŞLIĞI]" button={t('nav.join')} href={path('contact', lang)} />
+</Base>

@@ -1,0 +1,59 @@
+---
+import LensMark from './LensMark.astro';
+import { useT } from '../i18n';
+import { path, type Lang, type RouteKey } from '../i18n/routes';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useT(lang);
+const [pagesTitle, contactTitle] = t.raw<string[]>('ortak.altBilgiBasliklar');
+const menu = t.raw<string[]>('ortak.menu');
+const keys: RouteKey[] = ['about', 'whatWeDo', 'projects', 'calendar', 'opportunities', 'news', 'partnerships', 'contact'];
+const links = [{ href: path('home', lang), label: t('ui.home') }, ...keys.map((k, i) => ({ href: path(k, lang), label: menu[i] }))];
+---
+<footer class="site-footer on-navy">
+  <div class="inner">
+    <div class="cols">
+      <div class="brand">
+        <div class="word" role="img" aria-label="Modern Gelişim Derneği">
+          <span aria-hidden="true">M</span><LensMark size={32} /><span aria-hidden="true">DERN</span>
+        </div>
+        <span class="sub" aria-hidden="true">GELİŞİM DERNEĞİ</span>
+        <p class="slogan">{t('ortak.slogan')}</p>
+      </div>
+      <nav class="col" aria-label={t('ui.footerNav')}>
+        <strong>{pagesTitle}</strong>
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <div class="col contact">
+        <strong>{contactTitle}</strong>
+        <address>Cumhuriyet Mah. Sakarya-1 Cad. No:83 Kat:7, Tepebaşı / Eskişehir</address>
+        <a href="tel:+902223400923">+90 (222) 340 09 23</a>
+        <a href="tel:+905343380195">+90 (534) 338 01 95</a>
+        <a href="mailto:bilgi@moderngelisim.org.tr" class="u">bilgi@moderngelisim.org.tr</a>
+        <a href="mailto:projects@moderngelisim.org.tr" class="u">projects@moderngelisim.org.tr</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>{t('ortak.kurumsal')}</span>
+      <span><a href={path('privacy', lang)} class="u">{t('ui.privacy')}</a> · © Modern Gelişim Derneği</span>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { width: 100%; background: var(--c-navy); color: var(--c-on-navy); }
+  .inner { max-width: var(--container); margin: 0 auto; padding: 64px var(--pad-x) 32px; display: flex; flex-direction: column; gap: 40px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; }
+  .brand { flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px; max-width: 380px; }
+  .word { display: flex; align-items: center; font-family: var(--font-heading); font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: 0.02em; }
+  .sub { font-family: var(--font-heading); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; border-top: 2px solid var(--c-mustard); padding-top: 8px; align-self: flex-start; }
+  .slogan { font-family: var(--font-eyebrow); font-style: italic; font-size: 18px; color: var(--c-mustard-light); }
+  .col { display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; }
+  .contact { max-width: 300px; }
+  .col strong { font-family: var(--font-heading); font-size: 15px; letter-spacing: 0.08em; }
+  .col a { text-decoration: none; color: var(--c-on-navy); }
+  .col a:hover, .u:hover { text-decoration: underline; text-decoration-color: var(--c-mustard); color: var(--c-on-navy); }
+  .col a.u, a.u { color: var(--c-on-navy); text-decoration: underline; }
+  address { font-style: normal; }
+  .legal { border-top: 1.5px dashed var(--c-on-navy-dash); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--c-on-navy-2); }
+  .legal a { color: var(--c-on-navy-2); }
+</style>

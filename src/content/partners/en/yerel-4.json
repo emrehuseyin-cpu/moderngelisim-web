@@ -1,0 +1,8 @@
+{
+  "name": "[INSTITUTION NAME]",
+  "scope": "local",
+  "type": "[Municipality]",
+  "order": 4,
+  "showOnHome": false,
+  "logo": ""
+}
