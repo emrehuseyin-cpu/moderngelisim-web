@@ -117,7 +117,8 @@
     "ctaH": "Gönüllü olun ya da fikrinizi bizimle paylaşın.",
     "ctaBtn": "Bize yazın",
     "scopeLocal": "Eskişehir’de",
-    "scopeIntl": "Uluslararası"
+    "scopeIntl": "Uluslararası",
+    "cEmpty": "Şu anda başvurusu açık bir çağrımız yok. Yeni çağrıları kaçırmamak için Fırsatlar sayfasını takip edin ya da bültenimize kaydolun."
   },
   "hakkimizda": {
     "eyebrow": "Hakkımızda",
@@ -490,7 +491,8 @@
     ],
     "ctaEy": "Sorunuz mu var?",
     "ctaH": "Bize yazın, yardımcı olalım.",
-    "ctaBtn": "İletişime geçin"
+    "ctaBtn": "İletişime geçin",
+    "empty": "Şu anda başvurusu açık bir çağrı yok. Yeni çağrılar burada ve haberler bölümünde duyurulur."
   },
   "haberler": {
     "eyebrow": "Haberler",

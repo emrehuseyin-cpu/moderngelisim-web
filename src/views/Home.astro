@@ -68,23 +68,24 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
 ---
 <Base lang={lang} page="home">
   <header class="hero">
-    <p class="eyebrow">{k('eyebrow')}</p>
-    <h1>{k('h1a')} <span class="underline-accent">{k('h1b')}</span> {k('h1c')}</h1>
-    <p class="lead">{k('lead')}</p>
-    <div class="btns">
-      <a href={path('whatWeDo', lang)} class="btn btn-navy">{k('btn1')}</a>
-      <a href={path('partnerships', lang)} class="btn btn-outline">{k('btn2')}</a>
+    <div class="hero-txt">
+      <p class="eyebrow">{k('eyebrow')}</p>
+      <h1>{k('h1a')} <span class="underline-accent">{k('h1b')}</span> {k('h1c')}</h1>
+      <p class="lead">{k('lead')}</p>
+      <div class="btns">
+        <a href={path('whatWeDo', lang)} class="btn btn-navy">{k('btn1')}</a>
+        <a href={path('partnerships', lang)} class="btn btn-outline">{k('btn2')}</a>
+      </div>
+    </div>
+    <div class="panorama-wrap">
+      <div class="panorama"><EskisehirPanorama label={k('svgLabel')} /></div>
+      <div class="seal" aria-hidden="true"><div><span>{k('b1')}</span><span>{k('b2')}</span><span class="city">Eskişehir</span></div></div>
     </div>
   </header>
 
-  <section class="panorama-wrap">
-    <div class="panorama"><EskisehirPanorama label={k('svgLabel')} /></div>
-    <div class="seal" aria-hidden="true"><div><span>{k('b1')}</span><span>{k('b2')}</span><span class="city">Eskişehir</span></div></div>
-  </section>
-
   <BigCarousel lang={lang} id="projeler" eyebrow={k('projEy')} title={k('projH')} link={{ href: path('projects', lang), label: k('projLink') }} items={projectSlides} />
 
-  {callSlides.length > 0 && <BigCarousel lang={lang} id="cagrilar" band="cream" eyebrow={k('cEy')} title={k('cH')} link={{ href: path('opportunities', lang), label: k('cLink') }} items={callSlides} />}
+  <BigCarousel lang={lang} id="cagrilar" band="cream" eyebrow={k('cEy')} title={k('cH')} link={{ href: path('opportunities', lang), label: k('cLink') }} items={callSlides} empty={k('cEmpty')} />
 
   {newsSlidesData.length > 0 && <BigCarousel lang={lang} id="duyurular" eyebrow={k('nEy')} title={k('nH')} link={{ href: path('news', lang), label: k('nLink') }} items={newsSlidesData} />}
 
@@ -125,15 +126,16 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
 
 <style>
   .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
-  /* Hero */
-  .hero { max-width: var(--container); margin: 0 auto; padding: 64px var(--pad-x) 0; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
-  .hero .eyebrow { font-size: 22px; }
-  .hero h1 { max-width: 1000px; font-size: var(--fs-h1-hero); font-weight: 900; line-height: 1; }
-  .hero .lead { max-width: 660px; }
-  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .panorama-wrap { max-width: var(--container); margin: 0 auto; padding: 48px var(--pad-x) 0; position: relative; }
-  .panorama { border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow-hero); }
-  .seal { position: absolute; left: 4px; top: 18px; width: 128px; height: 128px; border-radius: 50%; background: var(--c-mustard); color: var(--c-ink); display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-12deg); font-family: var(--font-heading); font-weight: 900; font-size: 14px; line-height: 1.15; letter-spacing: 0.06em; box-shadow: inset 0 0 0 5px var(--c-mustard), inset 0 0 0 7px var(--c-ink); }
+  /* Hero: solda metin, sağda Eskişehir panoraması (kısa, karuseller ilk ekrana yakın) */
+  .hero { max-width: var(--container); margin: 0 auto; padding: 48px var(--pad-x) 8px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
+  .hero-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .hero .eyebrow { font-size: 19px; }
+  .hero h1 { font-size: clamp(2.4rem, 1.6rem + 2.6vw, 3.75rem); font-weight: 900; line-height: 1.04; }
+  .hero .lead { max-width: 560px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .panorama-wrap { position: relative; }
+  .panorama { border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-hero); }
+  .seal { position: absolute; left: -18px; top: -22px; width: 104px; height: 104px; border-radius: 50%; background: var(--c-mustard); color: var(--c-ink); display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-12deg); font-family: var(--font-heading); font-weight: 900; font-size: 12px; line-height: 1.15; letter-spacing: 0.06em; box-shadow: inset 0 0 0 5px var(--c-mustard), inset 0 0 0 7px var(--c-ink); }
   .seal > div { display: flex; flex-direction: column; align-items: center; }
   .seal .city { font-family: var(--font-eyebrow); font-style: italic; font-weight: 400; letter-spacing: 0; }
   /* Etkinlikler */
@@ -155,11 +157,14 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
   .postcard li { font-size: 17px; font-weight: 600; border-bottom: 1px solid var(--c-rule); padding-bottom: 10px; }
   .more { font-size: 17px; }
 
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
+  }
   @media (max-width: 768px) {
-    .seal { width: 96px; height: 96px; font-size: 11px; top: 24px; left: 6px; }
+    .seal { width: 84px; height: 84px; font-size: 10px; top: -16px; left: -6px; }
     .panorama { border-radius: 20px; }
     .events, .partners { padding-block: 72px; }
     .postcard { padding: 22px; }
   }
-  @media (max-width: 480px) { .seal { width: 78px; height: 78px; font-size: 9px; top: 30px; } }
+  @media (max-width: 480px) { .seal { width: 72px; height: 72px; font-size: 9px; } }
 </style>

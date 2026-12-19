@@ -117,7 +117,8 @@
     "ctaH": "Volunteer with us or share your idea.",
     "ctaBtn": "Write to us",
     "scopeLocal": "In Eskişehir",
-    "scopeIntl": "International"
+    "scopeIntl": "International",
+    "cEmpty": "There are no open calls right now. Follow the Opportunities page or subscribe to our newsletter so you don’t miss new calls."
   },
   "hakkimizda": {
     "eyebrow": "About us",
@@ -490,7 +491,8 @@
     ],
     "ctaEy": "Any questions?",
     "ctaH": "Write to us and we will help.",
-    "ctaBtn": "Get in touch"
+    "ctaBtn": "Get in touch",
+    "empty": "There are no open calls right now. New calls are announced here and in our news."
   },
   "haberler": {
     "eyebrow": "News",

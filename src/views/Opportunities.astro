@@ -55,6 +55,7 @@ const prRot = ['-1deg', '0.8deg', '-0.6deg'];
         );
       })}
     </ul>
+    {calls.length === 0 && <p class="empty">{k('empty')}</p>}
   </section>
 
   <Journey lang={lang} page="firsatlar" />
@@ -121,6 +122,7 @@ const prRot = ['-1deg', '0.8deg', '-0.6deg'];
 
 <style>
   .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
+  .empty { padding: 36px; text-align: center; font-size: 17px; color: var(--c-ink-3); border: 1.5px dashed var(--c-dash); border-radius: 18px; background: var(--c-cream); }
   .calls { padding-bottom: 96px; display: flex; flex-direction: column; gap: 28px; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .filters button { padding: 9px 16px; border-radius: var(--r-pill); font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid var(--c-navy); background: transparent; color: var(--c-navy); }
