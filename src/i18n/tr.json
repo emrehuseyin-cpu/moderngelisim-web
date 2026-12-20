@@ -579,7 +579,9 @@
     "netProjects": "ortak proje",
     "netCountriesT": "Birlikte çalıştığımız ülkeler",
     "netOrgsT": "Ortak kuruluşlar",
-    "netProjN": "proje"
+    "netProjN": "proje",
+    "mapLabel": "Eskişehir’den ortak ülkelere uzanan ağımızın haritası",
+    "mapHint": "Bir noktanın üzerine gelin ya da dokunun: o ülkedeki ortak kuruluşlar görünür."
   },
   "iletisim": {
     "eyebrow": "İletişim",

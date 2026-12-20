@@ -579,7 +579,9 @@
     "netProjects": "joint projects",
     "netCountriesT": "Countries we work with",
     "netOrgsT": "Partner organisations",
-    "netProjN": "projects"
+    "netProjN": "projects",
+    "mapLabel": "Map of our network reaching from Eskişehir to partner countries",
+    "mapHint": "Hover or tap a dot to see the partner organisations in that country."
   },
   "iletisim": {
     "eyebrow": "Contact",

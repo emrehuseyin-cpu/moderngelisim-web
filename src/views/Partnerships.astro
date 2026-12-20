@@ -1,4 +1,5 @@
 ---
+import PartnerMap from '../components/PartnerMap.astro';
 import { network } from '../lib/network';
 import { isPlaceholder } from '../lib/placeholder';
 import Base from '../layouts/Base.astro';
@@ -69,6 +70,10 @@ const pcRot = ['-1deg', '0.8deg', '-0.6deg'];
       ))}
     </ul>
     {net.countries.length > 0 && (
+      <div class="map-wrap">
+        <PartnerMap lang={lang} countries={net.countries} orgs={net.orgs} label={k('mapLabel')} projLabel={k('netProjN')} />
+        <p class="map-hint">{k('mapHint')}</p>
+      </div>
       <div class="net">
         <ul class="net-stats">
           <li><strong>{net.countries.length}</strong><span>{k('netCountries')}</span></li>
@@ -92,6 +97,8 @@ const pcRot = ['-1deg', '0.8deg', '-0.6deg'];
   <CtaBox eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('contact', lang)} />
 </Base>
 <style>
+  .map-wrap { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .map-hint { font-family: var(--font-eyebrow); font-style: italic; font-size: 15px; color: var(--c-brown); text-align: center; }
   .net { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); gap: 36px; align-items: start; margin-top: 24px; padding-top: 36px; border-top: 1.5px dashed var(--c-dash); }
   .net-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 24px; }
   .net-stats li { display: flex; flex-direction: column; padding: 16px 20px; background: var(--c-navy); color: var(--c-on-navy); border-radius: var(--r-md); }

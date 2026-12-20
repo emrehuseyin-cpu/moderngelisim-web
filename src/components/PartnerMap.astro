@@ -1,0 +1,131 @@
+---
+// Uluslararası ortaklar haritası. Derleme sırasında SVG olarak çizilir (tarayıcıda kütüphane yüklenmez).
+// Eskişehir merkezde; ortak ülkeler proje sayısına göre renklenir, başkentlerinde kuruluş sayısını gösteren noktalar ve
+// Eskişehir'den uzanan kesik çizgiler var. Noktanın üzerine gelince ülkedeki kuruluşlar görünür.
+import { geoConicConformal, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-50m.json';
+import type { Lang } from '../i18n/routes';
+
+interface Props { lang: Lang; countries: [string, number][]; orgs: [string, string][]; label: string; projLabel: string; }
+const { lang, countries, orgs, label, projLabel } = Astro.props;
+
+// Ülke tablosu: kod → [Türkçe ad, İngilizce ad, haritadaki ad, boylam, enlem (başkent)]
+const C: Record<string, [string, string, string, number, number]> = {
+  AL: ['Arnavutluk', 'Albania', 'Albania', 19.82, 41.33], AM: ['Ermenistan', 'Armenia', 'Armenia', 44.51, 40.18],
+  AT: ['Avusturya', 'Austria', 'Austria', 16.37, 48.21], AZ: ['Azerbaycan', 'Azerbaijan', 'Azerbaijan', 49.87, 40.41],
+  BA: ['Bosna-Hersek', 'Bosnia and Herzegovina', 'Bosnia and Herz.', 18.41, 43.86], BE: ['Belçika', 'Belgium', 'Belgium', 4.35, 50.85],
+  BG: ['Bulgaristan', 'Bulgaria', 'Bulgaria', 23.32, 42.7], CY: ['Kıbrıs', 'Cyprus', 'Cyprus', 33.38, 35.17],
+  CZ: ['Çekya', 'Czechia', 'Czechia', 14.42, 50.08], DE: ['Almanya', 'Germany', 'Germany', 13.4, 52.52],
+  DK: ['Danimarka', 'Denmark', 'Denmark', 12.57, 55.68], EE: ['Estonya', 'Estonia', 'Estonia', 24.75, 59.44],
+  EL: ['Yunanistan', 'Greece', 'Greece', 23.73, 37.98], ES: ['İspanya', 'Spain', 'Spain', -3.7, 40.42],
+  FI: ['Finlandiya', 'Finland', 'Finland', 24.94, 60.17], FR: ['Fransa', 'France', 'France', 2.35, 48.86],
+  GE: ['Gürcistan', 'Georgia', 'Georgia', 44.79, 41.72], HR: ['Hırvatistan', 'Croatia', 'Croatia', 15.98, 45.81],
+  HU: ['Macaristan', 'Hungary', 'Hungary', 19.04, 47.5], IE: ['İrlanda', 'Ireland', 'Ireland', -6.26, 53.35],
+  IT: ['İtalya', 'Italy', 'Italy', 12.5, 41.9], JO: ['Ürdün', 'Jordan', 'Jordan', 35.93, 31.95],
+  LT: ['Litvanya', 'Lithuania', 'Lithuania', 25.28, 54.69], LV: ['Letonya', 'Latvia', 'Latvia', 24.11, 56.95],
+  MA: ['Fas', 'Morocco', 'Morocco', -6.84, 34.02], MD: ['Moldova', 'Moldova', 'Moldova', 28.86, 47.01],
+  MK: ['Kuzey Makedonya', 'North Macedonia', 'Macedonia', 21.43, 42.0], MT: ['Malta', 'Malta', 'Malta', 14.51, 35.9],
+  NL: ['Hollanda', 'Netherlands', 'Netherlands', 4.9, 52.37], NO: ['Norveç', 'Norway', 'Norway', 10.75, 59.91],
+  PL: ['Polonya', 'Poland', 'Poland', 21.01, 52.23], PT: ['Portekiz', 'Portugal', 'Portugal', -9.14, 38.72],
+  RO: ['Romanya', 'Romania', 'Romania', 26.1, 44.43], RS: ['Sırbistan', 'Serbia', 'Serbia', 20.46, 44.79],
+  RU: ['Rusya', 'Russia', 'Russia', 37.62, 55.76], SE: ['İsveç', 'Sweden', 'Sweden', 18.07, 59.33],
+  SI: ['Slovenya', 'Slovenia', 'Slovenia', 14.51, 46.06], TN: ['Tunus', 'Tunisia', 'Tunisia', 10.18, 36.81],
+  UA: ['Ukrayna', 'Ukraine', 'Ukraine', 30.52, 50.45], UK: ['Birleşik Krallık', 'United Kingdom', 'United Kingdom', -0.13, 51.51],
+  AW: ['Aruba', 'Aruba', 'Aruba', -70.03, 12.52], CW: ['Curaçao', 'Curaçao', 'Curaçao', -68.93, 12.11],
+  SX: ['Sint Maarten', 'Sint Maarten', 'Sint Maarten', -63.05, 18.03], TR: ['Türkiye', 'Türkiye', 'Turkey', 30.52, 39.78],
+};
+const li = lang === 'tr' ? 0 : 1;
+const byName = new Map(Object.entries(C).map(([code, row]) => [row[li], code]));
+const ESK: [number, number] = [30.52, 39.78];
+
+const W = 1000, H = 720;
+// Görünen alan: Atlantik kıyısından Kafkasya'ya, Kuzey Afrika'dan İskandinavya'ya
+const frame = { type: 'MultiPoint', coordinates: [[-11, 34], [-11, 62], [12, 70], [50, 62], [50, 30], [30, 29], [-8, 30]] } as any;
+const projection = geoConicConformal().parallels([35, 65]).rotate([-18, 0]).fitExtent([[10, 10], [W - 10, H - 10]], frame).clipExtent([[0, 0], [W, H]]);
+const path = geoPath(projection).digits(1);
+const all = (feature(world as any, (world as any).objects.countries) as any).features as any[];
+
+const data = countries.map(([name, n]) => ({ name, n, code: byName.get(name) })).filter((c) => c.code);
+const max = Math.max(1, ...data.map((d) => d.n));
+const fillFor = new Map(data.map((d) => [C[d.code!][2], d.n]));
+const orgsBy = new Map<string, string[]>();
+for (const [o, c] of orgs) { if (!orgsBy.has(c)) orgsBy.set(c, []); orgsBy.get(c)!.push(o); }
+
+// Haritada görünen ülkeler (karayip toprakları ayrıca listelenir)
+const shapes = all
+  .map((f) => ({ name: f.properties.name as string, d: path(f) }))
+  .filter((s) => s.d && s.d.length > 0);
+const pt = (lon: number, lat: number) => projection([lon, lat]) as [number, number] | null;
+const [ex, ey] = pt(...ESK)!;
+const inside = (p: [number, number] | null) => !!p && p[0] > 0 && p[0] < W && p[1] > 0 && p[1] < H;
+const dots = data
+  .map((d) => ({ ...d, p: pt(C[d.code!][3], C[d.code!][4]), orgs: orgsBy.get(d.name) ?? [] }))
+  .filter((d) => inside(d.p))
+  .sort((a, b) => a.n - b.n);
+const far = data.filter((d) => !inside(pt(C[d.code!][3], C[d.code!][4])));
+const arc = (x: number, y: number) => {
+  const mx = (ex + x) / 2, my = (ey + y) / 2, dx = x - ex, dy = y - ey;
+  const len = Math.hypot(dx, dy) || 1, bend = Math.min(90, len * 0.22);
+  return `M${ex.toFixed(1)},${ey.toFixed(1)} Q${(mx - (dy / len) * bend).toFixed(1)},${(my + (dx / len) * bend).toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
+};
+const r = (n: number) => 4 + Math.sqrt(n) * 1.7;
+const mix = (n: number) => Math.round(18 + Math.sqrt(n / max) * 72);
+---
+<figure class="pmap">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+    <rect width={W} height={H} class="sea" />
+    <g class="land">
+      {shapes.map((s) => {
+        const n = fillFor.get(s.name);
+        const cls = s.name === 'Turkey' ? 'home' : n ? 'partner' : '';
+        return <path d={s.d} class={cls} style={n ? `--m:${mix(n)}%` : undefined} />;
+      })}
+    </g>
+    <g class="arcs">{dots.map((d) => <path d={arc(d.p![0], d.p![1])} />)}</g>
+    <g class="dots">
+      {dots.map((d) => (
+        <g class="dot" tabindex="0">
+          <title>{`${d.name} · ${d.n} ${projLabel}${d.orgs.length ? ' · ' + d.orgs.join(', ') : ''}`}</title>
+          <circle cx={d.p![0]} cy={d.p![1]} r={r(d.n)} />
+          {d.n >= 10 && <text x={d.p![0]} y={d.p![1] - r(d.n) - 6}>{d.name}</text>}
+        </g>
+      ))}
+    </g>
+    <g class="esk" transform={`translate(${ex.toFixed(1)},${ey.toFixed(1)})`}>
+      <circle r="16" class="halo" />
+      <path d="M0,-11 L3.2,-3.4 11,-3.4 4.8,1.6 7,9.6 0,5 -7,9.6 -4.8,1.6 -11,-3.4 -3.2,-3.4Z" />
+      <text y="30">Eskişehir</text>
+    </g>
+  </svg>
+  {far.length > 0 && (
+    <figcaption class="far">
+      {far.map((d) => <span><i aria-hidden="true"></i>{d.name} · {d.n}</span>)}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .pmap { margin: 0; position: relative; border: 2px solid var(--c-navy); border-radius: var(--r-lg); overflow: hidden; background: var(--c-sky); box-shadow: var(--shadow-card); }
+  svg { display: block; width: 100%; height: auto; }
+  .sea { fill: #CFE0EE; }
+  .land path { fill: var(--c-cream); stroke: #B9C3D3; stroke-width: 0.6; }
+  .land path.partner { fill: color-mix(in srgb, var(--c-mustard) var(--m), var(--c-cream)); stroke: var(--c-navy); stroke-width: 0.7; }
+  .land path.home { fill: var(--c-sage); stroke: var(--c-navy); stroke-width: 1.2; }
+  .arcs path { fill: none; stroke: var(--c-navy); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: 0.45; }
+  .dot { cursor: pointer; outline: none; }
+  .dot circle { fill: var(--c-navy); stroke: var(--c-cream); stroke-width: 2; transition: fill .15s; }
+  .dot:hover circle, .dot:focus-visible circle { fill: #C0392B; }
+  .dot text, .esk text { font-family: var(--font-heading); font-weight: 800; font-size: 13px; fill: var(--c-navy); text-anchor: middle; paint-order: stroke; stroke: var(--c-cream); stroke-width: 3.5px; stroke-linejoin: round; }
+  .esk path { fill: var(--c-mustard); stroke: var(--c-navy); stroke-width: 1.6; }
+  .esk .halo { fill: var(--c-mustard); opacity: 0.3; }
+  .esk text { font-size: 15px; }
+  .far { position: absolute; left: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; max-width: 60%; }
+  .far span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--c-cream); border: 1.5px solid var(--c-navy); border-radius: var(--r-pill); font-size: 12px; font-weight: 700; color: var(--c-navy); }
+  .far i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-navy); }
+  @media (prefers-reduced-motion: no-preference) {
+    .arcs path { animation: flow 2.4s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -14; } }
+  }
+  @media (max-width: 640px) { .dot text { display: none; } .far { position: static; max-width: none; padding: 10px; background: var(--c-cream); } }
+</style>
