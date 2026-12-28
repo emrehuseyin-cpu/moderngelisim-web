@@ -53,3 +53,17 @@ Verileriniz işleme amacının gerektirdiği süre ve mevzuatta öngörülen sü
 KVKK'nın 11. maddesi uyarınca; verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, otomatik sistemlerle analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz.
 
 Başvurularınızı bilgi@moderngelisim.org.tr adresine ya da yukarıdaki posta adresine yazılı olarak iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak yanıtlanır.
+
+## 9. Başvuru nasıl yapılır?
+
+Başvurunuzda adınızı soyadınızı, T.C. kimlik numaranızı (yabancılar için uyruk ve pasaport numarası), tebligata esas adresinizi, varsa e-posta adresinizi ve talebinizi açıkça yazmanız gerekir. Başvurunuzu:
+
+- ıslak imzalı olarak elden ya da posta yoluyla dernek adresimize,
+- kayıtlı elektronik posta (KEP) adresinizden veya güvenli elektronik imzalı olarak bilgi@moderngelisim.org.tr adresine,
+- daha önce derneğimize bildirdiğiniz ve kayıtlarımızda bulunan e-posta adresinizden bilgi@moderngelisim.org.tr adresine
+
+iletebilirsiniz. E-posta konusuna “KVKK Bilgi Talebi” yazmanız başvurunuzun hızlı yanıtlanmasını sağlar. [BAŞVURU FORMU PDF'İ — DERNEK TARAFINDAN EKLENECEK]
+
+## 10. Çerezler
+
+Bu web sitesi reklam, profil oluşturma ya da ziyaretçi takibi amacıyla çerez kullanmaz ve analiz aracı çalıştırmaz. Formlarda yalnızca gönderdiğiniz bilgiler, talebinizi yanıtlamak için işlenir. İletişim sayfasındaki harita OpenStreetMap tarafından sağlanır; haritayı görüntülediğinizde tarayıcınız OpenStreetMap sunucularına bağlanır ve bu hizmet kendi gizlilik politikasına tabidir. İleride çerez kullanan bir hizmet eklenirse bu bölüm güncellenecek ve gerekli durumlarda onayınız alınacaktır.

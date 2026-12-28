@@ -53,3 +53,17 @@ We keep your data for as long as the purpose requires and the law prescribes, af
 Under Article 11 of the KVKK you have the right to learn whether your data is processed, to request information about it, to learn the purpose of processing, to know the third parties it is transferred to, to request correction, deletion or destruction, to request that these actions be notified to third parties, to object to results produced solely by automated analysis, and to claim compensation for damage caused by unlawful processing.
 
 Send your requests to bilgi@moderngelisim.org.tr or in writing to the postal address above. We reply free of charge within 30 days at the latest.
+
+## 9. How to apply
+
+Your request must include your full name, Turkish ID number (for foreign nationals: nationality and passport number), postal address for notifications, email address if any, and a clear statement of your request. You can send it:
+
+- signed in person or by post to our address,
+- from your registered electronic mail (KEP) address or with a secure electronic signature to bilgi@moderngelisim.org.tr,
+- from an email address you have previously given us and that is in our records, to bilgi@moderngelisim.org.tr.
+
+Writing “KVKK request” in the subject line helps us reply quickly. [APPLICATION FORM PDF — TO BE ADDED]
+
+## 10. Cookies
+
+This website does not use cookies for advertising, profiling or visitor tracking, and runs no analytics tools. Form data is processed only to answer your request. The map on the contact page is provided by OpenStreetMap; when you view it, your browser connects to OpenStreetMap servers and that service is subject to its own privacy policy. If we add a service that uses cookies in the future, this section will be updated and your consent will be requested where required.

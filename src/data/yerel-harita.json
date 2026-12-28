@@ -1,0 +1,25 @@
+{
+  "_aciklama": "Ana sayfadaki 'Eskişehir'de neredeyiz' haritası. Her ilçe için faaliyetleri ekleyin. alan: egitim | dayanisma | kultur | cevre. baglanti boş bırakılabilir (ör. /takvim/... ya da /projeler/...).",
+  "Tepebaşı": [
+    {
+      "baslik": "Dernek merkezi",
+      "baslikEn": "Our office",
+      "yer": "Cumhuriyet Mah. Sakarya-1 Cad. No:83",
+      "alan": "egitim",
+      "baglanti": "/iletisim/"
+    }
+  ],
+  "Odunpazarı": [],
+  "İnönü": [],
+  "Alpu": [],
+  "Beylikova": [],
+  "Çifteler": [],
+  "Günyüzü": [],
+  "Han": [],
+  "Mahmudiye": [],
+  "Mihalgazi": [],
+  "Mihalıççık": [],
+  "Sarıcakaya": [],
+  "Seyitgazi": [],
+  "Sivrihisar": []
+}

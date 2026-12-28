@@ -1,0 +1,125 @@
+---
+// Eskişehir ilçeleri: şematik harita (her ilçe bir rozet, konumlar yaklaşık). Faaliyetler src/data/yerel-harita.json'dan gelir.
+// Bir ilçeye tıklayınca yanındaki panelde oradaki faaliyetler listelenir.
+import { useT } from '../i18n';
+import type { Lang } from '../i18n/routes';
+import { AREA_BG, AREAS, areaIndex, type Area } from '../lib/areas';
+import raw from '../data/yerel-harita.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const k = (s: string) => t(`ana-sayfa.${s}`);
+const areaNames = t.raw<string[]>('ana-sayfa.areaNames');
+type Entry = { baslik: string; baslikEn?: string; yer?: string; alan?: string; baglanti?: string };
+const data = raw as unknown as Record<string, Entry[]>;
+// Şematik konumlar (kuzey yukarıda)
+const D: [string, number, number][] = [
+  ['Mihalgazi', 250, 62], ['Sarıcakaya', 336, 62],
+  ['İnönü', 128, 150], ['Tepebaşı', 228, 142], ['Alpu', 392, 150], ['Mihalıççık', 534, 118],
+  ['Odunpazarı', 272, 222], ['Beylikova', 474, 204],
+  ['Seyitgazi', 246, 308], ['Mahmudiye', 372, 276], ['Sivrihisar', 534, 292], ['Günyüzü', 626, 312],
+  ['Han', 226, 398], ['Çifteler', 404, 358],
+];
+const W = 700, H = 450, R = 40;
+const id = (n: string) => 'lm-' + n.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+const items = D.map(([name, x, y]) => {
+  const list = (data[name] ?? []).filter((e) => e.baslik);
+  const a = list.find((e) => AREAS.includes(e.alan as Area))?.alan as Area | undefined;
+  return { name, x, y, list, id: id(name), bg: a ? AREA_BG[a] : 'var(--c-cream)' };
+});
+const active = items.filter((i) => i.list.length);
+const title = (e: Entry) => (lang === 'en' && e.baslikEn) || e.baslik;
+// Porsuk Çayı: İnönü → Tepebaşı → Alpu → Beylikova yönünde
+const river = 'M70,170 C120,190 160,120 210,165 S300,200 350,170 S440,150 470,175 S560,240 640,230';
+---
+<div class="lm" data-lm>
+  <figure class="lm-map">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={k('lmLabel')}>
+      <path d={river} class="river" />
+      <text x="96" y="205" class="river-t">Porsuk</text>
+      {items.map((i) => (
+        <a href={`#${i.id}`} data-l={i.list.length ? i.id : undefined} class:list={['d', { on: i.list.length > 0 }]} aria-label={`${i.name}${i.list.length ? ' · ' + i.list.length : ''}`}>
+          <circle cx={i.x} cy={i.y} r={R} style={`fill:${i.bg}`} />
+          <text x={i.x} y={i.y + 4}>{i.name}</text>
+          {i.list.length > 0 && <g class="cnt"><circle cx={i.x + R * 0.72} cy={i.y - R * 0.72} r="12" /><text x={i.x + R * 0.72} y={i.y - R * 0.72 + 4}>{i.list.length}</text></g>}
+        </a>
+      ))}
+      <g class="compass" transform="translate(660,40)"><path d="M0,-16 L6,4 0,0 -6,4Z" /><text y="18">K</text></g>
+    </svg>
+    <figcaption>{k('lmNote')}</figcaption>
+  </figure>
+  <aside class="lm-panel" aria-live="polite">
+    <div data-lm-idle>
+      <p class="eyebrow">{k('lmEy')}</p>
+      <h3>{k('lmH')}</h3>
+      <p class="p">{active.length > 1 ? k('lmHint') : k('lmEmpty')}</p>
+      <ul class="legend">
+        {AREAS.map((a) => <li><span style={`background:${AREA_BG[a]}`}></span>{areaNames[areaIndex(a)]}</li>)}
+      </ul>
+    </div>
+    {active.map((i) => (
+      <section id={i.id} data-lm-p={i.id} hidden>
+        <header><div><p class="eyebrow">{k('lmEy')}</p><h3>{i.name}</h3></div><button type="button" class="x" data-lm-close aria-label={k('lmClose')}>×</button></header>
+        <ul class="acts">
+          {i.list.map((e) => {
+            const inner = <><span class="dot" style={`background:${e.alan && AREAS.includes(e.alan as Area) ? AREA_BG[e.alan as Area] : 'var(--c-paper)'}`}></span><span><strong>{title(e)}</strong>{e.yer && <span class="yer">{e.yer}</span>}</span></>;
+            const href = e.baglanti ?? '';
+            return <li>{href ? <a href={href}>{inner}</a> : <div>{inner}</div>}</li>;
+          })}
+        </ul>
+      </section>
+    ))}
+  </aside>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-lm]')) {
+    const idle = root.querySelector<HTMLElement>('[data-lm-idle]')!;
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-lm-p]')];
+    const select = (id: string | null) => {
+      panels.forEach((p) => (p.hidden = p.dataset.lmP !== id));
+      idle.hidden = !!id;
+      root.querySelectorAll('[data-l]').forEach((el) => el.classList.toggle('sel', el.getAttribute('data-l') === id));
+    };
+    root.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest('a.d');
+      if (a) { e.preventDefault(); const id = a.getAttribute('data-l'); if (id) select(id); return; }
+      if ((e.target as Element).closest('[data-lm-close]')) select(null);
+    });
+  }
+</script>
+<style>
+  .lm { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  .lm-map { margin: 0; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-lg); padding: 10px; display: flex; flex-direction: column; }
+  svg { display: block; width: 100%; height: auto; }
+  .river { fill: none; stroke: var(--c-sky); stroke-width: 14; stroke-linecap: round; opacity: .9; }
+  .river-t { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; fill: #4A7AA0; }
+  .d { cursor: default; }
+  .d circle { stroke: var(--c-dash); stroke-width: 2; stroke-dasharray: 4 4; transition: transform .15s; }
+  .d text { font-family: var(--font-heading); font-weight: 700; font-size: 12.5px; fill: var(--c-ink-3); text-anchor: middle; pointer-events: none; }
+  .d.on { cursor: pointer; }
+  .d.on circle { stroke: var(--c-navy); stroke-width: 2.5; stroke-dasharray: none; }
+  .d.on text { fill: var(--c-navy); font-weight: 800; }
+  .d.on:hover > circle, .d.sel > circle { stroke-width: 4; filter: drop-shadow(3px 3px 0 var(--c-navy)); }
+  .cnt circle { fill: var(--c-navy); stroke: var(--c-cream); stroke-width: 2; stroke-dasharray: none; }
+  .cnt text { fill: var(--c-on-navy) !important; font-size: 12px; font-weight: 900; }
+  .compass path { fill: var(--c-navy); }
+  .compass text { font-family: var(--font-heading); font-weight: 900; font-size: 11px; fill: var(--c-navy); text-anchor: middle; }
+  figcaption { font-family: var(--font-eyebrow); font-style: italic; font-size: 13px; color: var(--c-brown); padding: 0 10px 6px; }
+  .lm-panel { background: var(--c-paper); border: 2px solid var(--c-navy); border-radius: var(--r-lg); padding: 24px; box-shadow: 5px 5px 0 var(--c-navy); display: flex; flex-direction: column; }
+  .lm-panel [hidden] { display: none; }
+  .lm-panel h3 { font-size: 26px; font-weight: 900; margin: 2px 0 8px; }
+  .lm-panel .eyebrow { font-size: 15px; }
+  .p { color: var(--c-ink-2); font-size: 15px; }
+  .legend { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; }
+  .legend li { display: flex; align-items: center; gap: 10px; }
+  .legend span { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--c-navy); }
+  header { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .x { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--c-navy); background: transparent; font-size: 20px; line-height: 1; cursor: pointer; color: var(--c-navy); }
+  .acts { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .acts a, .acts div { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--c-cream); text-decoration: none; color: var(--c-ink); border: 1.5px solid var(--c-rule); }
+  .acts a:hover { border-color: var(--c-navy); background: var(--c-mustard-light); }
+  .acts .dot { flex-shrink: 0; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid var(--c-navy); }
+  .acts strong { display: block; font-family: var(--font-heading); color: var(--c-navy); font-size: 16px; line-height: 1.25; }
+  .yer { display: block; font-size: 13px; color: var(--c-ink-3); }
+  @media (max-width: 960px) { .lm { grid-template-columns: 1fr; } }
+</style>

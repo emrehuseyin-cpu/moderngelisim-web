@@ -1,0 +1,69 @@
+{
+  "_aciklama": "Şeffaflık sayfası (/seffaflik/). PDF'leri public/belgeler/ klasörüne koyun ve aşağıya '/belgeler/dosya-adi.pdf' olarak yazın. Boş bırakılan alanlar sitede 'yakında' olarak görünür. Ayrıntı: src/data/README.md",
+  "faaliyetRaporlari": [
+    {
+      "yil": 2025,
+      "dosya": ""
+    }
+  ],
+  "maliBilgiler": [
+    {
+      "yil": 2025,
+      "tur": "isletme",
+      "dosya": ""
+    }
+  ],
+  "tuzuk": {
+    "dosya": "",
+    "guncelleme": ""
+  },
+  "yonetimKurulu": [
+    {
+      "gorev": "baskan",
+      "ad": ""
+    },
+    {
+      "gorev": "baskanYardimcisi",
+      "ad": ""
+    },
+    {
+      "gorev": "sekreter",
+      "ad": ""
+    },
+    {
+      "gorev": "sayman",
+      "ad": ""
+    },
+    {
+      "gorev": "uye",
+      "ad": ""
+    }
+  ],
+  "denetimKurulu": [
+    {
+      "gorev": "uye",
+      "ad": ""
+    },
+    {
+      "gorev": "uye",
+      "ad": ""
+    },
+    {
+      "gorev": "uye",
+      "ad": ""
+    }
+  ],
+  "genelKurul": [
+    {
+      "tarih": "",
+      "baslik": "",
+      "dosya": ""
+    }
+  ],
+  "banka": {
+    "banka": "",
+    "sube": "",
+    "hesapSahibi": "Modern Gelişim Derneği",
+    "iban": ""
+  }
+}

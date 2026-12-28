@@ -7,13 +7,13 @@ const t = useT(lang);
 const menu = t.raw<string[]>('ortak.menu');
 const other: Lang = lang === 'tr' ? 'en' : 'tr';
 const otherHref = alternates[other] ?? path('home', other);
-const label = (k: RouteKey) => menu[navOrder.indexOf(k)];
+const label = (k: RouteKey) => (k === 'transparency' ? t('ortak.menuTransparency') : menu[navOrder.indexOf(k)]);
 const groups = t.raw<string[]>('ortak.menuGroups');
 const desc = t.raw<Record<string, string>>('ortak.menuDesc');
 // Üst menü: iki açılır grup + doğrudan bağlantılar
 type Item = { key: RouteKey } | { group: string; keys: RouteKey[] };
 const items: Item[] = [
-  { group: groups[0], keys: ['about', 'whatWeDo', 'partnerships'] },
+  { group: groups[0], keys: ['about', 'whatWeDo', 'partnerships', 'transparency'] },
   { key: 'projects' },
   { key: 'opportunities' },
   { group: groups[1], keys: ['calendar', 'news'] },

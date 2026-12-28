@@ -1,0 +1,178 @@
+---
+// Şeffaflık: faaliyet raporları, mali bilgiler, tüzük, kurullar, genel kurul, künye, bağış hesabı.
+// İçerik src/data/seffaflik.json dosyasından gelir (bkz. src/data/README.md).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Stamp from '../components/stamps/Transparency.astro';
+import { useT, formatDate } from '../i18n';
+import type { Lang } from '../i18n/routes';
+import data from '../data/seffaflik.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const k = (s: string) => t(`seffaflik.${s}`);
+const roles = t.raw<Record<string, string>>('seffaflik.roles');
+const y = (tpl: string, year: number) => tpl.replace('{y}', String(year));
+const reports = [...data.faaliyetRaporlari].sort((a, b) => b.yil - a.yil);
+const fins = [...data.maliBilgiler].sort((a, b) => b.yil - a.yil);
+const assembly = data.genelKurul.filter((g) => g.baslik || g.dosya || g.tarih);
+const board = data.yonetimKurulu, audit = data.denetimKurulu;
+const bank = data.banka;
+const date = (s: string) => { const d = new Date(s); return isNaN(d.getTime()) ? s : formatDate(d, lang); };
+const sections = [
+  ['raporlar', k('reportsH')], ['mali', k('finH')], ['tuzuk', k('statuteH')], ['kurullar', k('boardH')],
+  ['genel-kurul', k('assemblyH')], ['kunye', k('idH')], ...(bank.iban ? [['bagis', k('bankH')]] : []),
+] as [string, string][];
+const doc = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>';
+---
+<Base lang={lang} page="transparency" title={t('ortak.menuTransparency')} description={k('lead')}>
+  <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-sage)" tilt={-1.2}><Stamp /></PageHero>
+
+  <div class="wrap layout">
+    <nav class="toc" aria-label={k('toc')}>
+      <p class="eyebrow">{k('toc')}</p>
+      <ol>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+    </nav>
+
+    <div class="main">
+      <section id="raporlar" class="blk" aria-labelledby="raporlar-h">
+        <p class="eyebrow">{k('reportsEy')}</p><h2 class="h2" id="raporlar-h">{k('reportsH')}</h2>
+        <ul class="docs">
+          {reports.map((r) => (
+            <li>{r.dosya
+              ? <a class="doc" href={r.dosya} download><span class="ic"><Fragment set:html={doc} /></span><span class="dt"><strong>{y(k('reportT'), r.yil)}</strong><span>{k('pdf')} · {k('download')}</span></span><span class="yr">{r.yil}</span></a>
+              : <div class="doc soon"><span class="ic"><Fragment set:html={doc} /></span><span class="dt"><strong>{y(k('reportT'), r.yil)}</strong><span>{k('soon')}</span></span><span class="yr">{r.yil}</span></div>}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="mali" class="blk" aria-labelledby="mali-h">
+        <p class="eyebrow">{k('finEy')}</p><h2 class="h2" id="mali-h">{k('finH')}</h2>
+        <p class="p">{k('finP')}</p>
+        <ul class="docs">
+          {fins.map((f) => {
+            const title = y(k(f.tur === 'bilanco' ? 'finBilanco' : 'finIsletme'), f.yil);
+            return <li>{f.dosya
+              ? <a class="doc" href={f.dosya} download><span class="ic"><Fragment set:html={doc} /></span><span class="dt"><strong>{title}</strong><span>{k('pdf')} · {k('download')}</span></span><span class="yr">{f.yil}</span></a>
+              : <div class="doc soon"><span class="ic"><Fragment set:html={doc} /></span><span class="dt"><strong>{title}</strong><span>{k('soon')}</span></span><span class="yr">{f.yil}</span></div>}
+            </li>;
+          })}
+        </ul>
+      </section>
+
+      <section id="tuzuk" class="blk" aria-labelledby="tuzuk-h">
+        <p class="eyebrow">{k('statuteEy')}</p><h2 class="h2" id="tuzuk-h">{k('statuteH')}</h2>
+        <ul class="docs">
+          <li>{data.tuzuk.dosya
+            ? <a class="doc" href={data.tuzuk.dosya} download><span class="ic"><Fragment set:html={doc} /></span><span class="dt"><strong>{k('statuteT')}</strong><span>{data.tuzuk.guncelleme ? `${k('statuteUpd')}: ${date(data.tuzuk.guncelleme)}` : k('pdf')}</span></span></a>
+            : <div class="doc soon"><span class="ic"><Fragment set:html={doc} /></span><span class="dt"><strong>{k('statuteT')}</strong><span>{k('soon')}</span></span></div>}
+          </li>
+        </ul>
+      </section>
+
+      <section id="kurullar" class="blk" aria-labelledby="kurullar-h">
+        <p class="eyebrow">{k('boardEy')}</p><h2 class="h2" id="kurullar-h">{k('boardH')}</h2>
+        <div class="boards">
+          {[[k('boardT'), board], [k('auditT'), audit]].map(([title, list]) => (
+            <div class="board">
+              <h3>{title as string}</h3>
+              <ul>
+                {(list as { gorev: string; ad: string }[]).map((m) => <li><span class="role">{roles[m.gorev] ?? m.gorev}</span><span class:list={['nm', { soon: !m.ad }]}>{m.ad || k('soon')}</span></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="genel-kurul" class="blk" aria-labelledby="gk-h">
+        <p class="eyebrow">{k('assemblyEy')}</p><h2 class="h2" id="gk-h">{k('assemblyH')}</h2>
+        {assembly.length > 0 ? (
+          <ul class="docs">
+            {assembly.map((g) => {
+              const inner = <><span class="ic"><Fragment set:html={doc} /></span><span class="dt"><strong>{g.baslik}</strong><span>{g.tarih ? date(g.tarih) : ''}{g.dosya ? ` · ${k('pdf')}` : ''}</span></span></>;
+              return <li>{g.dosya ? <a class="doc" href={g.dosya} download>{inner}</a> : <div class="doc">{inner}</div>}</li>;
+            })}
+          </ul>
+        ) : <p class="empty">{k('empty')}</p>}
+      </section>
+
+      <section id="kunye" class="blk" aria-labelledby="kunye-h">
+        <p class="eyebrow">{k('idEy')}</p><h2 class="h2" id="kunye-h">{k('idH')}</h2>
+        <dl class="id">
+          <div><dt>{k('idName')}</dt><dd>Modern Gelişim Derneği</dd></div>
+          <div><dt>{k('idTax')}</dt><dd>6221814392</dd></div>
+          <div><dt>{k('idReg')}</dt><dd>26-019-023</dd></div>
+          <div><dt>{k('idOid')}</dt><dd>E10007875</dd></div>
+          <div class="wide"><dt>{k('idAddr')}</dt><dd>Cumhuriyet Mah. Sakarya-1 Cad. No:83 Kat:7, Tepebaşı / Eskişehir</dd></div>
+          <div class="wide"><dt>{k('idMail')}</dt><dd><a href="mailto:bilgi@moderngelisim.org.tr">bilgi@moderngelisim.org.tr</a></dd></div>
+        </dl>
+      </section>
+
+      {bank.iban && (
+        <section id="bagis" class="blk bank" aria-labelledby="bagis-h">
+          <p class="eyebrow">{k('bankEy')}</p><h2 class="h2" id="bagis-h">{k('bankH')}</h2>
+          <p class="p">{k('bankP')}</p>
+          <dl class="id">
+            {bank.banka && <div><dt>{k('bankName')}</dt><dd>{bank.banka}</dd></div>}
+            {bank.sube && <div><dt>{k('bankBranch')}</dt><dd>{bank.sube}</dd></div>}
+            <div><dt>{k('bankHolder')}</dt><dd>{bank.hesapSahibi}</dd></div>
+            <div class="wide"><dt>IBAN</dt><dd class="iban"><code>{bank.iban}</code><button type="button" data-copy={bank.iban.replace(/\s/g, '')} data-done={k('copied')}>{k('copy')}</button></dd></div>
+          </dl>
+        </section>
+      )}
+    </div>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy!); const o = b.textContent; b.textContent = b.dataset.done!; setTimeout(() => (b.textContent = o), 1600); } catch {}
+  }));
+</script>
+
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; align-items: start; padding-bottom: var(--section-y); }
+  .toc { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); }
+  .toc .eyebrow { font-size: 16px; }
+  .toc ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; }
+  .toc a { text-decoration: none; }
+  .toc a:hover { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; }
+  .main { display: flex; flex-direction: column; }
+  .blk { display: flex; flex-direction: column; gap: 10px; padding-block: 40px; border-top: 1.5px dashed var(--c-dash); scroll-margin-top: 16px; }
+  .blk:first-child { border-top: 0; padding-top: 0; }
+  .blk .h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); margin-bottom: 8px; }
+  .p { color: var(--c-ink-2); max-width: 62ch; margin-bottom: 6px; }
+  .docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .doc { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: 14px; text-decoration: none; color: var(--c-ink); box-shadow: 3px 3px 0 var(--c-navy); transition: transform .15s, box-shadow .15s; }
+  a.doc:hover { color: var(--c-ink); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--c-navy); background: var(--c-mustard-light); }
+  .doc.soon { border-style: dashed; box-shadow: none; background: transparent; color: var(--c-ink-3); }
+  .ic { flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px; background: var(--c-sage); color: var(--c-navy); display: flex; align-items: center; justify-content: center; }
+  .soon .ic { background: var(--c-paper); }
+  .dt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .dt strong { font-family: var(--font-heading); font-weight: 800; font-size: 16px; color: var(--c-navy); line-height: 1.25; }
+  .dt span { font-size: 13px; color: var(--c-ink-3); }
+  .soon .dt span { font-family: var(--font-eyebrow); font-style: italic; color: var(--c-brown); }
+  .yr { font-family: var(--font-heading); font-weight: 900; font-size: 13px; padding: 3px 10px; border-radius: var(--r-pill); background: var(--c-navy); color: var(--c-on-navy); }
+  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .board { padding: 20px 22px; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); }
+  .board h3 { font-size: 19px; font-weight: 800; margin-bottom: 10px; }
+  .board ul { list-style: none; margin: 0; padding: 0; }
+  .board li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--c-rule); font-size: 15px; }
+  .role { color: var(--c-ink-3); }
+  .nm { font-weight: 700; color: var(--c-navy); text-align: right; }
+  .nm.soon { font-family: var(--font-eyebrow); font-style: italic; font-weight: 400; color: var(--c-brown); }
+  .empty { padding: 22px; border: 1.5px dashed var(--c-dash); border-radius: 14px; font-family: var(--font-eyebrow); font-style: italic; color: var(--c-brown); }
+  .id { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); overflow: hidden; }
+  .id > div { padding: 14px 18px; border-bottom: 1px solid var(--c-rule); border-right: 1px solid var(--c-rule); }
+  .id > div.wide { grid-column: 1 / -1; border-right: 0; }
+  .id > div:last-child { border-bottom: 0; }
+  .id dt { font-family: var(--font-eyebrow); font-style: italic; font-size: 14px; color: var(--c-brown); }
+  .id dd { margin: 2px 0 0; font-weight: 700; color: var(--c-navy); }
+  .iban { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .iban code { font-size: 17px; letter-spacing: 0.04em; }
+  .iban button { padding: 6px 14px; border-radius: var(--r-pill); border: 2px solid var(--c-navy); background: var(--c-mustard); font-weight: 700; cursor: pointer; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 24px; } .toc { position: static; } }
+  @media (max-width: 560px) { .id { grid-template-columns: 1fr; } .id > div { border-right: 0; } }
+</style>

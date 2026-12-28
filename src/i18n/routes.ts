@@ -13,6 +13,7 @@ export const routes = {
   news:         { tr: '/haberler/',      en: '/en/news/' },
   partnerships: { tr: '/is-birlikleri/', en: '/en/partnerships/' },
   contact:      { tr: '/iletisim/',      en: '/en/contact/' },
+  transparency: { tr: '/seffaflik/',     en: '/en/transparency/' },
   privacy:      { tr: '/kvkk/',          en: '/en/privacy-notice/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 export type RouteKey = keyof typeof routes;

@@ -20,6 +20,7 @@ const areaNames = t.raw<string[]>('ana-sayfa.areaNames');
     <strong>{d.title}</strong>
     <span class="meta">{formatTime(d.start, lang)} · {d.location}</span>
   </div>
+  <span class="join" aria-hidden="true">{t('ana-sayfa.join')} →</span>
 </a>
 <style>
   .ev { text-decoration: none; color: var(--c-ink); display: flex; align-items: stretch; border-radius: 16px; overflow: hidden; }
@@ -31,5 +32,8 @@ const areaNames = t.raw<string[]>('ana-sayfa.areaNames');
   .body { flex: 1; padding: 18px 22px; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
   .area { font-family: var(--font-eyebrow); font-style: italic; font-size: 15px; color: var(--c-brown); }
   strong { font-family: var(--font-heading); font-size: 20px; color: var(--c-navy); }
+  .join { align-self: center; flex-shrink: 0; margin-right: 18px; padding: 8px 16px; border-radius: var(--r-pill); background: var(--c-navy); color: var(--c-on-navy); font-weight: 800; font-size: 14px; transition: background .15s, color .15s; }
+  .ev:hover .join { background: var(--c-mustard); color: var(--c-ink); }
+  @media (max-width: 520px) { .join { display: none; } }
   .meta { font-size: 14px; color: var(--c-ink-3); }
 </style>

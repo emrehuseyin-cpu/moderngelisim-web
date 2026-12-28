@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Newsletter from '../components/Newsletter.astro';
+import DateBadge from '../components/DateBadge.astro';
 import Stamp from '../components/stamps/News.astro';
 import { useT, formatDate } from '../i18n';
 import { detailPath, type Lang } from '../i18n/routes';
@@ -27,6 +28,7 @@ const PER_PAGE = 9;
       <article class="featured">
         <div class="photo-slot fphoto" style="background:var(--c-peach)">
           {featured.data.image ? <img src={featured.data.image} alt={featured.data.imageAlt ?? ''} loading="lazy" decoding="async" /> : <span>{k('photo')}</span>}
+          <span class="dbadge"><DateBadge lang={lang} date={featured.data.date} bg="var(--c-cream)" /></span>
         </div>
         <div class="fbody">
           <div class="meta"><span class="chip" style={`background:${featured.data.type === 'announcement' ? 'var(--c-mustard)' : 'var(--c-sage)'}`}>{featured.data.type === 'news' ? cats[0] : cats[1]}</span><span>{formatDate(featured.data.date, lang)}</span></div>
@@ -50,9 +52,10 @@ const PER_PAGE = 9;
           <article class="card">
             <div class="photo-slot" style={`background:${photoBg[i % 4]}`}>
               {n.data.image ? <img src={n.data.image} alt={n.data.imageAlt ?? ''} loading="lazy" decoding="async" /> : <span>{k('photo')}</span>}
+              <span class="dbadge"><DateBadge lang={lang} date={n.data.date} size="sm" bg="var(--c-cream)" /></span>
             </div>
             <div class="cbody">
-              <div class="meta"><span class="chip" style={`background:${n.data.type === 'news' ? 'var(--c-sage)' : 'var(--c-lilac)'}`}>{n.data.type === 'news' ? cats[0] : cats[1]}</span><span>{formatDate(n.data.date, lang)}</span></div>
+              <div class="meta"><span class="chip" style={`background:${n.data.type === 'news' ? 'var(--c-sage)' : 'var(--c-mustard)'}`}>{n.data.type === 'news' ? cats[0] : cats[1]}</span><span>{formatDate(n.data.date, lang)}</span></div>
               <h3><a href={detailPath('news', n.slug, lang)}>{n.data.title}</a></h3>
               <p>{n.data.summary}</p>
             </div>
@@ -107,6 +110,7 @@ const PER_PAGE = 9;
 </script>
 
 <style>
+  .dbadge { position: absolute; left: 14px; top: 14px; z-index: 1; }
   .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
   .feat-sec { padding-bottom: 64px; }
   .featured { display: flex; flex-wrap: wrap; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-lg); overflow: hidden; }

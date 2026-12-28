@@ -1,0 +1,104 @@
+---
+// Ana sayfa: en son haber büyük, yanında tarihli duyuru/haber listesi ve bülten kutusu.
+import DateBadge from './DateBadge.astro';
+import { useT, formatDate } from '../i18n';
+import { path, detailPath, type Lang } from '../i18n/routes';
+interface Props { lang: Lang; items: any[]; }
+const { lang, items } = Astro.props;
+const t = useT(lang);
+const k = (s: string) => t(`ana-sayfa.${s}`);
+const cats = t.raw<string[]>('haberler.cats');
+const [lead, ...rest] = items;
+const list = rest.slice(0, 4);
+const chip = (n: any) => n.data.type === 'announcement' ? ['var(--c-mustard)', cats[1]] : ['var(--c-sage)', cats[0]];
+const cam = '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+---
+<section class="nb wrap" id="duyurular" aria-labelledby="nb-h">
+  <div class="section-head">
+    <div><p class="eyebrow">{k('nEy')}</p><h2 class="h2" id="nb-h">{k('nH')}</h2></div>
+    <a href={path('news', lang)} class="link-more">{k('nLink')}</a>
+  </div>
+  <div class="nb-grid">
+    {lead && (
+      <a class="lead-card" href={detailPath('news', lead.slug, lang)}>
+        <div class="ph">
+          {lead.data.image ? <img src={lead.data.image} alt={lead.data.imageAlt ?? ''} loading="eager" decoding="async" /> : <span class="slot"><Fragment set:html={cam} /><span>{k('photo')}</span></span>}
+          <span class="badge"><DateBadge lang={lang} date={lead.data.date} bg="var(--c-cream)" /></span>
+        </div>
+        <div class="lb">
+          <span class="chip" style={`background:${chip(lead)[0]}`}>{chip(lead)[1]}</span>
+          <h3>{lead.data.title}</h3>
+          <p>{lead.data.summary}</p>
+          <span class="go">{t('ui.readMore')} →</span>
+        </div>
+      </a>
+    )}
+    <div class="side">
+      {list.length > 0 && (
+        <div class="list">
+          <h3 class="list-h">{k('newsListT')}</h3>
+          <ul>
+            {list.map((n) => (
+              <li><a href={detailPath('news', n.slug, lang)}>
+                <DateBadge lang={lang} date={n.data.date} size="sm" bg={chip(n)[0]} />
+                <span class="lt"><span class="lc">{chip(n)[1]}</span><strong>{n.data.title}</strong></span>
+              </a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <a class="nl-card" href={path('news', lang) + '#bulten'}>
+        <span class="bell" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
+        <span><strong>{k('nlCardT')}</strong><span>{k('nlCardP')}</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="cal-card" href={path('calendar', lang)}>
+        <span><strong>{k('calCardT')}</strong><span>{k('calCardP')}</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
+  .nb { padding-block: 56px 32px; display: flex; flex-direction: column; gap: 26px; }
+  .nb-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+  .lead-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); text-decoration: none; color: var(--c-ink); background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-lg); overflow: hidden; box-shadow: 6px 6px 0 var(--c-navy); transition: transform .15s, box-shadow .15s; }
+  .lead-card:hover { color: var(--c-ink); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--c-navy); }
+  .ph { position: relative; min-height: 280px; background: var(--c-peach); border-right: 2px solid var(--c-navy); }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slot { position: absolute; inset: 14px; border: 2px dashed rgba(47, 73, 123, 0.4); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: rgba(47, 73, 123, 0.65); font-family: var(--font-eyebrow); font-style: italic; }
+  .badge { position: absolute; left: 18px; top: 18px; }
+  .lb { padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .lb .chip { align-self: flex-start; border: 1.5px solid var(--c-navy); }
+  .lb h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); font-weight: 900; line-height: 1.12; }
+  .lead-card:hover h3 { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 4px; text-underline-offset: 4px; }
+  .lb p { color: var(--c-ink-2); font-size: 15.5px; }
+  .go { margin-top: auto; font-weight: 800; color: var(--c-navy); }
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .list { padding: 18px 20px; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); }
+  .list-h { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+  .list ul { list-style: none; margin: 0; padding: 0; }
+  .list li + li { border-top: 1px dashed var(--c-dash); }
+  .list a { display: flex; gap: 14px; align-items: center; padding: 10px 0; text-decoration: none; color: var(--c-ink); }
+  .list a:hover strong { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; }
+  .lt { display: flex; flex-direction: column; gap: 2px; }
+  .lc { font-family: var(--font-eyebrow); font-style: italic; font-size: 13px; color: var(--c-brown); }
+  .lt strong { font-family: var(--font-heading); font-size: 16px; color: var(--c-navy); line-height: 1.25; }
+  .nl-card, .cal-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: var(--r-md); text-decoration: none; border: 2px solid var(--c-navy); transition: transform .15s; }
+  .nl-card:hover, .cal-card:hover { transform: translateX(3px); }
+  .nl-card { background: var(--c-navy); color: var(--c-on-navy); flex: 1; }
+  .nl-card:hover { color: var(--c-on-navy); }
+  .cal-card { background: var(--c-mustard-light); color: var(--c-ink); }
+  .cal-card:hover { color: var(--c-ink); }
+  .nl-card > span:nth-child(2), .cal-card > span:first-child { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .nl-card strong, .cal-card strong { font-family: var(--font-heading); font-weight: 900; font-size: 19px; }
+  .nl-card strong { color: var(--c-on-navy); }
+  .cal-card strong { color: var(--c-navy); }
+  .nl-card span span { font-size: 14px; color: var(--c-on-navy-2); }
+  .cal-card span span { font-size: 14px; color: var(--c-ink-2); }
+  .bell { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background: var(--c-mustard); color: var(--c-ink); display: flex; align-items: center; justify-content: center; }
+  .arrow { font-weight: 900; font-size: 20px; }
+  @media (max-width: 1080px) { .nb-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .lead-card { grid-template-columns: 1fr; } .ph { min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 2px solid var(--c-navy); } .nb { padding-top: 40px; } }
+</style>

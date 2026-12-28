@@ -1,0 +1,23 @@
+---
+// Gün / ay rozeti (haber ve duyuru kartlarında). Tarih metinse (ör. "[TARİH]") gösterilmez.
+import { useT, dateParts } from '../i18n';
+import type { Lang } from '../i18n/routes';
+interface Props { lang: Lang; date: Date | string; bg?: string; size?: 'sm' | 'md'; }
+const { lang, date, bg = 'var(--c-mustard)', size = 'md' } = Astro.props;
+const months = useT(lang).raw<string[]>('ana-sayfa.months');
+const p = date instanceof Date ? dateParts(date) : null;
+---
+{p && (
+  <time class:list={['db', size]} datetime={(date as Date).toISOString().slice(0, 10)} style={`--db:${bg}`}>
+    <span class="d">{p.d}</span><span class="m">{months[p.m]}</span><span class="y">{p.y}</span>
+  </time>
+)}
+<style>
+  .db { flex-shrink: 0; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 64px; padding: 8px 0 7px; background: var(--db); border: 2px solid var(--c-navy); border-radius: 12px; color: var(--c-navy); line-height: 1; box-shadow: 2px 2px 0 var(--c-navy); }
+  .d { font-family: var(--font-heading); font-weight: 900; font-size: 26px; }
+  .m { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; margin-top: 3px; }
+  .y { font-size: 10px; font-weight: 600; opacity: .7; margin-top: 2px; }
+  .sm { width: 54px; padding: 6px 0 5px; }
+  .sm .d { font-size: 21px; }
+  .sm .y { display: none; }
+</style>

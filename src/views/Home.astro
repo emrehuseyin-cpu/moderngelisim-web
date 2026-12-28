@@ -7,6 +7,10 @@ import BigCarousel, { type Slide } from '../components/BigCarousel.astro';
 import EventRow from '../components/EventRow.astro';
 import Journey from '../components/Journey.astro';
 import CtaBox from '../components/CtaBox.astro';
+import NewsBlock from '../components/NewsBlock.astro';
+import LocalMap from '../components/LocalMap.astro';
+import localStatsRaw from '../data/yerel-rakamlar.json';
+import localPhotosRaw from '../data/yerel-fotograflar.json';
 import { useT, formatDate, formatShort } from '../i18n';
 import { AREA_BG, areaIndex } from '../lib/areas';
 import heroPhotos from '../data/hero-photos.json';
@@ -91,6 +95,14 @@ const newsSlidesData: Slide[] = newsSlides.map((n, i) => ({
   title: n.data.title,
   text: n.data.summary,
 }));
+// Son duyuru şeridi: en yeni duyuru, yoksa en yeni haber
+const latestAnn = news.find((n) => n.data.type === 'announcement') ?? news[0];
+// Yerel rakamlar (src/data/yerel-rakamlar.json): yalnızca doldurulanlar
+const lsLabels = t.raw<Record<string, string>>('ana-sayfa.localStats');
+const localStats = Object.entries(localStatsRaw).filter(([key, v]) => typeof v === 'number' && lsLabels[key]).map(([key, v]) => [Number(v).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB'), lsLabels[key]]);
+const localPhotos = (localPhotosRaw.fotograflar as { src: string; alt?: string; altEn?: string }[]).filter((f) => f.src).slice(0, 4);
+const photoSlots = Array.from({ length: 4 }, (_, i) => localPhotos[i]);
+const slotBg = ['var(--c-sage)', 'var(--c-peach)', 'var(--c-lilac)', 'var(--c-mustard-light)'];
 const partners = (await byLang('partners', lang)).filter((p) => p.data.scope === 'local' && p.data.showOnHome && !p.data.name.includes('[')).sort(byOrder);
 
 ---
@@ -102,7 +114,7 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
       <p class="lead">{k('lead')}</p>
       <div class="btns">
         <a href={path('whatWeDo', lang)} class="btn btn-navy">{k('btn1')}</a>
-        <a href={path('partnerships', lang)} class="btn btn-outline">{k('btn2')}</a>
+        <a href={path('contact', lang) + '#katil'} class="btn btn-outline">{k('btn2')}</a>
       </div>
     </div>
     <div class="panorama-wrap">
@@ -115,6 +127,19 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
       <div class="seal" aria-hidden="true"><div><span>{k('b1')}</span><span>{k('b2')}</span><span class="city">Eskişehir</span></div></div>
     </div>
   </header>
+
+  {latestAnn && (
+    <aside class="ann wrap" aria-label={k('annL')}>
+      <a class="ann-bar" href={detailPath('news', latestAnn.slug, lang)}>
+        <span class="ann-l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>{k('annL')}</span>
+        <span class="ann-d">{formatDate(latestAnn.data.date, lang)}</span>
+        <span class="ann-t">{latestAnn.data.title}</span>
+        <span class="ann-go" aria-hidden="true">→</span>
+      </a>
+    </aside>
+  )}
+
+  {news.length > 0 && <NewsBlock lang={lang} items={newsSlides} />}
 
   <section class="areas-sec wrap" aria-labelledby="areas-h">
     <div class="section-head">
@@ -149,19 +174,33 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
   </section>
   )}
 
-  <BigCarousel lang={lang} id="cagrilar" eyebrow={k('cEy')} title={k('cH')} link={{ href: path('opportunities', lang), label: k('cLink') }} items={callSlides} empty={k('cEmpty')} />
-
-  {newsSlidesData.length > 0 && <BigCarousel lang={lang} id="duyurular" band="cream" eyebrow={k('nEy')} title={k('nH')} link={{ href: path('news', lang), label: k('nLink') }} items={newsSlidesData} />}
 
 
-  <BigCarousel lang={lang} id="projeler" eyebrow={k('projEy')} title={k('projH')} link={{ href: path('projects', lang), label: k('projLink') }} items={projectSlides} />
 
 
-  <section class="band-cream local-band" aria-labelledby="part-h">
-    <div class="partners wrap">
+
+  <section class="band-cream local-band" aria-labelledby="local-h">
+    <div class="wrap local">
+      <div class="local-head">
+        <div><p class="eyebrow">{k('localEy')}</p><h2 class="h2" id="local-h">{k('localH')}</h2></div>
+        <p class="local-p">{k('localP')}</p>
+      </div>
+      {localStats.length > 0 && (
+        <ul class="lstats">{localStats.map(([n, l]) => <li><strong>{n}</strong><span>{l}</span></li>)}</ul>
+      )}
+      <LocalMap lang={lang} />
+      <ul class="lphotos" aria-label={k('photosL')}>
+        {photoSlots.map((ph, i) => (
+          <li class={`lp lp-${i + 1}`} style={`--bg:${slotBg[i]}`}>
+            {ph ? <img src={ph.src} alt={(lang === 'en' && ph.altEn) || ph.alt || ''} loading="lazy" decoding="async" /> : <span class="lp-slot">{k('photo')}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="partners wrap" id="part-h-wrap">
       <div class="part-txt">
         <p class="eyebrow">{k('partEy')}</p>
-        <h2 class="h2" id="part-h">{k('partH')}</h2>
+        <h3 class="h2 h2-sm" id="part-h">{k('partH')}</h3>
         <p class="part-p">{k('partP')}</p>
         <a href={path('partnerships', lang)} class="btn btn-mustard btn-part">{k('partBtn')}</a>
       </div>
@@ -174,6 +213,10 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
       </div>
     </div>
   </section>
+
+  <BigCarousel lang={lang} id="cagrilar" eyebrow={k('cEy')} title={k('cH')} link={{ href: path('opportunities', lang), label: k('cLink') }} items={callSlides} empty={k('cEmpty')} />
+
+  <BigCarousel lang={lang} id="projeler" eyebrow={k('projEy')} title={k('projH')} link={{ href: path('projects', lang), label: k('projLink') }} items={projectSlides} />
 
   <Journey lang={lang} page="ana-sayfa" buttonHref={path('opportunities', lang)} />
   {orgList.length > 0 && (
@@ -212,8 +255,33 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
   .pol-1 { right: -14px; top: -28px; transform: rotate(4deg); }
   .pol-2 { left: 18%; bottom: -36px; transform: rotate(-3deg); }
   .pol-3 { right: 8%; bottom: -24px; transform: rotate(2deg); width: 28%; }
+  /* Son duyuru şeridi */
+  .ann { padding-top: 36px; }
+  .ann-bar { display: flex; align-items: center; gap: 16px; padding: 12px 16px 12px 12px; background: var(--c-mustard); border: 2px solid var(--c-navy); border-radius: var(--r-pill); text-decoration: none; color: var(--c-ink); box-shadow: 4px 4px 0 var(--c-navy); transition: transform .15s, box-shadow .15s; }
+  .ann-bar:hover { color: var(--c-ink); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--c-navy); }
+  .ann-l { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--c-navy); color: var(--c-on-navy); border-radius: var(--r-pill); font-weight: 800; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .ann-d { flex-shrink: 0; font-family: var(--font-eyebrow); font-style: italic; font-size: 15px; color: var(--c-ink); }
+  .ann-t { flex: 1; min-width: 0; font-family: var(--font-heading); font-weight: 800; font-size: 17px; color: var(--c-navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ann-go { font-weight: 900; font-size: 20px; color: var(--c-navy); }
+  @media (max-width: 640px) { .ann-bar { flex-wrap: wrap; border-radius: 18px; gap: 8px 12px; } .ann-t { flex-basis: 100%; white-space: normal; } .ann-go { display: none; } }
+  /* Eskişehir'de: yerel rakamlar, ilçe haritası, fotoğraflar */
+  .local { padding-top: 88px; display: flex; flex-direction: column; gap: 28px; }
+  .local-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px; }
+  .local-head > div { display: flex; flex-direction: column; gap: 8px; }
+  .local-p { max-width: 520px; font-size: 17px; color: var(--c-ink-2); }
+  .lstats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .lstats li { display: flex; flex-direction: column; padding: 16px 20px; background: var(--c-paper); border: 2px solid var(--c-navy); border-radius: var(--r-md); border-left-width: 8px; border-left-color: var(--c-mustard); }
+  .lstats strong { font-family: var(--font-heading); font-weight: 900; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.75rem); line-height: 1; color: var(--c-navy); }
+  .lstats span { font-family: var(--font-eyebrow); font-style: italic; font-size: 16px; color: var(--c-brown); margin-top: 4px; }
+  .lphotos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; grid-auto-rows: 210px; gap: 14px; padding-bottom: 14px; }
+  .lp { position: relative; background: var(--bg); border: 2px solid var(--c-navy); border-radius: var(--r-md); overflow: hidden; }
+  .lp-2, .lp-3 { transform: translateY(14px); }
+  .lp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lp-slot { position: absolute; inset: 10px; border: 2px dashed rgba(47, 73, 123, 0.4); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--font-eyebrow); font-style: italic; color: rgba(47, 73, 123, 0.7); }
+  .h2-sm { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); }
+  @media (max-width: 760px) { .lphotos { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; } .lp-2, .lp-3 { transform: none; } .local { padding-top: 64px; } }
   /* Çalışma alanları (yerel) */
-  .areas-sec { padding-block: 64px 24px; display: flex; flex-direction: column; gap: 28px; }
+  .areas-sec { padding-block: 48px 72px; display: flex; flex-direction: column; gap: 28px; }
   .areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .area { position: relative; height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 26px; background: var(--abg); border: 2px solid var(--c-navy); border-radius: var(--r-md); text-decoration: none; color: var(--c-ink); box-shadow: 4px 4px 0 var(--c-navy); transition: transform .15s, box-shadow .15s; }
   .area:hover { color: var(--c-ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--c-navy); }
@@ -224,7 +292,7 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
   .a-go { position: absolute; right: 18px; bottom: 14px; font-weight: 900; color: var(--c-navy); }
   .local-band .part-p { color: var(--c-ink-2); }
   /* Uluslararası ağ: rakamlar ve kayan ortaklar şeridi (Journey bandının devamı) */
-  .net-band { margin-top: -1px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 22px; }
+  .net-band { margin-top: -1px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 22px; }
   .net-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; padding-top: 8px; border-top: 1.5px dashed var(--c-on-navy-dash); padding-top: 40px; }
   .net-sub { display: block; color: var(--c-on-navy-2); font-size: 15px; margin-top: 4px; }
   .net-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }

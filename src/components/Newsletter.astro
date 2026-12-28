@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const nl = newsletterAction();
 ---
-<section class="nl-wrap">
+<section class="nl-wrap" id="bulten">
   <div class="nl on-navy">
     <div class="txt"><p class="eyebrow">{t('haberler.nlEy')}</p><h2 id="nl-h">{t('haberler.nlH')}</h2></div>
     <form action={nl.url} method="post" target={nl.ajax ? undefined : '_blank'} data-ajax-form={nl.ajax ? '' : undefined} aria-labelledby="nl-h"
