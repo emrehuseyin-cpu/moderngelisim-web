@@ -257,6 +257,7 @@
     "ctaBtn": "See partnerships"
   },
   "projeler": {
+    "more": "Show more projects",
     "eyebrow": "Projects",
     "h1": "Every project is a learning map.",
     "lead": "The work we do in Eskişehir and the projects we develop together with our partners. Choose a project to see its details, outputs and photos.",
@@ -581,7 +582,11 @@
     "netOrgsT": "Partner organisations",
     "netProjN": "projects",
     "mapLabel": "Map of our network reaching from Eskişehir to partner countries",
-    "mapHint": "Hover or tap a dot to see the partner organisations in that country."
+    "mapPanelEy": "Projects by country",
+    "mapPanelH": "Pick a country",
+    "mapInset": "Caribbean",
+    "mapClose": "Clear country selection",
+    "mapHint": "Click a country or a dot on the map: the projects we ran with that country are listed here, and each one links to its page."
   },
   "iletisim": {
     "eyebrow": "Contact",
@@ -635,7 +640,18 @@
       "PAGES",
       "CONTACT"
     ],
-    "kurumsal": "Tax no 6221814392 · Association reg. no 26-019-023 · OID E10007875"
+    "kurumsal": "Tax no 6221814392 · Association reg. no 26-019-023 · OID E10007875",
+    "menuGroups": [
+      "About us",
+      "News & events"
+    ],
+    "menuDesc": {
+      "about": "Who we are, our team and values",
+      "whatWeDo": "Our areas of work in Eskişehir",
+      "partnerships": "Local and international partners, partner map",
+      "calendar": "Upcoming events and workshops",
+      "news": "News, announcements and stories"
+    }
   },
   "ui": {
     "siteName": "Modern Gelişim Derneği",

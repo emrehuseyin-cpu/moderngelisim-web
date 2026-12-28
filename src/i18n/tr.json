@@ -257,6 +257,7 @@
     "ctaBtn": "İş birlikleri"
   },
   "projeler": {
+    "more": "Daha fazla proje göster",
     "eyebrow": "Projeler",
     "h1": "Her proje bir öğrenme haritası.",
     "lead": "Eskişehir’de yürüttüğümüz çalışmalar ve ortaklarımızla birlikte geliştirdiğimiz projeler. Bir proje seçin; künyesini, çıktılarını ve fotoğraflarını görün.",
@@ -581,7 +582,11 @@
     "netOrgsT": "Ortak kuruluşlar",
     "netProjN": "proje",
     "mapLabel": "Eskişehir’den ortak ülkelere uzanan ağımızın haritası",
-    "mapHint": "Bir noktanın üzerine gelin ya da dokunun: o ülkedeki ortak kuruluşlar görünür."
+    "mapPanelEy": "Ülkeye göre projeler",
+    "mapPanelH": "Bir ülke seçin",
+    "mapInset": "Karayipler",
+    "mapClose": "Ülke seçimini kapat",
+    "mapHint": "Haritada bir ülkeye ya da noktaya tıklayın: o ülkeyle yürüttüğümüz projeler burada listelenir, projeye tıklayarak detayına geçebilirsiniz."
   },
   "iletisim": {
     "eyebrow": "İletişim",
@@ -635,7 +640,18 @@
       "SAYFALAR",
       "İLETİŞİM"
     ],
-    "kurumsal": "Vergi no 6221814392 · Dernek kütük no 26-019-023 · OID E10007875"
+    "kurumsal": "Vergi no 6221814392 · Dernek kütük no 26-019-023 · OID E10007875",
+    "menuGroups": [
+      "Kurumsal",
+      "Gündem"
+    ],
+    "menuDesc": {
+      "about": "Kim olduğumuz, ekibimiz ve değerlerimiz",
+      "whatWeDo": "Eskişehir’deki çalışma alanlarımız",
+      "partnerships": "Yerel ve uluslararası ortaklarımız, ortak haritası",
+      "calendar": "Yaklaşan etkinlik ve atölyeler",
+      "news": "Haberler, duyurular ve hikâyeler"
+    }
   },
   "ui": {
     "siteName": "Modern Gelişim Derneği",

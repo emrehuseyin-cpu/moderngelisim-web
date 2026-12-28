@@ -77,8 +77,8 @@ const cam = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke=
     <p class="count" aria-live="polite"><strong data-count>{projects.length}</strong> {k('count')}</p>
 
     <ul class="grid">
-      {projects.map((p) => (
-        <li data-area={p.data.area ?? ''} data-text={haystack(p)}>
+      {projects.map((p, i) => (
+        <li data-area={p.data.area ?? ''} data-text={haystack(p)} hidden={i >= 9}>
           <a class="card" href={detailPath('projects', p.slug, lang)}>
             <div class="photo" style={`--ph:${p.data.area ? AREA_BG[p.data.area] : 'var(--c-cream)'}`}>
               {p.data.image
@@ -97,6 +97,9 @@ const cam = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke=
       ))}
     </ul>
     <p class="none" data-none hidden>{k('none')}</p>
+    <div class="more-wrap">
+      <button type="button" class="btn more" data-more hidden>{k('more')} <span class="more-n">(+<span data-left></span>)</span></button>
+    </div>
   </section>
 
   <section class="band-cream" aria-labelledby="how-h">
@@ -119,24 +122,36 @@ const cam = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke=
     const count = root.querySelector<HTMLElement>('[data-count]')!;
     const none = root.querySelector<HTMLElement>('[data-none]')!;
     const lang = document.documentElement.lang || 'tr';
-    let area = 'all';
+    const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+    const left = root.querySelector<HTMLElement>('[data-left]')!;
+    // Sayfa uzamasın: önce 9 proje, düğmeyle 9'ar 9'ar devamı
+    const PAGE = 9;
+    let area = 'all', limit = PAGE;
     const apply = () => {
       const q = search.value.trim().toLocaleLowerCase(lang);
       let n = 0;
       items.forEach((li) => {
-        const show = (area === 'all' || li.dataset.area === area) && (!q || li.dataset.text!.includes(q));
-        li.hidden = !show;
-        if (show) n++;
+        const match = (area === 'all' || li.dataset.area === area) && (!q || li.dataset.text!.includes(q));
+        if (match) n++;
+        li.hidden = !match || n > limit;
       });
       count.textContent = String(n);
       none.hidden = n > 0;
+      more.hidden = n <= limit;
+      left.textContent = String(Math.min(PAGE, n - limit));
     };
+    more.addEventListener('click', () => {
+      const first = items.filter((li) => !li.hidden).length;
+      limit += PAGE; apply();
+      items.filter((li) => !li.hidden)[first]?.querySelector('a')?.focus({ preventScroll: true });
+    });
     filters.forEach((b) => b.addEventListener('click', () => {
       filters.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      area = b.dataset.filter!;
+      area = b.dataset.filter!; limit = PAGE;
       apply();
     }));
-    search.addEventListener('input', apply);
+    search.addEventListener('input', () => { limit = PAGE; apply(); });
+    apply();
   }
 </script>
 
@@ -173,7 +188,7 @@ const cam = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke=
   .card { height: 100%; display: flex; flex-direction: column; text-decoration: none; color: var(--c-ink); background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-card); transition: transform .2s, box-shadow .2s; }
   .card:hover { color: var(--c-ink); transform: translateY(-3px); box-shadow: 0 22px 36px -24px rgba(47, 73, 123, 0.8); }
   .card:focus-visible { outline: 4px solid var(--c-mustard); outline-offset: 4px; }
-  .photo { position: relative; aspect-ratio: 16 / 9; background: var(--ph); border-bottom: 2px solid var(--c-navy); overflow: hidden; }
+  .photo { position: relative; aspect-ratio: 2 / 1; background: var(--ph); border-bottom: 2px solid var(--c-navy); overflow: hidden; }
   .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
   .card:hover .photo img { transform: scale(1.04); }
   .ph { position: absolute; inset: 12px; border: 2px dashed rgba(47, 73, 123, 0.4); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: rgba(47, 73, 123, 0.65); font-family: var(--font-eyebrow); font-style: italic; font-size: 15px; }
@@ -184,6 +199,10 @@ const cam = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke=
   .card:hover h2 { text-decoration: underline; text-decoration-color: var(--c-mustard); text-decoration-thickness: 3px; text-underline-offset: 3px; }
   .body p { font-size: 14px; line-height: 1.5; color: var(--c-ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .area { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-eyebrow); font-style: italic; font-size: 15px; color: var(--c-brown); }
+  .more-wrap { display: flex; justify-content: center; }
+  .more { background: var(--c-cream); color: var(--c-navy); border-color: var(--c-navy); box-shadow: 3px 3px 0 var(--c-navy); }
+  .more:hover { background: var(--c-mustard-light); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--c-navy); }
+  .more-n { font-weight: 600; opacity: .75; }
   .none { padding: 40px; text-align: center; font-size: 17px; color: var(--c-ink-3); border: 1.5px dashed var(--c-dash); border-radius: 18px; }
 
   .how { padding-block: 88px; display: flex; flex-direction: column; gap: 32px; }

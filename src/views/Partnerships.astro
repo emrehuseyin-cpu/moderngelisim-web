@@ -1,6 +1,6 @@
 ---
 import PartnerMap from '../components/PartnerMap.astro';
-import { network } from '../lib/network';
+import { network, countryId } from '../lib/network';
 import { isPlaceholder } from '../lib/placeholder';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
@@ -71,8 +71,7 @@ const pcRot = ['-1deg', '0.8deg', '-0.6deg'];
     </ul>
     {net.countries.length > 0 && (
       <div class="map-wrap">
-        <PartnerMap lang={lang} countries={net.countries} orgs={net.orgs} label={k('mapLabel')} projLabel={k('netProjN')} />
-        <p class="map-hint">{k('mapHint')}</p>
+        <PartnerMap lang={lang} countries={net.countries} orgs={net.orgs} projects={net.projectsBy} label={k('mapLabel')} projLabel={k('netProjN')} />
       </div>
       <div class="net">
         <ul class="net-stats">
@@ -83,7 +82,7 @@ const pcRot = ['-1deg', '0.8deg', '-0.6deg'];
         <div class="net-body">
           <h3 class="net-h">{k('netCountriesT')}</h3>
           <ul class="countries">
-            {net.countries.map(([c, n]) => <li style={`--w:${Math.min(1, n / net.countries[0][1])}`}><span class="cn">{c}</span><span class="cc">{n}</span></li>)}
+            {net.countries.map(([c, n]) => <li style={`--w:${Math.min(1, n / net.countries[0][1])}`}><a href={`#${countryId(c)}`}><span class="cn">{c}</span><span class="cc">{n}</span></a></li>)}
           </ul>
           <h3 class="net-h">{k('netOrgsT')}</h3>
           <ul class="orgs">
@@ -109,6 +108,8 @@ const pcRot = ['-1deg', '0.8deg', '-0.6deg'];
   .net-body { display: flex; flex-direction: column; gap: 16px; }
   .net-h { font-size: 20px; font-weight: 800; }
   .countries { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .countries li a { text-decoration: none; color: var(--c-ink); display: inline-flex; align-items: center; gap: 8px; }
+  .countries li:hover { background: var(--c-mustard-light); }
   .countries li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border: 1.5px solid var(--c-navy); border-radius: var(--r-pill); background: color-mix(in srgb, var(--c-mustard-light) calc(var(--w) * 100%), var(--c-cream)); font-size: 14px; font-weight: 600; }
   .cc { min-width: 26px; padding: 2px 7px; border-radius: var(--r-pill); background: var(--c-navy); color: var(--c-on-navy); font-size: 12px; font-weight: 800; text-align: center; }
   .orgs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }

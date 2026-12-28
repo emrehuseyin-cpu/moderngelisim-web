@@ -2,13 +2,18 @@
 // Uluslararası ortaklar haritası. Derleme sırasında SVG olarak çizilir (tarayıcıda kütüphane yüklenmez).
 // Eskişehir merkezde; ortak ülkeler proje sayısına göre renklenir, başkentlerinde kuruluş sayısını gösteren noktalar ve
 // Eskişehir'den uzanan kesik çizgiler var. Noktanın üzerine gelince ülkedeki kuruluşlar görünür.
-import { geoConicConformal, geoPath } from 'd3-geo';
+import { geoConicConformal, geoMercator, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-50m.json';
 import type { Lang } from '../i18n/routes';
+import { useT } from '../i18n';
+import { countryId } from '../lib/network';
 
-interface Props { lang: Lang; countries: [string, number][]; orgs: [string, string][]; label: string; projLabel: string; }
-const { lang, countries, orgs, label, projLabel } = Astro.props;
+interface Item { title: string; href: string; years: string }
+interface Props { lang: Lang; countries: [string, number][]; orgs: [string, string][]; projects: Record<string, Item[]>; label: string; projLabel: string; }
+const { lang, countries, orgs, projects, label, projLabel } = Astro.props;
+const t = useT(lang);
+const k = (s: string) => t(`is-birlikleri.${s}`);
 
 // Ülke tablosu: kod → [Türkçe ad, İngilizce ad, haritadaki ad, boylam, enlem (başkent)]
 const C: Record<string, [string, string, string, number, number]> = {
@@ -46,13 +51,12 @@ const projection = geoConicConformal().parallels([35, 65]).rotate([-18, 0]).fitE
 const path = geoPath(projection).digits(1);
 const all = (feature(world as any, (world as any).objects.countries) as any).features as any[];
 
-const data = countries.map(([name, n]) => ({ name, n, code: byName.get(name) })).filter((c) => c.code);
+const data = countries.map(([name, n]) => ({ name, n, code: byName.get(name), id: countryId(name) })).filter((c) => c.code);
 const max = Math.max(1, ...data.map((d) => d.n));
-const fillFor = new Map(data.map((d) => [C[d.code!][2], d.n]));
+const byAtlas = new Map(data.map((d) => [C[d.code!][2], d]));
 const orgsBy = new Map<string, string[]>();
 for (const [o, c] of orgs) { if (!orgsBy.has(c)) orgsBy.set(c, []); orgsBy.get(c)!.push(o); }
 
-// Haritada görünen ülkeler (karayip toprakları ayrıca listelenir)
 const shapes = all
   .map((f) => ({ name: f.properties.name as string, d: path(f) }))
   .filter((s) => s.d && s.d.length > 0);
@@ -63,7 +67,19 @@ const dots = data
   .map((d) => ({ ...d, p: pt(C[d.code!][3], C[d.code!][4]), orgs: orgsBy.get(d.name) ?? [] }))
   .filter((d) => inside(d.p))
   .sort((a, b) => a.n - b.n);
-const far = data.filter((d) => !inside(pt(C[d.code!][3], C[d.code!][4])));
+const farAll = data.filter((d) => !inside(pt(C[d.code!][3], C[d.code!][4])));
+
+// Ana haritaya sığmayan Karayip ortakları sağ üstte küçük bir haritada
+const IW = 250, IH = 170, IX = W - IW - 14, IY = 14;
+const insetCodes = new Set(['AW', 'CW', 'SX']);
+const insetData = farAll.filter((d) => insetCodes.has(d.code!));
+const far = farAll.filter((d) => !insetCodes.has(d.code!));
+const insetFrame = { type: 'MultiPoint', coordinates: [[-71.5, 10.6], [-61.8, 19.2]] } as any;
+const iproj = geoMercator().fitExtent([[IX + 10, IY + 30], [IX + IW - 10, IY + IH - 10]], insetFrame).clipExtent([[IX, IY + 22], [IX + IW, IY + IH]]);
+const ipath = geoPath(iproj).digits(1);
+const ishapes = insetData.length ? all.map((f) => ({ name: f.properties.name as string, d: ipath(f) })).filter((s) => s.d && s.d.length > 0) : [];
+const idots = insetData.map((d) => ({ ...d, p: iproj([C[d.code!][3], C[d.code!][4]]) as [number, number], orgs: orgsBy.get(d.name) ?? [] }));
+
 const arc = (x: number, y: number) => {
   const mx = (ex + x) / 2, my = (ey + y) / 2, dx = x - ex, dy = y - ey;
   const len = Math.hypot(dx, dy) || 1, bend = Math.min(90, len * 0.22);
@@ -71,61 +87,182 @@ const arc = (x: number, y: number) => {
 };
 const r = (n: number) => 4 + Math.sqrt(n) * 1.7;
 const mix = (n: number) => Math.round(18 + Math.sqrt(n / max) * 72);
+const tip = (d: { name: string; n: number; orgs: string[] }) => `${d.name} · ${d.n} ${projLabel}${d.orgs.length ? ' · ' + d.orgs.join(', ') : ''}`;
+const top = [...data].sort((a, b) => b.n - a.n).slice(0, 8);
 ---
-<figure class="pmap">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
-    <rect width={W} height={H} class="sea" />
-    <g class="land">
-      {shapes.map((s) => {
-        const n = fillFor.get(s.name);
-        const cls = s.name === 'Turkey' ? 'home' : n ? 'partner' : '';
-        return <path d={s.d} class={cls} style={n ? `--m:${mix(n)}%` : undefined} />;
-      })}
-    </g>
-    <g class="arcs">{dots.map((d) => <path d={arc(d.p![0], d.p![1])} />)}</g>
-    <g class="dots">
-      {dots.map((d) => (
-        <g class="dot" tabindex="0">
-          <title>{`${d.name} · ${d.n} ${projLabel}${d.orgs.length ? ' · ' + d.orgs.join(', ') : ''}`}</title>
-          <circle cx={d.p![0]} cy={d.p![1]} r={r(d.n)} />
-          {d.n >= 10 && <text x={d.p![0]} y={d.p![1] - r(d.n) - 6}>{d.name}</text>}
+<div class="pm" data-pm>
+  <figure class="pmap">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+      <rect width={W} height={H} class="sea" />
+      <g class="land">
+        {shapes.map((s) => {
+          const d = byAtlas.get(s.name);
+          const cls = s.name === 'Turkey' ? 'home' : d ? 'partner' : '';
+          return d ? <path d={s.d} class={cls} style={`--m:${mix(d.n)}%`} data-c={d.id}><title>{tip({ ...d, orgs: orgsBy.get(d.name) ?? [] })}</title></path> : <path d={s.d} class={cls} />;
+        })}
+      </g>
+      <g class="arcs">{dots.map((d) => <path d={arc(d.p![0], d.p![1])} data-arc={d.id} />)}</g>
+      <g class="dots">
+        {dots.map((d) => (
+          <a class="dot" href={`#${d.id}`} data-c={d.id}>
+            <title>{tip(d)}</title>
+            <circle cx={d.p![0]} cy={d.p![1]} r={r(d.n)} />
+            {d.n >= 10 && <text x={d.p![0]} y={d.p![1] - r(d.n) - 6}>{d.name}</text>}
+          </a>
+        ))}
+      </g>
+      <g class="esk" transform={`translate(${ex.toFixed(1)},${ey.toFixed(1)})`}>
+        <circle r="16" class="halo" />
+        <path d="M0,-11 L3.2,-3.4 11,-3.4 4.8,1.6 7,9.6 0,5 -7,9.6 -4.8,1.6 -11,-3.4 -3.2,-3.4Z" />
+        <text y="30">Eskişehir</text>
+      </g>
+      {idots.length > 0 && (
+        <g class="inset">
+          <rect x={IX} y={IY} width={IW} height={IH} rx="10" class="inset-bg" />
+          <g class="land">
+            {ishapes.map((s) => {
+              const d = byAtlas.get(s.name);
+              return d ? <path d={s.d} class="partner" style={`--m:${mix(d.n)}%`} data-c={d.id} /> : <path d={s.d} />;
+            })}
+          </g>
+          <rect x={IX} y={IY} width={IW} height="22" rx="10" class="inset-head" />
+          <rect x={IX} y={IY + 12} width={IW} height="10" class="inset-head" />
+          <text x={IX + 12} y={IY + 15.5} class="inset-t">{k('mapInset')}</text>
+          {idots.map((d) => (
+            <a class="dot" href={`#${d.id}`} data-c={d.id}>
+              <title>{tip(d)}</title>
+              <circle cx={d.p[0]} cy={d.p[1]} r={r(d.n)} />
+              {d.code === 'AW' ? <text class="small" style="text-anchor:end" x={d.p[0] - r(d.n) - 4} y={d.p[1] + 4}>{d.name}</text>
+                : d.code === 'CW' ? <text class="small" style="text-anchor:start" x={d.p[0] + r(d.n) + 4} y={d.p[1] + 4}>{d.name}</text>
+                : <text class="small" x={d.p[0]} y={d.p[1] + r(d.n) + 13}>{d.name}</text>}
+            </a>
+          ))}
+          <rect x={IX} y={IY} width={IW} height={IH} rx="10" class="inset-frame" />
         </g>
-      ))}
-    </g>
-    <g class="esk" transform={`translate(${ex.toFixed(1)},${ey.toFixed(1)})`}>
-      <circle r="16" class="halo" />
-      <path d="M0,-11 L3.2,-3.4 11,-3.4 4.8,1.6 7,9.6 0,5 -7,9.6 -4.8,1.6 -11,-3.4 -3.2,-3.4Z" />
-      <text y="30">Eskişehir</text>
-    </g>
-  </svg>
-  {far.length > 0 && (
-    <figcaption class="far">
-      {far.map((d) => <span><i aria-hidden="true"></i>{d.name} · {d.n}</span>)}
-    </figcaption>
-  )}
-</figure>
+      )}
+    </svg>
+    {far.length > 0 && (
+      <figcaption class="far">
+        {far.map((d) => <a href={`#${d.id}`} data-c={d.id}><i aria-hidden="true"></i>{d.name} · {d.n}</a>)}
+      </figcaption>
+    )}
+  </figure>
+
+  <aside class="panel" aria-live="polite">
+    <div class="idle" data-idle>
+      <p class="eyebrow">{k('mapPanelEy')}</p>
+      <h3>{k('mapPanelH')}</h3>
+      <p class="idle-p">{k('mapHint')}</p>
+      <ul class="top">
+        {top.map((d) => <li><a href={`#${d.id}`} data-c={d.id}>{d.name}<span>{d.n}</span></a></li>)}
+      </ul>
+    </div>
+    {data.map((d) => {
+      const list = projects[d.name] ?? [];
+      const os = orgsBy.get(d.name) ?? [];
+      return (
+        <section class="country" id={d.id} data-country={d.id} hidden>
+          <header>
+            <div><p class="eyebrow">{k('mapPanelEy')}</p><h3>{d.name}</h3></div>
+            <button type="button" class="close" data-close aria-label={k('mapClose')}>×</button>
+          </header>
+          <p class="n"><strong>{d.n}</strong> {projLabel}{os.length > 0 && <> · <strong>{os.length}</strong> {k('netOrgs')}</>}</p>
+          <ul class="plist">
+            {list.map((p) => <li><a href={p.href}><span class="y">{p.years}</span><span class="pt">{p.title}</span></a></li>)}
+          </ul>
+          {os.length > 0 && <p class="orgs-l"><span>{k('netOrgsT')}:</span> {os.join(' · ')}</p>}
+        </section>
+      );
+    })}
+  </aside>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pm]')) {
+    const idle = root.querySelector<HTMLElement>('[data-idle]')!;
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-country]')];
+    const select = (id: string | null, scroll = false) => {
+      panels.forEach((p) => (p.hidden = p.dataset.country !== id));
+      idle.hidden = !!id && panels.some((p) => p.dataset.country === id);
+      root.querySelectorAll('[data-c]').forEach((el) => el.classList.toggle('sel', el.getAttribute('data-c') === id));
+      root.querySelectorAll('[data-arc]').forEach((el) => el.classList.toggle('sel', el.getAttribute('data-arc') === id));
+      root.classList.toggle('has-sel', !!id);
+      if (scroll) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    // Haritadaki nokta ve ülkeler ile sayfadaki ülke etiketleri (href="#pm-...") aynı paneli açar
+    document.addEventListener('click', (e) => {
+      const el = (e.target as Element).closest('[data-c], a[href^="#pm-"]');
+      if (el) {
+        const id = el.getAttribute('data-c') ?? el.getAttribute('href')!.slice(1);
+        if (!panels.some((p) => p.dataset.country === id)) return;
+        e.preventDefault();
+        select(id, !root.contains(el));
+        history.replaceState(null, '', '#' + id);
+        return;
+      }
+      if ((e.target as Element).closest('[data-close]')) { select(null); history.replaceState(null, '', location.pathname); }
+    });
+    if (location.hash.startsWith('#pm-')) select(location.hash.slice(1), true);
+  }
+</script>
 
 <style>
-  .pmap { margin: 0; position: relative; border: 2px solid var(--c-navy); border-radius: var(--r-lg); overflow: hidden; background: var(--c-sky); box-shadow: var(--shadow-card); }
+  .pm { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: stretch; scroll-margin-top: 24px; }
+  .pmap { margin: 0; position: relative; border: 2px solid var(--c-navy); border-radius: var(--r-lg); overflow: hidden; background: var(--c-sky); box-shadow: var(--shadow-card); align-self: start; }
   svg { display: block; width: 100%; height: auto; }
   .sea { fill: #CFE0EE; }
   .land path { fill: var(--c-cream); stroke: #B9C3D3; stroke-width: 0.6; }
-  .land path.partner { fill: color-mix(in srgb, var(--c-mustard) var(--m), var(--c-cream)); stroke: var(--c-navy); stroke-width: 0.7; }
+  .land path.partner { fill: color-mix(in srgb, var(--c-mustard) var(--m), var(--c-cream)); stroke: var(--c-navy); stroke-width: 0.7; cursor: pointer; transition: fill .15s; }
+  .land path.partner:hover, .land path.partner.sel { fill: #F0C62A; }
+  .land path.partner.sel { stroke-width: 1.6; }
   .land path.home { fill: var(--c-sage); stroke: var(--c-navy); stroke-width: 1.2; }
-  .arcs path { fill: none; stroke: var(--c-navy); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: 0.45; }
+  .arcs path { fill: none; stroke: var(--c-navy); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: 0.45; transition: opacity .2s; }
+  .has-sel .arcs path { opacity: 0.12; }
+  .has-sel .arcs path.sel { opacity: 1; stroke-width: 2.2; stroke: #C0392B; }
   .dot { cursor: pointer; outline: none; }
   .dot circle { fill: var(--c-navy); stroke: var(--c-cream); stroke-width: 2; transition: fill .15s; }
-  .dot:hover circle, .dot:focus-visible circle { fill: #C0392B; }
-  .dot text, .esk text { font-family: var(--font-heading); font-weight: 800; font-size: 13px; fill: var(--c-navy); text-anchor: middle; paint-order: stroke; stroke: var(--c-cream); stroke-width: 3.5px; stroke-linejoin: round; }
+  .dot:hover circle, .dot:focus-visible circle, .dot.sel circle { fill: #C0392B; }
+  .dot text, .esk text, .inset-t { font-family: var(--font-heading); font-weight: 800; font-size: 13px; fill: var(--c-navy); text-anchor: middle; paint-order: stroke; stroke: var(--c-cream); stroke-width: 3.5px; stroke-linejoin: round; }
+  .dot text.small { font-size: 11px; }
   .esk path { fill: var(--c-mustard); stroke: var(--c-navy); stroke-width: 1.6; }
   .esk .halo { fill: var(--c-mustard); opacity: 0.3; }
   .esk text { font-size: 15px; }
+  .inset-bg { fill: #CFE0EE; }
+  .inset-head { fill: var(--c-navy); }
+  .inset-t { fill: var(--c-on-navy); stroke: none; text-anchor: start; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .inset-frame { fill: none; stroke: var(--c-navy); stroke-width: 2; }
+  .inset .land path { stroke-width: 0.5; }
   .far { position: absolute; left: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; max-width: 60%; }
-  .far span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--c-cream); border: 1.5px solid var(--c-navy); border-radius: var(--r-pill); font-size: 12px; font-weight: 700; color: var(--c-navy); }
+  .far a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--c-cream); border: 1.5px solid var(--c-navy); border-radius: var(--r-pill); font-size: 12px; font-weight: 700; color: var(--c-navy); text-decoration: none; }
   .far i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-navy); }
+
+  .panel { background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-lg); padding: 22px; box-shadow: 5px 5px 0 var(--c-navy); display: flex; flex-direction: column; contain: size; overflow: hidden; }
+  .panel h3 { font-size: 24px; font-weight: 900; line-height: 1.1; }
+  .panel .eyebrow { font-size: 15px; }
+  .idle { display: flex; flex-direction: column; gap: 10px; }
+  .idle-p { font-size: 15px; color: var(--c-ink-2); line-height: 1.5; }
+  .top { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .top a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 5px 5px 12px; border: 1.5px solid var(--c-navy); border-radius: var(--r-pill); font-size: 13px; font-weight: 700; text-decoration: none; color: var(--c-navy); background: var(--c-paper); }
+  .top a:hover { background: var(--c-mustard-light); }
+  .top span { min-width: 22px; padding: 1px 6px; border-radius: var(--r-pill); background: var(--c-navy); color: var(--c-on-navy); font-size: 11px; text-align: center; }
+  .country { display: flex; flex-direction: column; gap: 10px; min-height: 0; flex: 1; }
+  .country[hidden], .idle[hidden] { display: none; }
+  .country header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .close { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; border: 2px solid var(--c-navy); background: transparent; color: var(--c-navy); font-size: 20px; line-height: 1; cursor: pointer; }
+  .close:hover { background: var(--c-mustard-light); }
+  .n { font-size: 14px; color: var(--c-ink-3); padding-bottom: 10px; border-bottom: 1.5px dashed var(--c-dash); }
+  .n strong { color: var(--c-navy); font-family: var(--font-heading); }
+  .plist { list-style: none; margin: 0; padding: 0 4px 0 0; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; flex: 1; min-height: 0; }
+  .plist a { display: flex; gap: 10px; align-items: baseline; padding: 8px 8px; border-radius: 10px; text-decoration: none; color: var(--c-ink); }
+  .plist a:hover { background: var(--c-mustard-light); }
+  .y { flex-shrink: 0; font-family: var(--font-heading); font-weight: 800; font-size: 12px; color: var(--c-navy); background: var(--c-sky); padding: 2px 8px; border-radius: var(--r-pill); }
+  .pt { font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .orgs-l { font-size: 13px; color: var(--c-ink-3); line-height: 1.45; padding-top: 10px; border-top: 1.5px dashed var(--c-dash); }
+  .orgs-l span { font-family: var(--font-eyebrow); font-style: italic; color: var(--c-brown); }
   @media (prefers-reduced-motion: no-preference) {
     .arcs path { animation: flow 2.4s linear infinite; }
     @keyframes flow { to { stroke-dashoffset: -14; } }
   }
-  @media (max-width: 640px) { .dot text { display: none; } .far { position: static; max-width: none; padding: 10px; background: var(--c-cream); } }
+  @media (max-width: 1024px) { .pm { grid-template-columns: 1fr; } .panel { contain: none; max-height: 480px; } }
+  @media (max-width: 640px) { .dots .dot text { display: none; } .far { position: static; max-width: none; padding: 10px; background: var(--c-cream); } }
 </style>

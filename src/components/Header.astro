@@ -7,6 +7,19 @@ const t = useT(lang);
 const menu = t.raw<string[]>('ortak.menu');
 const other: Lang = lang === 'tr' ? 'en' : 'tr';
 const otherHref = alternates[other] ?? path('home', other);
+const label = (k: RouteKey) => menu[navOrder.indexOf(k)];
+const groups = t.raw<string[]>('ortak.menuGroups');
+const desc = t.raw<Record<string, string>>('ortak.menuDesc');
+// Üst menü: iki açılır grup + doğrudan bağlantılar
+type Item = { key: RouteKey } | { group: string; keys: RouteKey[] };
+const items: Item[] = [
+  { group: groups[0], keys: ['about', 'whatWeDo', 'partnerships'] },
+  { key: 'projects' },
+  { key: 'opportunities' },
+  { group: groups[1], keys: ['calendar', 'news'] },
+  { key: 'contact' },
+];
+const subIcon = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
 ---
 <header class="site-header">
   <nav class="bar" aria-label={t('ui.mainNav')}>
@@ -18,9 +31,24 @@ const otherHref = alternates[other] ?? path('home', other);
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
     </button>
     <div id="site-menu" class="menu">
-      <ul>
-        {navOrder.map((k, i) => (
-          <li><a href={path(k, lang)} aria-current={k === current ? 'page' : undefined}>{menu[i]}</a></li>
+      <ul class="nav">
+        {items.map((it, gi) => 'key' in it ? (
+          <li><a class="top" href={path(it.key, lang)} aria-current={it.key === current ? 'page' : undefined}>{label(it.key)}</a></li>
+        ) : (
+          <li class="has-sub" data-sub>
+            <button type="button" class:list={['top', 'sub-toggle', { active: current && it.keys.includes(current) }]} aria-expanded="false" aria-controls={`sub-${gi}`}>
+              {it.group}<Fragment set:html={subIcon} />
+            </button>
+            <div class="sub" id={`sub-${gi}`}>
+              <ul>
+                {it.keys.map((k) => (
+                  <li><a href={path(k, lang)} aria-current={k === current ? 'page' : undefined}>
+                    <strong>{label(k)}</strong><span>{desc[k]}</span>
+                  </a></li>
+                ))}
+              </ul>
+            </div>
+          </li>
         ))}
       </ul>
       <a class="lang" href={otherHref} hreflang={other} lang={other} aria-label={t('ui.switchLang')}>
@@ -42,9 +70,30 @@ const otherHref = alternates[other] ?? path('home', other);
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); }
+      if (e.key !== 'Escape') return;
+      const openSub = document.querySelector<HTMLElement>('[data-sub].open');
+      if (openSub) { closeSubs(); openSub.querySelector<HTMLElement>('.sub-toggle')?.focus(); return; }
+      if (menu.classList.contains('open')) { set(false); btn.focus(); }
     });
   }
+  // Açılır gruplar: tıklayınca açılır/kapanır, dışarı tıklayınca kapanır (masaüstünde üzerine gelince de açılır)
+  const subs = [...document.querySelectorAll<HTMLElement>('[data-sub]')];
+  const closeSubs = (except?: HTMLElement) => subs.forEach((s) => {
+    if (s === except) return;
+    s.classList.remove('open');
+    s.querySelector('.sub-toggle')?.setAttribute('aria-expanded', 'false');
+  });
+  subs.forEach((s) => {
+    const tg = s.querySelector<HTMLButtonElement>('.sub-toggle')!;
+    tg.addEventListener('click', () => {
+      const open = !s.classList.contains('open');
+      closeSubs(s);
+      s.classList.toggle('open', open);
+      tg.setAttribute('aria-expanded', String(open));
+    });
+    s.addEventListener('focusout', (e) => { if (!s.contains(e.relatedTarget as Node)) { s.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('[data-sub]')) closeSubs(); });
 </script>
 
 <style>
@@ -59,15 +108,27 @@ const otherHref = alternates[other] ?? path('home', other);
   .brand:hover { transform: rotate(-1.5deg); }
   .brand img { height: 58px; width: auto; }
   .menu { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15.5px; font-weight: 600; }
-  .menu ul { display: contents; list-style: none; }
-  .menu li { display: contents; }
-  /* Menü bağlantıları: soldan dolan hardal alt çizgi; bulunulan sayfada kalıcı */
-  .menu ul a { position: relative; text-decoration: none; color: var(--c-navy); padding: 6px 0; }
-  .menu ul a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; border-radius: 3px; background: var(--c-mustard); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
-  .menu ul a:hover { color: var(--c-navy); }
-  .menu ul a:hover::after { transform: scaleX(1); }
-  .menu ul a[aria-current='page'] { font-weight: 800; }
-  .menu ul a[aria-current='page']::after { transform: scaleX(1); height: 4px; }
+  .nav { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .nav > li { position: relative; }
+  /* Üst düzey bağlantı ve grup düğmeleri: soldan dolan hardal alt çizgi; bulunulan sayfada kalıcı */
+  .top { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--c-navy); text-decoration: none; cursor: pointer; border-radius: 10px; }
+  .top::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 3px; border-radius: 3px; background: var(--c-mustard); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+  .top:hover { color: var(--c-navy); }
+  .top:hover::after, .has-sub.open > .top::after { transform: scaleX(1); }
+  .top[aria-current='page'], .top.active { font-weight: 800; }
+  .top[aria-current='page']::after, .top.active::after { transform: scaleX(1); height: 4px; }
+  .sub-toggle :global(svg) { transition: transform .2s; }
+  .has-sub.open .sub-toggle :global(svg) { transform: rotate(180deg); }
+  .sub { position: absolute; z-index: 30; top: calc(100% + 6px); left: -8px; min-width: 300px; padding: 8px; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); box-shadow: 5px 5px 0 var(--c-navy); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .16s, transform .16s, visibility .16s; }
+  .sub::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+  .has-sub.open .sub { opacity: 1; visibility: visible; transform: none; }
+  @media (hover: hover) and (min-width: 961px) { .has-sub:hover .sub { opacity: 1; visibility: visible; transform: none; } .has-sub:hover > .top::after { transform: scaleX(1); } .has-sub:hover .sub-toggle :global(svg) { transform: rotate(180deg); } }
+  .sub ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .sub a { display: flex; flex-direction: column; gap: 1px; padding: 10px 14px; border-radius: 12px; text-decoration: none; color: var(--c-ink); border-left: 4px solid transparent; }
+  .sub a:hover { background: var(--c-mustard-light); color: var(--c-ink); }
+  .sub a[aria-current='page'] { border-left-color: var(--c-mustard); background: var(--c-paper); }
+  .sub strong { font-family: var(--font-heading); font-weight: 800; font-size: 16px; color: var(--c-navy); }
+  .sub span { font-size: 13px; font-weight: 400; color: var(--c-ink-3); line-height: 1.35; }
   .lang { margin-left: 4px; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: var(--r-pill); border: 1.5px solid var(--c-navy); font-size: 13px; font-weight: 700; text-decoration: none; color: var(--c-navy); }
   .lang span { padding: 5px 9px; border-radius: var(--r-pill); transition: background .15s; }
   .lang:hover span:not(.on) { background: var(--c-mustard-light); }
@@ -76,16 +137,19 @@ const otherHref = alternates[other] ?? path('home', other);
   .join:hover { background: #F0C62A; color: var(--c-ink); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--c-navy); }
   .menu-toggle { display: none; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid var(--c-navy); background: transparent; color: var(--c-navy); cursor: pointer; }
 
-  @media (max-width: 1240px) { .menu { gap: 16px; font-size: 15px; } }
-  @media (max-width: 1140px) {
+  @media (max-width: 1240px) { .menu { gap: 14px; font-size: 15px; } .nav { gap: 2px; } }
+  @media (max-width: 960px) {
     .menu-toggle { display: inline-flex; }
     .menu { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0 4px; font-size: 17px; }
     .menu.open { display: flex; }
-    .menu ul { display: block; margin: 0; padding: 0; }
-    .menu li { display: block; }
-    .menu ul a { display: block; padding: 12px 2px; border-top: 1.5px dashed var(--c-dash); }
-    .menu ul a::after { display: none; }
-    .menu ul a[aria-current='page'] { color: var(--c-navy); box-shadow: inset 4px 0 0 var(--c-mustard); padding-left: 12px; }
+    .nav { display: block; }
+    .nav > li { display: block; }
+    .top { display: flex; width: 100%; justify-content: space-between; padding: 14px 2px; border-top: 1.5px dashed var(--c-dash); border-radius: 0; text-align: left; }
+    .top::after { display: none; }
+    .top[aria-current='page'] { box-shadow: inset 4px 0 0 var(--c-mustard); padding-left: 12px; }
+    .sub { position: static; min-width: 0; padding: 0 0 10px 10px; border: 0; box-shadow: none; background: none; opacity: 1; visibility: visible; transform: none; display: none; }
+    .has-sub.open .sub { display: block; }
+    .sub a { padding: 10px 12px; }
     .brand img { height: 50px; }
     .menu .lang { align-self: flex-start; margin-top: 16px; }
     .menu .join { align-self: flex-start; margin-top: 12px; }
@@ -93,5 +157,5 @@ const otherHref = alternates[other] ?? path('home', other);
     .menu-toggle[aria-expanded='true'] .l2 { opacity: 0; }
     .menu-toggle[aria-expanded='true'] .l3 { transform: translate(0, -5px) rotate(-45deg); transform-origin: 12px 17px; }
   }
-  @media (prefers-reduced-motion: reduce) { .menu ul a::after, .brand, .join { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .top::after, .sub, .brand, .join { transition: none; } }
 </style>
