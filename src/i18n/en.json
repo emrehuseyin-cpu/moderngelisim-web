@@ -148,7 +148,26 @@
     "lmHint": "Click a coloured district: the workshops, meetups and events we run there are listed here.",
     "lmEmpty": "We are adding our activity locations to the map. For now our office is in Tepebaşı; our work in the districts will appear here soon.",
     "lmClose": "Clear district selection",
-    "join": "Join"
+    "join": "Join",
+    "cEmptyShort": "No open calls right now. Be the first to hear when new ones open.",
+    "cEmptyBtn": "Subscribe to the newsletter",
+    "joinEy": "How do I join?",
+    "joinH": "Join us in three steps.",
+    "joinBtn": "Volunteer",
+    "joinSteps": [
+      [
+        "Write to us",
+        "Use the contact form to tell us what interests you and how much time you can give."
+      ],
+      [
+        "Let's meet",
+        "We listen to you and your ideas at our office or in a short online meeting."
+      ],
+      [
+        "Create together",
+        "Volunteer in one of our workshops, events or projects."
+      ]
+    ]
   },
   "hakkimizda": {
     "eyebrow": "About us",
@@ -228,7 +247,14 @@
     ],
     "ctaEy": "Join us",
     "ctaH": "Volunteer with us or share your idea.",
-    "ctaBtn": "Write to us"
+    "ctaBtn": "Write to us",
+    "tabs": [
+      "Mission and vision",
+      "Values",
+      "How we work",
+      "Our team",
+      "Details"
+    ]
   },
   "ne-yapiyoruz": {
     "eyebrow": "What we do",
@@ -278,7 +304,11 @@
     ],
     "ctaEy": "Partnerships",
     "ctaH": "Planning an activity with your institution?",
-    "ctaBtn": "See partnerships"
+    "ctaBtn": "See partnerships",
+    "tabWho": "Who we work with",
+    "relT": "Projects in this area",
+    "calT": "See the calendar →",
+    "photo": "Photo"
   },
   "projeler": {
     "more": "Show more projects",
@@ -401,7 +431,11 @@
     "suggest": "Suggest an event →",
     "ctaEy": "Become an event partner",
     "ctaH": "Let’s plan the next event together.",
-    "ctaBtn": "Write to us"
+    "ctaBtn": "Write to us",
+    "nextH": "Upcoming events",
+    "pastH": "Past events",
+    "nextEmpty": "We are planning our next events. Subscribe to the newsletter to hear when they are announced, or share an event idea with us.",
+    "nextNl": "Subscribe to the newsletter"
   },
   "firsatlar": {
     "jEy": "International mobility",
@@ -610,7 +644,13 @@
     "mapPanelH": "Pick a country",
     "mapInset": "Caribbean",
     "mapClose": "Clear country selection",
-    "mapHint": "Click a country or a dot on the map: the projects we ran with that country are listed here, and each one links to its page."
+    "mapHint": "Click a country or a dot on the map: the projects we ran with that country are listed here, and each one links to its page.",
+    "tabs": [
+      "Local partners",
+      "What we offer",
+      "International partners",
+      "Partner map"
+    ]
   },
   "iletisim": {
     "eyebrow": "Contact",
@@ -727,7 +767,10 @@
     "prev": "Previous",
     "next": "Next",
     "go": "Go to slide",
-    "swipe": "Swipe to see more"
+    "swipe": "Swipe to see more",
+    "toTop": "Back to top",
+    "onPage": "On this page",
+    "directions": "Get directions (Google Maps) →"
   },
   "seffaflik": {
     "eyebrow": "Transparency",

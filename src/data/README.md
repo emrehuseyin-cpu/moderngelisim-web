@@ -50,3 +50,8 @@ Ana sayfadaki "Eskişehir'de" bölümünde görünen sayılar. `null` olanlar g�
 # sosyal.json — sosyal medya
 
 Hesap adreslerinin tamamını yazın (ör. "https://instagram.com/moderngelisim"). Boş olanlar footer'da görünmez.
+
+
+# alan-fotograflari.json — Ne yapıyoruz fotoğrafları
+
+Her çalışma alanı için bir fotoğraf: `"egitim": "/images/alanlar/atolye.jpg"`. Boşsa çerçeve boş görünür.

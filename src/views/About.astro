@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageTabs from '../components/PageTabs.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBox from '../components/CtaBox.astro';
@@ -21,8 +22,9 @@ const team = (await byLang('team', lang)).sort(byOrder);
 ---
 <Base lang={lang} page="about" title={t('ortak.menu.0')} description={k('lead')}>
   <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-mustard-light)" tilt={2}><Stamp /></PageHero>
+  <PageTabs label={t('ui.onPage')} items={['mv', 'val-h', 'how-h', 'team-h', 'kunye'].map((id, i) => ({ id, label: t.raw<string[]>('hakkimizda.tabs')[i] }))} />
 
-  <section class="wrap mv">
+  <section class="wrap mv" id="mv">
     <article class="mis">
       <h2 class="eyebrow">{k('misEy')}</h2>
       <p>{k('mis')}</p>
@@ -76,7 +78,7 @@ const team = (await byLang('team', lang)).sort(byOrder);
     </ul>
   </section>
 
-  <section class="wrap info-sec">
+  <section class="wrap info-sec" id="kunye">
     <div class="info">
       <h2 class="eyebrow">{k('infoEy')}</h2>
       <dl>
@@ -101,7 +103,7 @@ const team = (await byLang('team', lang)).sort(byOrder);
   .values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
   .val { min-height: 180px; display: flex; flex-direction: column; gap: 10px; }
   .no { font-family: var(--font-heading); font-weight: 900; font-size: 13px; color: var(--c-navy); }
-  .val h3 { margin-top: auto; font-size: 24px; font-weight: 900; }
+  .val h3 { margin-top: 18px; font-size: 24px; font-weight: 900; }
   .val p { font-size: 15px; line-height: 1.5; }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
   .steps li { display: flex; gap: 18px; align-items: flex-start; }

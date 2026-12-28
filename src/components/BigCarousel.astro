@@ -145,7 +145,7 @@ const photoLabel = t('ana-sayfa.photo');
   .slide { flex: 0 0 calc((100% - 2 * 22px) / 3); scroll-snap-align: start; display: flex; }
   .card { flex: 1; display: flex; flex-direction: column; text-decoration: none; color: var(--c-ink); background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-card); transition: transform .2s, box-shadow .2s; }
   .band-cream .card { background: var(--c-paper); }
-  .card:hover { color: var(--c-ink); transform: translateY(-3px); box-shadow: 0 24px 40px -26px rgba(47, 73, 123, 0.8); }
+  .card:hover { color: var(--c-ink); transform: translate(-2px, -2px); box-shadow: var(--shadow-card-hover); }
   .card:focus-visible { outline: 4px solid var(--c-mustard); outline-offset: 4px; }
 
   .photo { position: relative; aspect-ratio: 3 / 2; background: var(--ph); border-bottom: 2px solid var(--c-navy); overflow: hidden; }
@@ -166,7 +166,7 @@ const photoLabel = t('ana-sayfa.photo');
   .meta { margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 600; color: var(--c-ink-3); }
 
   .dots { display: flex; justify-content: center; flex-wrap: wrap; }
-  .dots button { height: 24px; min-width: 24px; border: none; padding: 0 2px; cursor: pointer; background: none; display: flex; align-items: center; justify-content: center; }
+  .dots button { height: 44px; min-width: 36px; border: none; padding: 0 2px; cursor: pointer; background: none; display: flex; align-items: center; justify-content: center; }
   .dots button::before { content: ''; width: 10px; height: 10px; border-radius: var(--r-pill); background: var(--c-dash); transition: width .2s; }
   .dots button[aria-current='true']::before { width: 28px; background: var(--c-navy); }
 

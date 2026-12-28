@@ -222,6 +222,7 @@ const top = [...data].sort((a, b) => b.n - a.n).slice(0, 8);
   .dot { cursor: pointer; outline: none; }
   .dot circle { fill: var(--c-navy); stroke: var(--c-cream); stroke-width: 2; transition: fill .15s; }
   .dot:hover circle, .dot:focus-visible circle, .dot.sel circle { fill: #C0392B; }
+  .dot:focus-visible circle { stroke: var(--c-mustard); stroke-width: 4; }
   .dot text, .esk text, .inset-t { font-family: var(--font-heading); font-weight: 800; font-size: 13px; fill: var(--c-navy); text-anchor: middle; paint-order: stroke; stroke: var(--c-cream); stroke-width: 3.5px; stroke-linejoin: round; }
   .dot text.small { font-size: 11px; }
   .esk path { fill: var(--c-mustard); stroke: var(--c-navy); stroke-width: 1.6; }

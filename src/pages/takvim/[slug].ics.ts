@@ -4,7 +4,7 @@ import { buildIcs } from '../../lib/ics';
 import { detailPath } from '../../i18n/routes';
 
 export async function getStaticPaths() {
-  const items = await byLang('events', 'tr');
+  const items = (await byLang('events', 'tr')).filter((e) => !e.data.sample); // örnek etkinlikler yayımlanmaz
   return items.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
 }
 export const GET: APIRoute = ({ props, site }) => {

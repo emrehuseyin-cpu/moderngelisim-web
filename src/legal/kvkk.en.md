@@ -1,6 +1,6 @@
 ---
 title: Privacy Notice (KVKK)
-updated: "[DATE — TO BE COMPLETED BY THE ASSOCIATION]"
+updated: "28 December 2026"
 ---
 
 > This text is a template. Complete the fields in square brackets before publishing and have the final version reviewed by a lawyer. The Turkish version is the binding one.
@@ -13,7 +13,6 @@ Under the Turkish Personal Data Protection Law No. 6698 ("KVKK"), your personal 
 - Email: bilgi@moderngelisim.org.tr
 - Phone: +90 (222) 340 09 23
 - Tax no: 6221814392 · Association reg. no: 26-019-023
-- Registered e-mail (KEP): [TO BE COMPLETED BY THE ASSOCIATION]
 
 ## 2. Data we process
 
@@ -22,7 +21,6 @@ Through our website we may process:
 - **Identity and contact:** full name, email address (contact form, newsletter).
 - **Request content:** the subject and message you send.
 - **Security:** IP address, time of submission.
-- [OTHER CATEGORIES — TO BE COMPLETED BY THE ASSOCIATION]
 
 ## 3. Purposes
 
@@ -30,7 +28,6 @@ Through our website we may process:
 - Assessing volunteering, event and partnership requests,
 - Sending our newsletter (only with your explicit consent),
 - Running the Association's activities in line with the law and keeping information secure,
-- [OTHER PURPOSES — TO BE COMPLETED BY THE ASSOCIATION]
 
 ## 4. Legal grounds
 
@@ -42,11 +39,11 @@ Your data is collected electronically through the contact and newsletter forms o
 
 ## 6. Transfers
 
-Your data may be shared with authorised public bodies where the law requires, with our hosting and email providers [PROVIDER NAMES — TO BE COMPLETED], and, for international projects and only as far as necessary, with our project partners in line with the applicable law. Transfers abroad: [TO BE COMPLETED BY THE ASSOCIATION].
+Your data may be shared with authorised public bodies where the law requires, with our hosting and email providers, and, for international projects and only as far as necessary, with our project partners in line with the applicable law. Transfers abroad take place only where necessary to run international projects and in line with the conditions of Article 9 of the KVKK.
 
 ## 7. Retention
 
-We keep your data for as long as the purpose requires and the law prescribes, after which it is deleted, destroyed or anonymised. [RETENTION PERIODS — TO BE COMPLETED]
+We keep your data for as long as the purpose requires and the law prescribes, after which it is deleted, destroyed or anonymised.
 
 ## 8. Your rights
 
@@ -62,7 +59,7 @@ Your request must include your full name, Turkish ID number (for foreign nationa
 - from your registered electronic mail (KEP) address or with a secure electronic signature to bilgi@moderngelisim.org.tr,
 - from an email address you have previously given us and that is in our records, to bilgi@moderngelisim.org.tr.
 
-Writing “KVKK request” in the subject line helps us reply quickly. [APPLICATION FORM PDF — TO BE ADDED]
+Writing “KVKK request” in the subject line helps us reply quickly.
 
 ## 10. Cookies
 

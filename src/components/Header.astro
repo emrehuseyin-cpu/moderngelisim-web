@@ -3,7 +3,10 @@ import { useT } from '../i18n';
 import { navOrder, path, type Lang, type RouteKey } from '../i18n/routes';
 interface Props { lang: Lang; current?: RouteKey; alternates: Partial<Record<Lang, string>>; }
 const { lang, current, alternates } = Astro.props;
+import fs from 'node:fs';
 const t = useT(lang);
+// public/images/logo-mgd.svg eklenirse otomatik olarak o kullanılır (retina ekranlarda net)
+const hasSvgLogo = fs.existsSync(new URL('../../public/images/logo-mgd.svg', import.meta.url));
 const menu = t.raw<string[]>('ortak.menu');
 const other: Lang = lang === 'tr' ? 'en' : 'tr';
 const otherHref = alternates[other] ?? path('home', other);
@@ -24,7 +27,9 @@ const subIcon = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="tr
 <header class="site-header">
   <nav class="bar" aria-label={t('ui.mainNav')}>
     <a href={path('home', lang)} class="brand">
-      <picture><source srcset="/images/logo-mgd.webp" type="image/webp" /><img src="/images/logo-mgd.png" alt={t('ui.logoAlt')} width="115" height="52" /></picture>
+      {hasSvgLogo
+        ? <img src="/images/logo-mgd.svg" alt={t('ui.logoAlt')} width="115" height="52" />
+        : <picture><source srcset="/images/logo-mgd.webp" type="image/webp" /><img src="/images/logo-mgd.png" alt={t('ui.logoAlt')} width="115" height="52" /></picture>}
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
       data-open={t('ui.openMenu')} data-close={t('ui.closeMenu')} aria-label={t('ui.openMenu')}>
@@ -58,6 +63,7 @@ const subIcon = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="tr
     </div>
   </nav>
 </header>
+<a href="#top" class="to-top" data-to-top aria-label={t('ui.toTop')} hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <script>
   const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
@@ -94,10 +100,49 @@ const subIcon = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="tr
     s.addEventListener('focusout', (e) => { if (!s.contains(e.relatedTarget as Node)) { s.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); } });
   });
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('[data-sub]')) closeSubs(); });
+  // Klavye: grup düğmesinde aşağı ok menüyü açıp ilk bağlantıya gider
+  subs.forEach((s) => {
+    const tg = s.querySelector<HTMLButtonElement>('.sub-toggle')!;
+    const links = [...s.querySelectorAll<HTMLAnchorElement>('.sub a')];
+    tg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); closeSubs(s); s.classList.add('open'); tg.setAttribute('aria-expanded', 'true'); links[0]?.focus(); }
+    });
+    links.forEach((a, i) => a.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); i === 0 ? tg.focus() : links[i - 1].focus(); }
+    }));
+  });
+  // Aşağı kaydırınca üst menü gizlenir, yukarı kaydırınca ince hâliyle geri gelir; uzun sayfada "başa dön" düğmesi
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toTop = document.querySelector<HTMLElement>('[data-to-top]');
+  if (header) {
+    let last = scrollY, ticking = false;
+    const root = document.documentElement;
+    const update = () => {
+      const y = scrollY, menuOpen = !!document.querySelector('#site-menu.open');
+      header.classList.toggle('scrolled', y > 80);
+      const hide = y > 240 && y > last && !menuOpen && !document.querySelector('[data-sub].open');
+      if (y < last - 4 || y < 240) header.classList.remove('hide'); else if (hide) header.classList.add('hide');
+      root.style.setProperty('--hdr-vis', header.classList.contains('hide') || y < 80 ? '0px' : header.offsetHeight + 'px');
+      if (toTop) toTop.hidden = y < 900;
+      last = y; ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+  toTop?.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); (document.querySelector('.brand') as HTMLElement | null)?.focus({ preventScroll: true }); });
 </script>
 
 <style>
-  .site-header { background: var(--c-paper); border-bottom: 1.5px dashed var(--c-dash); }
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--c-paper); border-bottom: 1.5px dashed var(--c-dash); transition: transform .28s ease, box-shadow .2s; }
+  .site-header.hide { transform: translateY(-100%); }
+  .site-header.scrolled { box-shadow: 0 10px 24px -20px rgba(30, 43, 69, 0.55); border-bottom-style: solid; border-bottom-color: var(--c-rule); }
+  .site-header.scrolled .bar { padding-block: 10px; }
+  .site-header.scrolled .brand img { height: 44px; }
+  .bar, .brand img { transition: padding .2s, height .2s; }
+  .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 45; width: 52px; height: 52px; border-radius: 50%; background: var(--c-navy); color: var(--c-on-navy); border: 2px solid var(--c-cream); box-shadow: 3px 3px 0 var(--c-mustard); display: flex; align-items: center; justify-content: center; }
+  .to-top[hidden] { display: none; }
+  .to-top:hover { background: var(--c-navy-hover); color: var(--c-on-navy); }
   .bar {
     max-width: var(--container); margin: 0 auto; padding: 22px var(--pad-x);
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
@@ -122,6 +167,7 @@ const subIcon = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="tr
   .sub { position: absolute; z-index: 30; top: calc(100% + 6px); left: -8px; min-width: 300px; padding: 8px; background: var(--c-cream); border: 2px solid var(--c-navy); border-radius: var(--r-md); box-shadow: 5px 5px 0 var(--c-navy); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .16s, transform .16s, visibility .16s; }
   .sub::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
   .has-sub.open .sub { opacity: 1; visibility: visible; transform: none; }
+  @media (min-width: 961px) { .has-sub:focus-within .sub { opacity: 1; visibility: visible; transform: none; } }
   @media (hover: hover) and (min-width: 961px) { .has-sub:hover .sub { opacity: 1; visibility: visible; transform: none; } .has-sub:hover > .top::after { transform: scaleX(1); } .has-sub:hover .sub-toggle :global(svg) { transform: rotate(180deg); } }
   .sub ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
   .sub a { display: flex; flex-direction: column; gap: 1px; padding: 10px 14px; border-radius: 12px; text-decoration: none; color: var(--c-ink); border-left: 4px solid transparent; }
@@ -140,7 +186,10 @@ const subIcon = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="tr
   @media (max-width: 1240px) { .menu { gap: 14px; font-size: 15px; } .nav { gap: 2px; } }
   @media (max-width: 960px) {
     .menu-toggle { display: inline-flex; }
-    .menu { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0 4px; font-size: 17px; }
+    .menu { display: none; width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 0 4px; font-size: 17px; max-height: calc(100dvh - 96px); overflow-y: auto; }
+    .menu .nav { order: 2; width: 100%; }
+    .menu .lang { order: 1; margin: 6px 0 4px !important; }
+    .menu .join { order: 1; margin: 6px 0 4px !important; padding: 11px 20px; }
     .menu.open { display: flex; }
     .nav { display: block; }
     .nav > li { display: block; }
@@ -151,8 +200,6 @@ const subIcon = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="tr
     .has-sub.open .sub { display: block; }
     .sub a { padding: 10px 12px; }
     .brand img { height: 50px; }
-    .menu .lang { align-self: flex-start; margin-top: 16px; }
-    .menu .join { align-self: flex-start; margin-top: 12px; }
     .menu-toggle[aria-expanded='true'] .l1 { transform: translate(0, 5px) rotate(45deg); transform-origin: 12px 7px; }
     .menu-toggle[aria-expanded='true'] .l2 { opacity: 0; }
     .menu-toggle[aria-expanded='true'] .l3 { transform: translate(0, -5px) rotate(-45deg); transform-origin: 12px 17px; }

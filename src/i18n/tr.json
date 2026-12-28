@@ -148,7 +148,26 @@
     "lmHint": "Renkli ilçelere tıklayın: orada yaptığımız atölye, buluşma ve etkinlikler burada listelenir.",
     "lmEmpty": "Faaliyet yerlerimizi haritaya işliyoruz. Şimdilik dernek merkezimiz Tepebaşı’nda; ilçelerdeki çalışmalarımız yakında burada.",
     "lmClose": "İlçe seçimini kapat",
-    "join": "Katıl"
+    "join": "Katıl",
+    "cEmptyShort": "Şu anda açık çağrı yok. Yeni çağrılar açıldığında ilk siz haberdar olun.",
+    "cEmptyBtn": "Bültene abone ol",
+    "joinEy": "Nasıl katılırım?",
+    "joinH": "Üç adımda aramıza katılın.",
+    "joinBtn": "Gönüllü ol",
+    "joinSteps": [
+      [
+        "Bize yazın",
+        "İletişim formundan ilgi alanınızı ve ne kadar zaman ayırabileceğinizi paylaşın."
+      ],
+      [
+        "Tanışalım",
+        "Derneğimizde ya da çevrim içi kısa bir buluşmada sizi ve fikirlerinizi dinleyelim."
+      ],
+      [
+        "Birlikte üretelim",
+        "Atölye, etkinlik ya da projelerimizden birinde gönüllü olarak yer alın."
+      ]
+    ]
   },
   "hakkimizda": {
     "eyebrow": "Hakkımızda",
@@ -228,7 +247,14 @@
     ],
     "ctaEy": "Bize katılın",
     "ctaH": "Gönüllü olun ya da fikrinizi bizimle paylaşın.",
-    "ctaBtn": "Bize yazın"
+    "ctaBtn": "Bize yazın",
+    "tabs": [
+      "Misyon ve vizyon",
+      "Değerler",
+      "Nasıl çalışıyoruz",
+      "Ekibimiz",
+      "Künye"
+    ]
   },
   "ne-yapiyoruz": {
     "eyebrow": "Ne yapıyoruz",
@@ -278,7 +304,11 @@
     ],
     "ctaEy": "İş birliği",
     "ctaH": "Kurumunuzla bir çalışma mı planlıyorsunuz?",
-    "ctaBtn": "İş birlikleri"
+    "ctaBtn": "İş birlikleri",
+    "tabWho": "Kimlerle çalışıyoruz",
+    "relT": "Bu alandaki projeler",
+    "calT": "Takvimde gör →",
+    "photo": "Fotoğraf"
   },
   "projeler": {
     "more": "Daha fazla proje göster",
@@ -401,7 +431,11 @@
     "suggest": "Bir etkinlik önerin →",
     "ctaEy": "Etkinlik ortağı olun",
     "ctaH": "Bir sonraki etkinliği birlikte planlayalım.",
-    "ctaBtn": "Bize yazın"
+    "ctaBtn": "Bize yazın",
+    "nextH": "Sıradaki etkinlikler",
+    "pastH": "Geçmiş etkinlikler",
+    "nextEmpty": "Yeni etkinliklerimizi planlıyoruz. Duyurulduğunda haberdar olmak için bültene abone olun ya da bir etkinlik fikrinizi bizimle paylaşın.",
+    "nextNl": "Bültene abone ol"
   },
   "firsatlar": {
     "jEy": "Uluslararası hareketlilik",
@@ -610,7 +644,13 @@
     "mapPanelH": "Bir ülke seçin",
     "mapInset": "Karayipler",
     "mapClose": "Ülke seçimini kapat",
-    "mapHint": "Haritada bir ülkeye ya da noktaya tıklayın: o ülkeyle yürüttüğümüz projeler burada listelenir, projeye tıklayarak detayına geçebilirsiniz."
+    "mapHint": "Haritada bir ülkeye ya da noktaya tıklayın: o ülkeyle yürüttüğümüz projeler burada listelenir, projeye tıklayarak detayına geçebilirsiniz.",
+    "tabs": [
+      "Yerel kurumlar",
+      "Neler sunuyoruz",
+      "Uluslararası ortaklar",
+      "Ortak haritası"
+    ]
   },
   "iletisim": {
     "eyebrow": "İletişim",
@@ -727,7 +767,10 @@
     "prev": "Önceki",
     "next": "Sonraki",
     "go": "Slayta git",
-    "swipe": "Kaydırarak diğerlerini görün"
+    "swipe": "Kaydırarak diğerlerini görün",
+    "toTop": "Sayfanın başına dön",
+    "onPage": "Bu sayfada",
+    "directions": "Yol tarifi al (Google Haritalar) →"
   },
   "seffaflik": {
     "eyebrow": "Şeffaflık",

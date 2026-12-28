@@ -70,7 +70,7 @@ const jsonLd = {
     <meta name="theme-color" content="#2F497B" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">{t('ui.skip')}</a>
     <Header lang={lang} current={page} alternates={alternates} />
     <main id="main" tabindex="-1"><slot /></main>

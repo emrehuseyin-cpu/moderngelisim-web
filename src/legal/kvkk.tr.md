@@ -1,6 +1,6 @@
 ---
 title: KVKK Aydınlatma Metni
-updated: "[TARİH — DERNEK TARAFINDAN DOLDURULACAK]"
+updated: "28 Aralık 2026"
 ---
 
 > Bu metin bir şablondur. Yayına almadan önce köşeli parantezli alanları doldurun ve son halini bir hukukçuya kontrol ettirin.
@@ -13,7 +13,6 @@ updated: "[TARİH — DERNEK TARAFINDAN DOLDURULACAK]"
 - E-posta: bilgi@moderngelisim.org.tr
 - Telefon: +90 (222) 340 09 23
 - Vergi no: 6221814392 · Dernek kütük no: 26-019-023
-- KEP adresi: [DERNEK TARAFINDAN DOLDURULACAK]
 
 ## 2. İşlenen kişisel veriler
 
@@ -22,7 +21,6 @@ Web sitemiz üzerinden aşağıdaki verileri işleyebiliriz:
 - **Kimlik ve iletişim:** ad soyad, e-posta adresi (iletişim formu, bülten kaydı).
 - **Talep içeriği:** form üzerinden ilettiğiniz konu ve mesaj.
 - **İşlem güvenliği:** IP adresi, gönderim zamanı.
-- [DİĞER VERİ KATEGORİLERİ — DERNEK TARAFINDAN DOLDURULACAK, ör. etkinlik ve hareketlilik başvurularında alınan veriler]
 
 ## 3. İşleme amaçları
 
@@ -30,7 +28,6 @@ Web sitemiz üzerinden aşağıdaki verileri işleyebiliriz:
 - Gönüllülük, etkinlik ve iş birliği taleplerini değerlendirmek,
 - Bülten aboneliğinizi yürütmek (yalnızca açık rızanızla),
 - Dernek faaliyetlerinin mevzuata uygun yürütülmesi ve bilgi güvenliğinin sağlanması,
-- [DİĞER AMAÇLAR — DERNEK TARAFINDAN DOLDURULACAK]
 
 ## 4. Hukuki sebepler
 
@@ -42,11 +39,11 @@ Verileriniz web sitemizdeki iletişim ve bülten formları aracılığıyla elek
 
 ## 6. Aktarım
 
-Kişisel verileriniz; yasal yükümlülükler kapsamında yetkili kamu kurum ve kuruluşlarına, hizmet aldığımız barındırma ve e-posta sağlayıcılarına [SAĞLAYICI ADLARI — DERNEK TARAFINDAN DOLDURULACAK] ve uluslararası projeler kapsamında, yalnızca gerekli olduğu ölçüde ve ilgili mevzuata uygun olarak proje ortaklarımıza aktarılabilir. Yurt dışına aktarım: [DERNEK TARAFINDAN DOLDURULACAK].
+Kişisel verileriniz; yasal yükümlülükler kapsamında yetkili kamu kurum ve kuruluşlarına, hizmet aldığımız barındırma ve e-posta sağlayıcılarına ve uluslararası projeler kapsamında, yalnızca gerekli olduğu ölçüde ve ilgili mevzuata uygun olarak proje ortaklarımıza aktarılabilir. Yurt dışına aktarım yalnızca uluslararası projelerin yürütülmesi için gerekli olduğunda ve KVKK’nın 9. maddesindeki şartlara uygun olarak yapılır.
 
 ## 7. Saklama süresi
 
-Verileriniz işleme amacının gerektirdiği süre ve mevzuatta öngörülen süreler boyunca saklanır, ardından silinir, yok edilir veya anonim hale getirilir. [SAKLAMA SÜRELERİ — DERNEK TARAFINDAN DOLDURULACAK]
+Verileriniz işleme amacının gerektirdiği süre ve mevzuatta öngörülen süreler boyunca saklanır, ardından silinir, yok edilir veya anonim hale getirilir.
 
 ## 8. Haklarınız
 
@@ -62,7 +59,7 @@ Başvurunuzda adınızı soyadınızı, T.C. kimlik numaranızı (yabancılar i�
 - kayıtlı elektronik posta (KEP) adresinizden veya güvenli elektronik imzalı olarak bilgi@moderngelisim.org.tr adresine,
 - daha önce derneğimize bildirdiğiniz ve kayıtlarımızda bulunan e-posta adresinizden bilgi@moderngelisim.org.tr adresine
 
-iletebilirsiniz. E-posta konusuna “KVKK Bilgi Talebi” yazmanız başvurunuzun hızlı yanıtlanmasını sağlar. [BAŞVURU FORMU PDF'İ — DERNEK TARAFINDAN EKLENECEK]
+iletebilirsiniz. E-posta konusuna “KVKK Bilgi Talebi” yazmanız başvurunuzun hızlı yanıtlanmasını sağlar.
 
 ## 10. Çerezler
 

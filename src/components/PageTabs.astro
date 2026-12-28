@@ -1,0 +1,38 @@
+---
+// Uzun sayfalarda yapışkan "bu sayfada" sekmeleri. Görünen bölüm vurgulanır.
+interface Props { label: string; items: { id: string; label: string }[]; }
+const { label, items } = Astro.props;
+---
+<nav class="ptabs" aria-label={label} data-ptabs>
+  <div class="in">
+    <span class="lbl">{label}</span>
+    <ul>{items.map((i) => <li><a href={`#${i.id}`} data-pt={i.id}>{i.label}</a></li>)}</ul>
+  </div>
+</nav>
+<script>
+  for (const nav of document.querySelectorAll<HTMLElement>('[data-ptabs]')) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-pt]')];
+    const targets = links.map((a) => document.getElementById(a.dataset.pt!)).filter(Boolean) as HTMLElement[];
+    const set = (id: string) => links.forEach((a) => {
+      const on = a.dataset.pt === id;
+      on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+      if (on) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+    const io = new IntersectionObserver((es) => {
+      const vis = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (vis) set(vis.target.id);
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>
+<style>
+  .ptabs { position: sticky; top: var(--hdr-vis, 0px); z-index: 30; background: color-mix(in srgb, var(--c-paper) 92%, transparent); backdrop-filter: blur(6px); border-block: 1.5px dashed var(--c-dash); margin-bottom: 56px; transition: top .28s ease; }
+  .in { max-width: var(--container); margin: 0 auto; padding: 8px var(--pad-x); display: flex; align-items: center; gap: 16px; }
+  .lbl { flex-shrink: 0; font-family: var(--font-eyebrow); font-style: italic; color: var(--c-brown); font-size: 15px; }
+  ul { list-style: none; margin: 0; padding: 2px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  ul::-webkit-scrollbar { display: none; }
+  a { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; padding: 6px 14px; border-radius: var(--r-pill); border: 1.5px solid transparent; text-decoration: none; font-weight: 700; font-size: 14.5px; color: var(--c-navy); }
+  a:hover { border-color: var(--c-navy); }
+  a[aria-current='true'] { background: var(--c-navy); color: var(--c-on-navy); }
+  @media (max-width: 640px) { .lbl { display: none; } .ptabs { margin-bottom: 40px; } }
+</style>

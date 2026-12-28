@@ -99,6 +99,7 @@ const socials = Object.entries(social).filter(([key, url]) => icons[key] && type
   .fnl-row:focus-within { outline: 3px solid var(--c-mustard); outline-offset: 2px; }
   .fnl .status { font-size: 14px; color: var(--c-mustard-light); }
   .hp { position: absolute; left: -9999px; }
+  @media (max-width: 760px) { .col a { padding-block: 10px; } .col { gap: 0; } .col strong { margin-bottom: 6px; } .legal a { display: inline-block; padding-block: 12px; } }
   .legal { border-top: 1.5px dashed var(--c-on-navy-dash); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--c-on-navy-2); }
   .legal a { color: var(--c-on-navy-2); }
 </style>

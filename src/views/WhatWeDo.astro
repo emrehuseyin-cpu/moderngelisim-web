@@ -1,6 +1,11 @@
 ---
 import { real } from '../lib/placeholder';
 import Base from '../layouts/Base.astro';
+import PageTabs from '../components/PageTabs.astro';
+import { byLang, byOrder } from '../lib/content';
+import { AREAS } from '../lib/areas';
+import { detailPath } from '../i18n/routes';
+import areaPhotos from '../data/alan-fotograflari.json';
 import PageHero from '../components/PageHero.astro';
 import AreaIcon from '../components/AreaIcon.astro';
 import CtaBox from '../components/CtaBox.astro';
@@ -16,17 +21,27 @@ const rot = ['-1.5deg', '1.2deg', '-1deg', '1.5deg'];
 const areas = t.raw<[string, string, string, string, string][]>('ne-yapiyoruz.areas');
 const groups = t.raw<string[]>('ne-yapiyoruz.groups');
 const groupBg = [...bg, 'var(--c-cream)', 'var(--c-on-navy)'];
+// Her alan için: fotoğraf (src/data/alan-fotograflari.json) ve o alandaki en yeni 3 proje
+const allProjects = (await byLang('projects', lang)).sort(byOrder);
+const related = AREAS.map((a) => allProjects.filter((p) => p.data.area === a).sort((x, y) => String(y.data.years).localeCompare(String(x.data.years))).slice(0, 3));
+const photos = AREAS.map((a) => (areaPhotos as Record<string, string>)[a] || '');
 ---
 <Base lang={lang} page="whatWeDo" title={t('ortak.menu.1')} description={k('lead')}>
   <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-lilac)" tilt={-2}><Stamp /></PageHero>
+  <PageTabs label={t('ui.onPage')} items={[...areas.map(([title], i) => ({ id: `area-${i}`, label: title })), { id: 'who-h', label: k('tabWho') }]} />
 
   <section class="wrap areas">
     {areas.map(([title, text, e1, e2, e3], i) => (
       <article class:list={['row', { rev: i % 2 === 1 }]} aria-labelledby={`area-${i}`}>
-        <div class="stamp big" style={`background:${bg[i]};transform:rotate(${rot[i]})`}>
-          <div class="stamp-inner in">
-            <div class="top"><AreaIcon index={i} size={72} /><span class="no">MGD · 0{i + 1}</span></div>
-            <span class="city">Eskişehir</span>
+        <div class="visual">
+          <div class="photo" style={`--pb:${bg[i]}`}>
+            {photos[i] ? <img src={photos[i]} alt={title} loading="lazy" decoding="async" /> : <span class="slot">{k('photo')}</span>}
+          </div>
+          <div class="stamp big" style={`background:${bg[i]};transform:rotate(${rot[i]})`}>
+            <div class="stamp-inner in">
+              <div class="top"><AreaIcon index={i} size={44} /><span class="no">MGD · 0{i + 1}</span></div>
+              <span class="city">Eskişehir</span>
+            </div>
           </div>
         </div>
         <div class="txt">
@@ -34,6 +49,13 @@ const groupBg = [...bg, 'var(--c-cream)', 'var(--c-on-navy)'];
           <p>{text}</p>
           <h3 class="ex">{k('exLabel')}</h3>
           <ul class="pills">{[e1, e2, e3].filter(real).map((e) => <li>{e}</li>)}</ul>
+          {related[i].length > 0 && <>
+            <h3 class="ex">{k('relT')}</h3>
+            <ul class="rel">
+              {related[i].map((p) => <li><a href={detailPath('projects', p.slug, lang)}><span class="ry">{p.data.years}</span><span>{p.data.title}</span></a></li>)}
+            </ul>
+          </>}
+          <a class="link-more" href={path('calendar', lang)}>{k('calT')}</a>
         </div>
       </article>
     ))}
@@ -53,7 +75,20 @@ const groupBg = [...bg, 'var(--c-cream)', 'var(--c-on-navy)'];
   .areas { padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 40px; }
   .row { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 40px 0; border-top: 1.5px dashed var(--c-dash); }
   .row.rev { flex-direction: row-reverse; }
-  .big { flex: 0 1 300px; height: 300px; border-width: 10px; }
+  .visual { flex: 0 1 440px; position: relative; padding: 0 0 70px 0; }
+  .rev .visual { padding: 0 0 70px 0; }
+  .photo { aspect-ratio: 4 / 3; border: 2px solid var(--c-navy); border-radius: var(--r-md); background: var(--pb); overflow: hidden; position: relative; box-shadow: 5px 5px 0 var(--c-navy); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slot { position: absolute; inset: 12px; border: 2px dashed rgba(47, 73, 123, 0.4); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--font-eyebrow); font-style: italic; color: rgba(47, 73, 123, 0.7); }
+  .big { position: absolute; right: -18px; bottom: 0; width: 180px; height: 180px; border-width: 8px; }
+  .rev .big { right: auto; left: -18px; }
+  .big .in { padding: 14px; }
+  .big .no { font-size: 11px; white-space: nowrap; }
+  .big .city { font-size: 15px; }
+  .rel { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .rel a { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; border-radius: 12px; background: var(--c-cream); border: 1.5px solid var(--c-rule); text-decoration: none; color: var(--c-ink); font-weight: 600; font-size: 15px; }
+  .rel a:hover { border-color: var(--c-navy); background: var(--c-mustard-light); }
+  .ry { flex-shrink: 0; font-family: var(--font-heading); font-weight: 800; font-size: 12px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--c-navy); color: var(--c-on-navy); }
   .in { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
   .top { display: flex; justify-content: space-between; align-items: flex-start; }
   .no { font-family: var(--font-heading); font-weight: 900; font-size: 14px; color: var(--c-navy); }
@@ -69,5 +104,5 @@ const groupBg = [...bg, 'var(--c-cream)', 'var(--c-on-navy)'];
   .groups { gap: 12px; }
   .groups li { padding: 12px 20px; border-radius: var(--r-pill); font-size: 16px; font-weight: 600; color: var(--c-ink); }
   .spacer { height: var(--section-y); }
-  @media (max-width: 768px) { .big { flex-basis: 100%; max-width: 300px; height: 260px; } .row { gap: 32px; } .who { padding-block: 72px; } }
+  @media (max-width: 768px) { .visual { flex-basis: 100%; } .big { width: 140px; height: 140px; right: 0; } .rev .big { left: 0; } .row { gap: 32px; } .who { padding-block: 72px; } }
 </style>

@@ -3,6 +3,7 @@ import PartnerMap from '../components/PartnerMap.astro';
 import { network, countryId } from '../lib/network';
 import { isPlaceholder } from '../lib/placeholder';
 import Base from '../layouts/Base.astro';
+import PageTabs from '../components/PageTabs.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBox from '../components/CtaBox.astro';
@@ -27,6 +28,7 @@ const pcRot = ['-1deg', '0.8deg', '-0.6deg'];
 ---
 <Base lang={lang} page="partnerships" title={t('ortak.menu.6')} description={k('lead')}>
   <PageHero eyebrow={k('eyebrow')} title={k('h1')} lead={k('lead')} stampLabel={k('stamp')} stampBg="var(--c-peach)" tilt={1.5}><Stamp /></PageHero>
+  <PageTabs label={t('ui.onPage')} items={['loc-h', 'off-h', 'eu-h', ...(net.countries.length ? ['harita'] : [])].map((id, i) => ({ id, label: t.raw<string[]>('is-birlikleri.tabs')[i] }))} />
 
   <section class="wrap block first" aria-labelledby="loc-h">
     <SectionHead eyebrow={k('locEy')} title={k('locH')} id="loc-h" />
@@ -70,7 +72,7 @@ const pcRot = ['-1deg', '0.8deg', '-0.6deg'];
       ))}
     </ul>
     {net.countries.length > 0 && (
-      <div class="map-wrap">
+      <div class="map-wrap" id="harita">
         <PartnerMap lang={lang} countries={net.countries} orgs={net.orgs} projects={net.projectsBy} label={k('mapLabel')} projLabel={k('netProjN')} />
       </div>
       <div class="net">

@@ -4,7 +4,7 @@
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0; background: var(--c-paper); color: var(--c-ink);
@@ -26,6 +26,9 @@ img, svg { max-width: 100%; display: block; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--c-navy); outline-offset: 3px; box-shadow: 0 0 0 6px var(--c-mustard); border-radius: 4px; }
 .on-navy :focus-visible { outline-color: var(--c-mustard); box-shadow: none; }
+/* Kart ve bağlantı bloklarında odak halkası köşeleri takip etsin */
+a[class]:focus-visible, button:focus-visible { border-radius: inherit; }
+svg a:focus-visible { outline: none; box-shadow: none; }
 
 .container { max-width: var(--container); margin-inline: auto; padding-inline: var(--pad-x); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

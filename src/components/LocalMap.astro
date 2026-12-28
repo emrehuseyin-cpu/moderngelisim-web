@@ -37,13 +37,16 @@ const river = 'M70,170 C120,190 160,120 210,165 S300,200 350,170 S440,150 470,17
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={k('lmLabel')}>
       <path d={river} class="river" />
       <text x="96" y="205" class="river-t">Porsuk</text>
-      {items.map((i) => (
-        <a href={`#${i.id}`} data-l={i.list.length ? i.id : undefined} class:list={['d', { on: i.list.length > 0 }]} aria-label={`${i.name}${i.list.length ? ' · ' + i.list.length : ''}`}>
+      {items.map((i) => {
+        const inner = <>
           <circle cx={i.x} cy={i.y} r={R} style={`fill:${i.bg}`} />
           <text x={i.x} y={i.y + 4}>{i.name}</text>
           {i.list.length > 0 && <g class="cnt"><circle cx={i.x + R * 0.72} cy={i.y - R * 0.72} r="12" /><text x={i.x + R * 0.72} y={i.y - R * 0.72 + 4}>{i.list.length}</text></g>}
-        </a>
-      ))}
+        </>;
+        return i.list.length > 0
+          ? <a href={`#${i.id}`} data-l={i.id} class="d on" aria-label={`${i.name} · ${i.list.length}`}>{inner}</a>
+          : <g class="d" aria-hidden="true">{inner}</g>;
+      })}
       <g class="compass" transform="translate(660,40)"><path d="M0,-16 L6,4 0,0 -6,4Z" /><text y="18">K</text></g>
     </svg>
     <figcaption>{k('lmNote')}</figcaption>
@@ -99,6 +102,8 @@ const river = 'M70,170 C120,190 160,120 210,165 S300,200 350,170 S440,150 470,17
   .d.on { cursor: pointer; }
   .d.on circle { stroke: var(--c-navy); stroke-width: 2.5; stroke-dasharray: none; }
   .d.on text { fill: var(--c-navy); font-weight: 800; }
+  .d.on:focus-visible { outline: none; }
+  .d.on:focus-visible > circle { stroke: #C0392B; stroke-width: 4; }
   .d.on:hover > circle, .d.sel > circle { stroke-width: 4; filter: drop-shadow(3px 3px 0 var(--c-navy)); }
   .cnt circle { fill: var(--c-navy); stroke: var(--c-cream); stroke-width: 2; stroke-dasharray: none; }
   .cnt text { fill: var(--c-on-navy) !important; font-size: 12px; font-weight: 900; }

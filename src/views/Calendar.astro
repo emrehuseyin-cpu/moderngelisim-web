@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBox from '../components/CtaBox.astro';
+import EventRow from '../components/EventRow.astro';
 import Stamp from '../components/stamps/Calendar.astro';
 import { useT, formatTime, dateParts } from '../i18n';
 import { path, detailPath, type Lang } from '../i18n/routes';
@@ -25,6 +26,9 @@ const i18n = {
   inMonth: k('inMonth'), onDay: k('onDay'), empty: k('empty'),
 };
 const areas = t.raw<string[]>('takvim.areas');
+// Takvimin altında: sıradaki ve geçmiş etkinlikler (ay boş olsa da sayfa boş görünmesin)
+const upcomingList = events.filter((e) => e.data.start.getTime() >= now.getTime() - 864e5).slice(0, 4);
+const pastList = events.filter((e) => e.data.start.getTime() < now.getTime() - 864e5).reverse().slice(0, 6);
 const wd = t.raw<string[]>('takvim.wd');
 const colors = AREAS.map((a) => AREA_BG[a]);
 ---
@@ -60,6 +64,21 @@ const colors = AREAS.map((a) => AREA_BG[a]);
         <a href={path('contact', lang)} class="link-more">{k('suggest')}</a>
       </div>
     </div>
+  </section>
+
+  <section class="wrap more-ev" aria-labelledby="next-h">
+    <div class="me-col">
+      <h2 class="me-h" id="next-h">{k('nextH')}</h2>
+      {upcomingList.length > 0
+        ? <div class="me-list">{upcomingList.map((e) => <EventRow lang={lang} entry={e} bg="var(--c-cream)" />)}</div>
+        : <div class="me-empty"><p>{k('nextEmpty')}</p><div class="me-btns"><a class="btn btn-navy" href={path('news', lang) + '#bulten'}>{k('nextNl')}</a><a class="btn btn-outline" href={path('contact', lang)}>{k('suggest')}</a></div></div>}
+    </div>
+    {pastList.length > 0 && (
+      <div class="me-col">
+        <h2 class="me-h">{k('pastH')}</h2>
+        <div class="me-list past">{pastList.map((e) => <EventRow lang={lang} entry={e} bg="var(--c-paper)" />)}</div>
+      </div>
+    )}
   </section>
 
   <CtaBox eyebrow={k('ctaEy')} title={k('ctaH')} button={k('ctaBtn')} href={path('contact', lang)} />
@@ -145,6 +164,15 @@ const colors = AREAS.map((a) => AREA_BG[a]);
 </script>
 
 <style>
+  .more-ev { padding-bottom: var(--section-y); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 32px 48px; align-items: start; }
+  .me-col { display: flex; flex-direction: column; gap: 16px; }
+  .me-h { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 900; }
+  .me-list { display: flex; flex-direction: column; gap: 12px; }
+  .me-list :global(.ev) { border: 2px solid var(--c-navy); }
+  .past { opacity: .85; }
+  .me-empty { padding: 26px; border: 2px dashed var(--c-navy); border-radius: var(--r-md); background: var(--c-cream); display: flex; flex-direction: column; gap: 16px; }
+  .me-empty p { font-size: 17px; color: var(--c-ink-2); }
+  .me-btns { display: flex; flex-wrap: wrap; gap: 10px; }
   .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--pad-x); }
   .cal-sec { padding-bottom: var(--section-y); display: flex; flex-direction: column; gap: 28px; }
   .filters { display: flex; flex-wrap: wrap; gap: 10px; }

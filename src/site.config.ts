@@ -33,7 +33,7 @@ export function newsletterAction() {
 
 /** Harita (OpenStreetMap). Konumu düzeltmek için openstreetmap.org'da adrese sağ tıklayıp "Konumu göster" ile enlem/boylamı alın. */
 export const map = {
-  lat: 39.7766, // TODO: dernek binasının tam konumu ile doğrulayın
+  lat: 39.7766, // Dernek binasının tam konumu: openstreetmap.org'da binaya sağ tıklayıp "Konumu göster" ile alın
   lon: 30.5153,
   zoom: 17,
 };

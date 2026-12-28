@@ -5,7 +5,6 @@ import EskisehirPanorama from '../components/EskisehirPanorama.astro';
 import SectionHead from '../components/SectionHead.astro';
 import BigCarousel, { type Slide } from '../components/BigCarousel.astro';
 import EventRow from '../components/EventRow.astro';
-import Journey from '../components/Journey.astro';
 import CtaBox from '../components/CtaBox.astro';
 import NewsBlock from '../components/NewsBlock.astro';
 import LocalMap from '../components/LocalMap.astro';
@@ -57,6 +56,7 @@ const stats = [
 ];
 const orgList = [...orgs].sort((a, b) => a[0].localeCompare(b[0], lang));
 const collage = (heroPhotos as { src: string; alt?: string }[]).slice(0, 3);
+const joinSteps = t.raw<[string, string][]>('ana-sayfa.joinSteps');
 const homeAreas = t.raw<[string, string][]>('ana-sayfa.areas');
 const areaBgs = ['var(--c-mustard-light)', 'var(--c-peach)', 'var(--c-lilac)', 'var(--c-sage)'];
 const areaNames = t.raw<string[]>('ana-sayfa.areaNames');
@@ -107,6 +107,17 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
 
 ---
 <Base lang={lang} page="home">
+  {latestAnn && (['m'] as const).map((v) => (
+    <aside class={`ann ann-v-${v} wrap`} aria-label={k('annL')}>
+      <a class="ann-bar" href={detailPath('news', latestAnn.slug, lang)}>
+        <span class="ann-l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>{k('annL')}</span>
+        <span class="ann-d">{formatDate(latestAnn.data.date, lang)}</span>
+        <span class="ann-t">{latestAnn.data.title}</span>
+        <span class="ann-go" aria-hidden="true">→</span>
+      </a>
+    </aside>
+  ))}
+
   <header class="hero">
     <div class="hero-txt">
       <p class="eyebrow">{k('eyebrow')}</p>
@@ -128,8 +139,9 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
     </div>
   </header>
 
-  {latestAnn && (
-    <aside class="ann wrap" aria-label={k('annL')}>
+
+  {latestAnn && (['d'] as const).map((v) => (
+    <aside class={`ann ann-v-${v} wrap`} aria-label={k('annL')}>
       <a class="ann-bar" href={detailPath('news', latestAnn.slug, lang)}>
         <span class="ann-l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>{k('annL')}</span>
         <span class="ann-d">{formatDate(latestAnn.data.date, lang)}</span>
@@ -137,7 +149,7 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
         <span class="ann-go" aria-hidden="true">→</span>
       </a>
     </aside>
-  )}
+  ))}
 
   {news.length > 0 && <NewsBlock lang={lang} items={newsSlides} />}
 
@@ -214,11 +226,31 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
     </div>
   </section>
 
-  <BigCarousel lang={lang} id="cagrilar" eyebrow={k('cEy')} title={k('cH')} link={{ href: path('opportunities', lang), label: k('cLink') }} items={callSlides} empty={k('cEmpty')} />
+  {callSlides.length > 0 ? (
+    <BigCarousel lang={lang} id="cagrilar" eyebrow={k('cEy')} title={k('cH')} link={{ href: path('opportunities', lang), label: k('cLink') }} items={callSlides} empty={k('cEmpty')} />
+  ) : (
+    <aside class="wrap calls-empty" id="cagrilar">
+      <a class="ce" href={path('news', lang) + '#bulten'}>
+        <span class="ce-ey">{k('cEy')}</span>
+        <span class="ce-t">{k('cEmptyShort')}</span>
+        <span class="ce-go">{k('cEmptyBtn')} →</span>
+      </a>
+    </aside>
+  )}
 
   <BigCarousel lang={lang} id="projeler" eyebrow={k('projEy')} title={k('projH')} link={{ href: path('projects', lang), label: k('projLink') }} items={projectSlides} />
 
-  <Journey lang={lang} page="ana-sayfa" buttonHref={path('opportunities', lang)} />
+  <section class="wrap join-sec" aria-labelledby="join-h">
+    <div class="section-head">
+      <div><p class="eyebrow">{k('joinEy')}</p><h2 class="h2" id="join-h">{k('joinH')}</h2></div>
+      <a href={path('contact', lang) + '#katil'} class="btn btn-navy">{k('joinBtn')}</a>
+    </div>
+    <ol class="join-steps">
+      {joinSteps.map(([title, text], i) => (
+        <li style={`--jb:${areaBgs[i]}`}><span class="jn">{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+      ))}
+    </ol>
+  </section>
   {orgList.length > 0 && (
   <section class="band-navy on-navy net-band" aria-labelledby="strip-h">
     <div class="wrap net-head">
@@ -255,8 +287,25 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
   .pol-1 { right: -14px; top: -28px; transform: rotate(4deg); }
   .pol-2 { left: 18%; bottom: -36px; transform: rotate(-3deg); }
   .pol-3 { right: 8%; bottom: -24px; transform: rotate(2deg); width: 28%; }
+  /* Çağrı yokken tek satır */
+  .calls-empty { padding-block: 40px 8px; }
+  .ce { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 18px 24px; border: 2px dashed var(--c-navy); border-radius: var(--r-md); text-decoration: none; color: var(--c-ink); background: var(--c-paper); }
+  .ce:hover { color: var(--c-ink); background: var(--c-mustard-light); }
+  .ce-ey { font-family: var(--font-eyebrow); font-style: italic; color: var(--c-brown); }
+  .ce-t { flex: 1; min-width: 220px; font-weight: 600; }
+  .ce-go { font-weight: 800; color: var(--c-navy); }
+  /* Nasıl katılırım */
+  .join-sec { padding-block: 88px; display: flex; flex-direction: column; gap: 28px; }
+  .join-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: j; }
+  .join-steps li { display: flex; gap: 16px; align-items: flex-start; padding: 22px; background: var(--jb); border: 2px solid var(--c-navy); border-radius: var(--r-md); box-shadow: 4px 4px 0 var(--c-navy); }
+  .jn { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--c-navy); color: var(--c-on-navy); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 900; font-size: 18px; }
+  .join-steps h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .join-steps p { font-size: 15px; color: var(--c-ink-2); }
+  @media (max-width: 860px) { .join-steps { grid-template-columns: 1fr; } .join-sec { padding-block: 64px; } }
   /* Son duyuru şeridi */
   .ann { padding-top: 36px; }
+  .ann-v-m { display: none; }
+  @media (max-width: 760px) { .ann-v-m { display: block; padding-top: 14px; } .ann-v-d { display: none; } .hero { padding-top: 24px; } .panorama-wrap { max-width: 360px; } }
   .ann-bar { display: flex; align-items: center; gap: 16px; padding: 12px 16px 12px 12px; background: var(--c-mustard); border: 2px solid var(--c-navy); border-radius: var(--r-pill); text-decoration: none; color: var(--c-ink); box-shadow: 4px 4px 0 var(--c-navy); transition: transform .15s, box-shadow .15s; }
   .ann-bar:hover { color: var(--c-ink); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--c-navy); }
   .ann-l { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--c-navy); color: var(--c-on-navy); border-radius: var(--r-pill); font-weight: 800; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -292,8 +341,8 @@ const partners = (await byLang('partners', lang)).filter((p) => p.data.scope ===
   .a-go { position: absolute; right: 18px; bottom: 14px; font-weight: 900; color: var(--c-navy); }
   .local-band .part-p { color: var(--c-ink-2); }
   /* Uluslararası ağ: rakamlar ve kayan ortaklar şeridi (Journey bandının devamı) */
-  .net-band { margin-top: -1px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 22px; }
-  .net-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; padding-top: 8px; border-top: 1.5px dashed var(--c-on-navy-dash); padding-top: 40px; }
+  .net-band { padding-top: 16px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 22px; }
+  .net-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; padding-top: 8px; padding-top: 40px; }
   .net-sub { display: block; color: var(--c-on-navy-2); font-size: 15px; margin-top: 4px; }
   .net-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .net-stats li { display: flex; align-items: baseline; gap: 8px; padding: 8px 16px; border: 1.5px solid var(--c-on-navy-dash); border-radius: var(--r-pill); }

@@ -54,7 +54,8 @@
   --r-pill: 999px;
 
   /* Gölgeler */
-  --shadow-card: 0 16px 30px -24px rgba(47, 73, 123, 0.7);
+  --shadow-card: 4px 4px 0 var(--c-navy);           /* içerik kartları: tek tip ofset gölge */
+  --shadow-card-hover: 6px 6px 0 var(--c-navy);
   --shadow-stamp: 0 18px 36px -24px rgba(47, 73, 123, 0.5);
   --shadow-hero: 0 24px 50px -30px rgba(47, 73, 123, 0.45);
 
